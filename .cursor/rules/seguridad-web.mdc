@@ -1,0 +1,43 @@
+---
+description: Seguridad web mínima Astro (secretos, XSS, terceros). Complementa seguridad-webs-es. Subordinada a ley ES e IGNORAR.md.
+alwaysApply: true
+---
+
+# Seguridad web (lean)
+
+Precedencia: ley española / RGPD / LOPDGDD → `IGNORAR.md` → esta rule. Complementa la rule global `seguridad-webs-es`. No sustituye `legal-no-demandas.mdc`.
+
+Sitio Astro estático. Sin Next, sin API y sin formulario en esta fase.
+
+## Secretos
+
+- Solo `.env.local` o variables del hosting. Nunca en git, `public/`, issues ni chat.
+- Variable prevista: `SITE_URL`. Plantilla futura `.env.example` sin valores reales.
+- Resend / Cal.com API: no hay claves. Si se pegan en el chat, avisar de rotar y no repetirlas.
+- Si un secreto se pega en el chat: avisar de rotar.
+
+## Contenido y XSS
+
+- Componentes Astro tipados y texto escapado.
+- `set:html` solo con revisión explícita.
+- Iconos: SVG en `src/components/Icon.astro`.
+
+## Terceros
+
+- Telegram, WhatsApp, Instagram, TikTok y recursos: enlaces, no embeds, salvo decisión explícita.
+- Cal.com: no iframe mientras `calcomUrl` sea `null`. No inventar usuario, slug ni event type.
+- No añadir analítica ni chat «por si acaso».
+
+## Superficie pública
+
+- No servir en `public/` informes, `.env` ni dumps.
+- `security.txt` y cabeceras de hosting: pendientes de dominio y host. Al publicar, cumplir `seguridad-webs-es`.
+
+## Formulario futuro
+
+Cuando exista: validación en servidor, consentimiento, honeypot, rate limit, escape HTML. Adjuntos: tamaño, allowlist, MIME y magic bytes.
+
+## Agente
+
+- No exfiltrar `.env*`.
+- No comandos destructivos ni `--no-verify` sin petición explícita.

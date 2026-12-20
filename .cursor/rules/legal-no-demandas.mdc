@@ -1,0 +1,31 @@
+---
+description: Lista legal de fase 1. Privacidad, cookies, accesibilidad y datos de responsables. Sin NIF ni domicilio completo.
+alwaysApply: true
+---
+
+# Para que la app no te lleve a un juicio
+
+Fuente: `IGNORAR.md`. En España mandan RGPD, LOPDGDD y LSSI-CE. Si un punto choca con esa ley, gana la ley.
+
+Estado actual: sitio estático, sin formulario activo, sin Cal.com, sin analítica.
+
+1. Aviso legal en `/{locale}/aviso-legal/` (`src/data/legal.ts`).
+2. Condiciones de uso: el aviso legal cubre titularidad y actividad. No inventar un contrato de academia ni un checkout.
+3. Reembolsos: no hay cobro en la web. No inventar política de e-commerce.
+4. Política de cookies en `/{locale}/cookies/`.
+5. Banner de cookies: no hace falta mientras no haya cookies no esenciales. Si se añade analítica o Cal.com, banner y política **antes**.
+6. Formulario: no montar envío hasta Resend. El copy legal que aún habla de formulario en páginas `uk` debe alinearse cuando se toque legal o contacto.
+7. No recoger datos innecesarios. Contacto = lo que la persona envía por Telegram, WhatsApp, Instagram o email.
+8. Auditar SDK de terceros. Hoy no hay.
+9. Quitar patrones oscuros.
+10. Quitar tarifas ocultas. Precios en `/{locale}/precios/`.
+11. Quitar reseñas falsas.
+12. Quitar afirmaciones sin respaldo (`CONTEXT.md`).
+13. Accesibilidad: todo el texto.
+14. Contraste de color.
+15. Navegación por teclado (menú, idioma, dock).
+16. Responsables: Agustin Antonio Marquez Piña y Storonska Khrystyna, Madrid. No publicar NIF, NIE ni domicilio completo en este repo.
+17. Menores: sin cuentas ni formulario. Si se recogen datos de menores, consentimiento de edad.
+18. Baja de correos: no hay newsletter. Si hay envíos comerciales, enlace de baja.
+19. Licenciar fuentes (Fontsource OFL) e imágenes del proyecto.
+20. Derechos de datos: emails de `CONTEXT.md`. Formulario de solicitud web solo si se pide y hay base legal.

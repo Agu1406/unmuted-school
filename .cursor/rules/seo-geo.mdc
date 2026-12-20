@@ -1,0 +1,42 @@
+---
+description: SEO técnico, AEO y GEO del sitio Astro trilingüe UNMUTED. Sin stuffing ni métricas inventadas.
+globs: src/**/*.{astro,ts}
+alwaysApply: false
+---
+
+# SEO + GEO + AEO (UNMUTED)
+
+Precedencia: ley ES → `IGNORAR.md` / `DESIGN.md` → `seo-ia-contenido` → esta. Look: `DESIGN.md`. Auditorías: skill `seo-geo-aeo`.
+
+Intención: español e inglés para hablantes de ucraniano. Escuela en Madrid, Málaga y online. Elegibilidad y claridad. Sin prometer posiciones ni citas en IA.
+
+## Fuentes de verdad
+
+- Negocio: `src/data/site.ts`, `CONTEXT.md`.
+- Copy y titles: `src/i18n/`.
+- Canonical / hreflang: `src/layouts/BaseLayout.astro`.
+- Sitemap: integración `@astrojs/sitemap`.
+- Robots: `public/robots.txt` (hoy apunta al marcador `unmuted.invalid`).
+- Dominio: `SITE_URL` o `https://unmuted.invalid`.
+
+## URLs
+
+- `/{locale}/`, cursos, fichas, método, equipo, precios, FAQ, contacto, recursos, legales.
+- Un `h1` por vista. Alt factual.
+- FAQ: respuesta útil en la primera frase; texto visible.
+- JSON-LD solo hechos visibles. Sin `aggregateRating` ni Offer inventado.
+- No inventar LocalBusiness con calle si el domicilio no se publica.
+
+## GEO / AEO (lean)
+
+- Entidad clara: UNMUTED Language School, responsables, canales, ciudades publicadas.
+- Pasajes citables con precios y formatos reales.
+- No doorway por ciudad.
+- `llms.txt` opcional; Google no lo usa para ranking.
+
+## Anti-patrones
+
+- Schema de cosas que no se ven.
+- Keyword stuffing en ucraniano, español o inglés.
+- Tratar `unmuted.invalid` como dominio de producción.
+- Inventar tráfico, rankings o CWV.

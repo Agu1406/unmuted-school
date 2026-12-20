@@ -1,0 +1,37 @@
+---
+description: Layout, escala de espacio y breakpoints de este sitio.
+alwaysApply: false
+globs: ["src/**/*.{astro,ts,css}"]
+---
+
+# UI: layout y densidad
+
+Precedencia: `DESIGN.md` → esta.
+
+Adaptado de cursor-designer (Spencer Goldade).
+
+## Principios
+
+- Contenido en `.wrap` (`--wrap` 70rem).
+- Orden de lectura = orden visual. En hero estrecho, `DESIGN.md` / `global.css` reordenan kicker, h1, foto y acciones.
+- Espacio solo con `--s1`…`--s7`.
+
+## Breakpoints
+
+- Hasta `39.99rem`: menú + dock.
+- Desde `40rem`: nav de escritorio, sin dock.
+- Desde `53.75rem`: hero a dos columnas.
+
+No inventar más umbrales sin actualizar `DESIGN.md`.
+
+## Responsive
+
+- Una columna en móvil para cursos, packs y equipo.
+- Dock fijo: el `body` usa `padding-bottom: var(--dock-h)`.
+- Sin scroll horizontal.
+
+## Anti-patrones
+
+- Márgenes sueltos en px si hay token.
+- Dock que tape el pie sin padding.
+- Anchos fijos que rompan a 320 px.

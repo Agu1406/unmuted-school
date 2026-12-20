@@ -1,0 +1,32 @@
+---
+description: Qué no debe hacer el agente al diseñar o maquetar en este repo.
+alwaysApply: true
+---
+
+# Restricciones de comportamiento (diseño)
+
+Adaptado de cursor-designer (Spencer Goldade). Gana `DESIGN.md` / anti-IA.
+
+## No hacer
+
+- No instalar Tailwind, MUI, shadcn, Bootstrap ni Chakra. Este repo usa CSS propio.
+- No inventar tokens: leer `DESIGN.md` y `src/styles/tokens.css`.
+- No auto-generar degradados, sombras genéricas ni paletas.
+- No saltarse accesibilidad.
+- No copiar paleta, fotos ni efectos de otros repos o de referencias.
+
+## Cómo usar la documentación
+
+Antes de proponer visual, IA o copy, leer:
+
+- `DESIGN.md`
+- `CONTEXT.md` / `src/data/site.ts`
+- `src/i18n/`
+- Legales en `src/pages/[locale]/aviso-legal.astro`, `privacidad.astro`, `cookies.astro`
+
+Si falta un dato de negocio o legal, decirlo. No inventar dominio, Cal.com ni NIF.
+
+## Alcance
+
+- Always-on: `design-core` y este archivo.
+- Detalle UI: resto de `.cursor/rules/design/*` con globs Astro/CSS.

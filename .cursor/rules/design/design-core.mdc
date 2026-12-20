@@ -1,0 +1,45 @@
+---
+description: Núcleo UX/UI/IA/a11y always-on. Fuente de verdad visual DESIGN.md.
+alwaysApply: true
+---
+
+# Design Core (UNMUTED)
+
+Adaptado de cursor-designer (Spencer Goldade, spencergoldade.ca). Licencia origen GPLv3. En conflicto: ley ES → `IGNORAR.md` / `DESIGN.md` / anti-IA → esta regla.
+
+## Fuentes de verdad
+
+- Visual y movimiento: `DESIGN.md`, `src/styles/tokens.css`, `src/styles/global.css`.
+- Negocio: `CONTEXT.md`, `src/data/site.ts`.
+- Copy: `src/i18n/`.
+- No crear `design/tokens/*` duplicados salvo petición.
+
+## UX
+
+- Estado visible: menú abierto/cerrado, idioma actual, dock de contacto.
+- Flujos reales: escribir por Telegram o WhatsApp, ver precios, elegir curso.
+- Canal principal según locale.
+
+## UI
+
+- Escala `--s1`…`--s7`. Literata + Manrope. Sin valores ad hoc si hay token.
+- CTA primario vs secundario (contacto vs reserva pendiente).
+- Dock móvil según `DESIGN.md`.
+
+## IA
+
+- Jerarquía poco profunda: home, secciones de nav, fichas de curso, legales.
+- Prefijo `/{locale}/` estable.
+- Nav desde `navPaths` en `site.ts`. No inventar secciones.
+
+## Accesibilidad
+
+- WCAG 2.1 AA.
+- Teclado, foco mostaza, un `h1`, skip link, `lang` correcto.
+- Si estética y a11y chocan, no sacrificar a11y en silencio.
+
+## Overrides UNMUTED
+
+- Paleta y prohibidos: `anti-ia-vibecoded.mdc`.
+- Movimiento: solo `DESIGN.md`. Respetar `prefers-reduced-motion`.
+- Sin Tailwind, shadcn ni Lucide.

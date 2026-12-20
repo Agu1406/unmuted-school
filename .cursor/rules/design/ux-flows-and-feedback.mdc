@@ -1,0 +1,32 @@
+---
+description: Flujos de contacto, idioma y feedback de estado.
+alwaysApply: false
+globs: ["src/**/*.{astro,ts,css}"]
+---
+
+# UX: flujos y feedback
+
+Precedencia: `DESIGN.md` → esta.
+
+Adaptado de cursor-designer (Spencer Goldade).
+
+## Flujos de este sitio
+
+1. Entender la oferta (home / cursos / precios).
+2. Resolver dudas (FAQ / método).
+3. Escribir por el canal del locale.
+4. Reserva Cal.com: hoy es una nota, no un flujo de booking.
+
+Cambio de idioma: misma página, otro locale. Si el fetch falla, navegación completa.
+
+## Estado
+
+- Menú: abierto o cerrado, visible en el botón.
+- Idioma: locale actual en el switch y en `html lang`.
+- Cal.com: copy de pendiente, no un spinner eterno.
+
+## Anti-patrones
+
+- Llevar a una URL de reserva inventada.
+- Cambiar de idioma y perder el contexto de la página.
+- Ocultar el canal principal detrás de un formulario que no envía.

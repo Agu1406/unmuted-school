@@ -1,0 +1,69 @@
+---
+description: Referencias visuales, skills de diseño, catálogos y herramientas. Design DNA primero. Look solo de DESIGN.md.
+alwaysApply: true
+---
+
+# Inspiración, skills y herramientas
+
+Fuente: `IGNORAR.md`. Inspiran estructura y movimiento. No copiar código, fotos ni paleta de terceros ni de repos hermanos. **El look lo define `DESIGN.md`.**
+
+Design DNA (`.cursor/skills/design-dna/`): extraer ritmo y layout. **Descartar colores y efectos.**
+
+## Webs
+
+- [lenis.dev](https://lenis.dev): scroll suave.
+- [basement.studio](https://basement.studio): landing interactiva.
+- [shadergradient.co](https://shadergradient.co): fondos 3D.
+- [unicorn.studio](https://unicorn.studio): inspiración.
+
+Lenis, GSAP, Three.js o Lottie no se añaden salvo petición y cambio de `DESIGN.md`. El movimiento actual es el de `DESIGN.md`.
+
+## Skills de diseño (públicas)
+
+No instalar el catálogo entero de motion/3D si `DESIGN.md` no lo pide.
+
+1. Design DNA (`zanwei/design-dna`): ya adaptada en este repo.
+2. Genjutsu: skill de repo `.cursor/skills/genjutsu/`.
+3. GSAP / Three.js / Motion: solo si se piden.
+
+## Skills del repo
+
+- Design DNA: `.cursor/skills/design-dna/`
+- Genjutsu: `.cursor/skills/genjutsu/`
+- SEO/GEO/AEO: `.cursor/skills/seo-geo-aeo/` + rules `seo-geo` / `seo-ia-contenido`
+- Accesibilidad: `.cursor/skills/accessibility-auditing/`
+
+## Skills de usuario (si están instaladas)
+
+- Taste Skill
+- web-design-guidelines
+- image-to-code
+
+Usarlas como criterio. No sustituyen `DESIGN.md`.
+
+## Catálogos (consultar, no volcar)
+
+| Catálogo | Uso aquí |
+|----------|----------|
+| awesome-cursorrules | Ideas de stack. No binders Next. |
+| awesome-cursor-skills | Solo si el usuario pide instalar. |
+| awesome-seo-agent-skills | Índice. Destilar al skill del repo. |
+| Mukiria/seo-geo-aeo | Base del skill local. |
+| Packs SEO masivos | No. |
+| Colecciones enterprise | No. |
+
+Precedencia: ley ES → `IGNORAR.md` / `DESIGN.md` → rules de este repo.
+
+## Rules UX
+
+Pack `.cursor/rules/design/` (cursor-designer, vía repos hermanos). Subordinado a ley ES, `IGNORAR.md`, `DESIGN.md` y al resto de rules.
+
+## Herramientas de QA
+
+- Taste Skill, web-design-guidelines, image-to-code: criterio visual.
+- Playwright + axe: previsto para más adelante. **No está instalado** en este repo. No añadir la dependencia sin pedirlo.
+- Navegador de Cursor: smoke de menú, idioma y dock.
+
+## Repos hermanos
+
+Útiles como proceso (CONTEXT, IGNORAR, rules). Prohibido copiar su paleta, NAP, landings de barrio o copy.

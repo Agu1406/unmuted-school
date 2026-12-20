@@ -8,7 +8,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "check": "node scripts/check-legal.mjs && astro check",
+    "build": "node scripts/check-legal.mjs && astro check && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -17,5 +18,9 @@
     "@fontsource/literata": "^5.2.8",
     "@fontsource/manrope": "^5.2.8",
     "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

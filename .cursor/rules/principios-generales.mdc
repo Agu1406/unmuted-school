@@ -1,0 +1,34 @@
+---
+description: KISS, YAGNI, minimización, secretos, mejora progresiva y URLs estables.
+alwaysApply: true
+---
+
+# Principios generales
+
+Fuente: `IGNORAR.md`.
+
+## Código
+
+- **KISS.** La solución más simple que cumple.
+- **YAGNI.** No construir cuentas, pagos, 3D, Cal.com ni analítica por si acaso.
+- **Separación de datos y presentación.** `site.ts`, i18n y `legal.ts`; las páginas solo leen.
+- **Fallar en voz alta.** Precio, locale o dato de contacto inventado: no publicar en silencio.
+- **Composición.** Piezas pequeñas: Header, Footer, StickyCta, MediaFrame, Button.
+- **Idempotencia.** Un clic de cambio de idioma no debe duplicar historial de forma rota (`site-chrome.ts`).
+
+## Datos y ley
+
+- **Minimización.** RGPD art. 5.
+- **Secretos fuera del repo.**
+- **Sin backup de servidor de contenidos:** el sitio es estático; el origen es git.
+
+## Producto e interfaz
+
+- **Mejora progresiva.** Sin JavaScript se lee, se cambia de idioma por enlace y se abre Telegram o WhatsApp.
+- **Accesibilidad de base.** Contraste, teclado, un `h1`, skip link.
+- **URLs estables.** `/{locale}/privacidad/`, `aviso-legal/`, `cookies/`. Si se mueven, redirección.
+
+## Qué no meter por defecto
+
+- CQRS, microservicios, DDD completo.
+- Singleton para todo.

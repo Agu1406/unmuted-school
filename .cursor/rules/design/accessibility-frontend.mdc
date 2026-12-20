@@ -1,0 +1,42 @@
+---
+description: Accesibilidad frontend: teclado, foco, landmarks, menú e idioma.
+alwaysApply: false
+globs: ["src/**/*.{astro,ts,css}"]
+---
+
+# Accesibilidad frontend
+
+Precedencia: ley ES → `DESIGN.md` → esta.
+
+Adaptado de cursor-designer (Spencer Goldade). Skill de auditoría: `.cursor/skills/accessibility-auditing/`.
+
+## Objetivos
+
+- WCAG 2.1 AA.
+- Skip link, `header`, `main#contenido`, `footer`.
+- Un `h1` por vista. Jerarquía de encabezados coherente.
+
+## Controles de este sitio
+
+- Menú: botón con `aria-expanded` y `aria-controls="mobile-nav"`. Escape cierra. Tab cicla. Al cerrar, foco al botón.
+- Idioma: enlaces con `hreflang`. Tras el swap de `site-chrome.ts`, el foco vuelve al enlace del locale.
+- Dock: enlaces con texto visible, no solo icono (`Icon` es `aria-hidden`).
+- FAQ: `details` / `summary` nativos.
+- Fotos informativas: `alt` desde i18n.
+
+## Foco y teclado
+
+- Foco visible: outline `--focus` sólido `--mustard`.
+- Sin trampas de teclado.
+- Dock y CTAs usables sin JS.
+
+## Contraste
+
+- Texto `--ink` sobre `--cream`. CTA cream sobre burgundy / navy.
+- No comunicar estado solo con color.
+
+## Anti-patrones
+
+- Quitar el outline de foco.
+- Menú solo usable con ratón.
+- `aria-*` para parchear un `div` que debería ser `button` o `a`.

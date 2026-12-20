@@ -1,6 +1,6 @@
 # UNMUTED Language School
 
-Sitio estático de la fase 1: Astro + TypeScript, idiomas `uk` (por defecto), `es` y `en`.
+Sitio estático de la fase 1: Astro + TypeScript, idiomas `uk` (por defecto), `es` y `en`. Node `>=22`.
 
 ## Desarrollo
 
@@ -9,7 +9,14 @@ npm install
 npm run dev
 ```
 
-La raíz `/` redirige a `/uk/`.
+La raíz `/` redirige a `/uk/`. Build: `npm run build`. Preview: `npm run preview`.
+
+## Guías del repo
+
+- [CONTEXT.md](CONTEXT.md): datos del negocio, contacto, precios y marcadores.
+- [DESIGN.md](DESIGN.md): paleta, tipo, CTAs y movimiento.
+- [IGNORAR.md](IGNORAR.md): encargo para la IA (legal, arquitectura, SEO).
+- Rules y skills: `.cursor/rules/` y `.cursor/skills/`.
 
 ## Marcadores
 

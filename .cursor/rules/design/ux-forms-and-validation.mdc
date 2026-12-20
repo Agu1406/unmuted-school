@@ -1,0 +1,35 @@
+---
+description: Formularios en espera. No hay envío en fase 1. Aplicar solo si se monta un form.
+alwaysApply: false
+globs: ["src/**/*.{astro,ts,css}"]
+---
+
+# UX: formularios y validación
+
+Precedencia: ley ES → `IGNORAR.md` → esta.
+
+**Fase 1:** no hay `<form>` en las páginas. El contacto es Telegram / WhatsApp / email. No montar un formulario «para que se vea completo».
+
+Cuando el usuario pida conectar Resend, aplicar:
+
+## Validación
+
+- En servidor: consentimiento, email, mensaje. Honeypot.
+- Inline junto al campo para formato y obligatorios.
+- Conservar lo escrito si falla el envío.
+
+## Errores
+
+- Texto humano, específico, no solo color rojo.
+- Label visible en cada campo. El copy i18n ya tiene `name`, `reply`, `message`, `sendDisabled`.
+
+## Legal
+
+- Actualizar privacidad y cookies **antes** de activar el envío.
+- Rate limit, escape HTML, variables en Production.
+
+## Anti-patrones
+
+- Formulario visible que no envía, sin decirlo.
+- Vaciar todo el form si falla un campo.
+- Recoger teléfono, nivel y adjuntos si no hacen falta.

@@ -1,0 +1,32 @@
+---
+description: Copy público uk/es/en sin tells de IA. UI, metadata y chat.
+alwaysApply: true
+---
+
+# Copy anti-IA
+
+Precedencia: ley ES → `IGNORAR.md` / `DESIGN.md` → esta rule. Referencia descriptiva: Wikipedia Signs of AI writing. Destilado para este sitio trilingüe.
+
+Alcance: copy público nuevo (UI, leads, metadata) y respuestas del agente. El copy ya publicado en `src/i18n/` no se reescribe solo para cumplir esta lista, salvo que el usuario lo pida.
+
+## Puntuación
+
+- En copy `es` nuevo y en el chat: evitar el punto y coma como muletilla. Preferir punto o dos puntos.
+- En copy nuevo de los tres idiomas: evitar el guion largo (`—`). Usar punto, coma, dos puntos o paréntesis.
+- Los titles actuales pueden llevar raya; no cambiarlos en bloque sin petición.
+
+## Sin hinchar
+
+- No puffery: crucial, pivotal, landscape, delve, robust, imprescindible, pilar fundamental, ecosistema, marca un antes y un después.
+- No gerundios de relleno al final (destacando, asegurando, reflejando).
+- No «no solo X, sino también Y» ni «no es X, es Y».
+- No arrancar con Además, En conclusión, Es importante señalar.
+- No tríos de marketing vacíos.
+
+## Cómo escribir
+
+- Frases concretas. Hechos de `CONTEXT.md` / `site.ts` / i18n.
+- Ucraniano, español de España, inglés. El canal de contacto depende del locale.
+- Sin emojis, sin viñetas check, sin jerga de moda.
+- Precios con `formatLessonPrice`. No inventar euros en `uk`/`en` ni UAH en `es`.
+- UI: `DESIGN.md`. Design DNA solo para jerarquía, sin colores ajenos.

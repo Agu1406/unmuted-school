@@ -1,0 +1,61 @@
+---
+description: Prohibido lo que hace que la web parezca plantilla o slop de IA. Paleta, tipografía y movimiento de este repo mandan.
+alwaysApply: true
+---
+
+# No parece hecho con IA
+
+No usar estos patrones. Fuente: `IGNORAR.md`. Paleta, fuentes y movimiento: `DESIGN.md`.
+
+Look de este repo: burgundy `#5c1324`, cream `#f7efe9`, navy `#1a2f45`, mustard de foco. Literata + Manrope. Escala `--s1` a `--s7`. Reveal ya definido, con `prefers-reduced-motion`.
+
+1. Degradado de morado a azul.
+2. Texto del hero con degradado.
+3. Emojis en los titulares.
+4. La fuente Inter en todas partes.
+5. Tarjetas con borde de color.
+6. Tarjetas con glassmorphism.
+7. Modo oscuro de bajo contraste.
+8. Tres cajas con icono en fila como único argumento.
+9. Badge encima del titular.
+10. Iconos Lucide en todas partes (aquí: SVG propios en `Icon.astro`).
+11. shadcn/UI sin tocar.
+12. Fade-in extra al hacer scroll (solo el reveal de `DESIGN.md`).
+13. Botones que se desvanecen al pasar el cursor.
+14. Espaciado inconsistente.
+15. Guiones largos (em dash) en copy nuevo.
+16. Copy genérico de palabras de moda.
+17. Acentos en serif cursiva.
+18. Haz de luz que sigue al cursor.
+19. Space Grotesk + Instrument Serif.
+20. Grano sobre un degradado.
+21. Degradados duros.
+22. Iconos Lucide.
+23. Fondo blanco puro (aquí: `--cream`).
+24. Coloreado arcoíris.
+25. Sombras proyectadas de plantilla.
+26. Tres tarjetas de características vacías en fila.
+27. Emojis.
+28. Liquid glass.
+29. Guiones largos (em dash).
+30. Inter / Geist / Space Grotesk.
+31. Franja de color a la izquierda.
+32. Testimonios falsos.
+33. Rejillas bento.
+34. Ventana de terminal.
+35. «No es X, es Y».
+36. Viñetas con check.
+37. Tres tarifas inventadas (los precios reales salen de `site.ts`).
+38. Sin fotos reales del proyecto.
+39. Esquinas blandas genéricas fuera de los radios de `tokens.css`.
+40. Morado y negro de plantilla.
+41. Sin estado de carga si hay espera asíncrona.
+42. Orbes radiales.
+43. Rejillas de puntos.
+44. Iconos de destello.
+45. Flechas animadas.
+46. Sin aviso legal.
+47. Sin política de privacidad.
+48. Animaciones al pasar el cursor fuera de las ya definidas.
+49. Colores neón.
+50. Colores pastel básicos ajenos a esta paleta.

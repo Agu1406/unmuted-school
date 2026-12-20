@@ -1,0 +1,40 @@
+---
+description: SEO e IA generativa. Contenido útil, no spam, no mitos GEO. Prosa clara en uk/es/en.
+alwaysApply: true
+---
+
+# SEO e IA (contenido)
+
+Prosa y postura Google viven aquí. Auditorías: skill `.cursor/skills/seo-geo-aeo/` y rule `seo-geo.mdc`.
+
+Fuentes (resumen; no copiar páginas enteras):
+
+- [Guía Google: optimización para IA generativa](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=es)
+- Postura pública Google: no hay penalización por ser contenido de IA; mandan calidad, utilidad y spam.
+
+Si choca con RGPD / LOPDGDD / LSSI-CE, gana la ley española.
+
+## Qué priorizar
+
+1. Contenido útil, con hechos de `CONTEXT.md` / `site.ts` / i18n.
+2. SEO técnico: indexable, HTML en el build, hreflang, canonical, móvil.
+3. Evidencia original: fotos del proyecto, precios y canales verificables.
+4. Schema solo si describe la página. FAQ visible antes que markup.
+5. Sin reseñas inventadas.
+6. Medir consultas reales cuando exista dominio. Sin fórmulas mágicas GEO.
+
+## Qué no hacer
+
+- `llms.txt` como requisito de Google.
+- Reescribir copy solo para sistemas de IA.
+- Landings casi iguales por ciudad (Madrid / Málaga / Kyiv) sin valor propio.
+- Detectores de IA como criterio de calidad.
+
+## Prosa
+
+Detalle en `DESIGN.md` → Copy.
+
+- Párrafos con mayúscula y punto.
+- Listas para precios, FAQ y formatos.
+- Valor único por URL e idioma.
+- hreflang: cada locale es una versión, no un doorway.

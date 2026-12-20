@@ -19,6 +19,9 @@ pnpm-debug.log*
 .env.local
 .env.*.local
 
+# LSSI values: never commit
+src/data/legal.local.json
+
 # macOS-specific files
 .DS_Store
 

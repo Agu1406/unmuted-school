@@ -1,0 +1,40 @@
+---
+description: Checklist de QA visual, flujos e a11y antes de dar por cerrado un cambio de UI.
+alwaysApply: false
+globs: ["src/**/*.{astro,ts,css}"]
+---
+
+# Design quality testing
+
+Precedencia: `DESIGN.md` / `IGNORAR.md` → esta.
+
+Adaptado de cursor-designer (Spencer Goldade). Skill de pase final: `.cursor/skills/genjutsu/`.
+
+## Flujos
+
+- ¿Se puede pasar de home a curso, precios y contacto en cada locale?
+- ¿El CTA principal abre Telegram (`uk`) o WhatsApp (`es`/`en`)?
+- ¿El secundario lleva a `/contacto/#calcom` sin fingir reserva?
+
+## Visual e IA
+
+- ¿Tokens de `tokens.css` y tipo Literata + Manrope?
+- ¿Nav y `h1` coinciden con i18n?
+- ¿Dock solo bajo `40rem`?
+
+## Accesibilidad
+
+- Teclado: menú, idioma, dock, FAQ.
+- Foco mostaza visible.
+- `alt` presentes.
+
+## Contenido
+
+- Precios = `site.ts` + `formatLessonPrice`.
+- Sin dominio ni Cal.com inventados.
+- Tres idiomas coherentes.
+
+## Anti-patrones
+
+- Dar por buena una UI que solo se ha mirado en un locale.
+- Tratar el QA de diseño como opcional.

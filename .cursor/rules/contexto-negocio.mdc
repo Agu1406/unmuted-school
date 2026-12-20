@@ -1,0 +1,20 @@
+---
+description: El negocio y las notas largas viven en CONTEXT.md e IGNORAR.md. No inventar datos, reseñas ni afirmaciones.
+alwaysApply: true
+---
+
+# Contexto del negocio
+
+Antes de inventar un dato, un precio, un horario o una afirmación, leer `CONTEXT.md`. Diseño, legal y arquitectura: `IGNORAR.md` y `DESIGN.md`. Si hay conflicto, gana la ley española, luego `IGNORAR.md` y `DESIGN.md`, luego el código.
+
+- Datos de negocio: `src/data/site.ts` (origen: `CONTEXT.md`).
+- Copy: `src/i18n/uk.ts`, `es.ts`, `en.ts`.
+- Legal: `src/data/legal.ts`. Sin NIF, NIE ni domicilio completo en este repo.
+- Precios: UAH en `site.ts`. En `es`, euros vía `src/lib/prices.ts`.
+- Visual: `DESIGN.md` + `src/styles/tokens.css` (burgundy, cream, navy, mustard; Literata + Manrope).
+- CTA: Telegram en `uk`, WhatsApp en `es`/`en`. `contacts.calcomUrl` es `null`.
+- Dominio: marcador `https://unmuted.invalid` hasta `SITE_URL` real.
+- Design DNA: skill `.cursor/skills/design-dna/` (descartar colores y efectos ajenos).
+- UX lean: `.cursor/rules/design/` subordinadas a `DESIGN.md`.
+- Seguridad: `seguridad-web.mdc`.
+- No reseñas, cifras de alumnos ni fotos de IA presentadas como el equipo.

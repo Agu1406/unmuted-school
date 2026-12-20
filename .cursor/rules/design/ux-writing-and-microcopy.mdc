@@ -1,0 +1,35 @@
+---
+description: Microcopy de UI en uk, es y en. El copy largo vive en i18n.
+alwaysApply: false
+globs: ["src/**/*.{astro,ts,css}"]
+---
+
+# UX writing y microcopy
+
+Precedencia: `DESIGN.md` → `copy-anti-ia` → `seo-ia-contenido` → esta.
+
+Adaptado de cursor-designer (Spencer Goldade).
+
+## Voz
+
+- Clara y directa. Tres idiomas, mismo hecho.
+- Tuteo en español.
+- Canal correcto: Telegram en `uk`, WhatsApp en `es`/`en`.
+
+## Etiquetas
+
+- El botón dice la acción: «Escribir por WhatsApp», no «Enviar».
+- Menú / Cerrar según estado (`data-open` / `data-close`).
+- Reserva: dejar claro que Cal.com está pendiente. No fingir un booking.
+
+## Mensajes
+
+- 404: qué pasó y cómo volver al inicio del locale.
+- Precio: siempre con moneda del locale.
+- Recurso externo: el enlace dice Abrir / equivalente.
+
+## Anti-patrones
+
+- «Click here» / «Más info» sin destino.
+- Mezclar idiomas en la misma vista.
+- Inventar plazos, plazas o urgencia.

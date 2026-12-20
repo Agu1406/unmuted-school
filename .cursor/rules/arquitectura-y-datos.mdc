@@ -1,0 +1,41 @@
+---
+description: SOLID, DRY y una sola fuente de verdad. Este sitio estático no tiene CRUD de cuentas.
+alwaysApply: true
+---
+
+# Arquitectura y datos
+
+Aplicar SOLID, DRY, KISS y YAGNI. Fuente: `IGNORAR.md`.
+
+## SOLID
+
+- **S**: una responsabilidad por módulo (`cta.ts`, `prices.ts`, `paths.ts`, i18n).
+- **O**: ampliar con código nuevo.
+- **L**: respetar tipos `Locale` y `Messages`.
+- **I**: no mezclar legal, precios y chrome en un solo contrato hinchado.
+- **D**: páginas dependen de `site.ts`, i18n y `legal.ts`.
+
+## DRY
+
+No duplicar teléfonos, handles, precios ni párrafos legales en componentes. Extraer solo si hay repetición real.
+
+Fuentes:
+
+- Negocio: `src/data/site.ts`
+- Copy: `src/i18n/`
+- Legal: `src/data/legal.ts`
+- Rutas: `src/lib/paths.ts`
+
+## Singleton
+
+Solo si hace falta una instancia (p. ej. el chrome de `site-chrome.ts`). No un almacén global.
+
+## Datos personales
+
+Hoy no hay altas ni base de datos. Si más adelante hay formulario o fichas:
+
+1. Minimizar campos.
+2. Ante una baja o supresión: inactivar si hay sistema; suprimir solo si no hay base legal para conservar.
+3. En duda: no borrar a ciegas; señalar el choque legal.
+
+No copiar el flujo de cuentas de otros repos: aquí no aplica.

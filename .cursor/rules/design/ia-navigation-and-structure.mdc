@@ -1,0 +1,35 @@
+---
+description: Arquitectura de información, navegación e idiomas.
+alwaysApply: false
+globs: ["src/**/*.{astro,ts,css}"]
+---
+
+# IA: navegación y estructura
+
+Precedencia: ley ES → `IGNORAR.md` / `DESIGN.md` → esta.
+
+Adaptado de cursor-designer (Spencer Goldade).
+
+## Fundamentos
+
+- Jerarquía poco profunda: locale → sección → ficha de curso.
+- Agrupar por lo que busca quien aprende: cursos, método, precios, contacto.
+- Nav estable: `navPaths` en `src/data/site.ts`.
+
+## Navegación
+
+- Indicador de página actual: `aria-current="page"` en cabecera.
+- Cambio de idioma: `LanguageSwitch.astro` + `switchLocalePath`. Conservar la ruta equivalente.
+- `/` redirige a `/uk/`. Todas las páginas públicas llevan prefijo de locale.
+- Dock y CTAs: mismos destinos que `ctaLinks`.
+
+## Etiquetas
+
+- Sustantivos claros: Cursos, Método, Equipo, Precios, Preguntas, Contacto (y equivalentes uk/en).
+- Misma etiqueta en nav, `h1` y enlaces internos cuando hablen de lo mismo.
+
+## Anti-patrones
+
+- No crear secciones de primer nivel sin sitio en la nav o en el pie.
+- No enterrar precios o contacto.
+- No usar un slug distinto por idioma: las rutas son las mismas (`cursos`, `metodo`, …).
