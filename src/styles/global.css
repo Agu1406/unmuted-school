@@ -915,13 +915,8 @@ details p {
 
 /* --bp-nav is 40rem. CSS variables cannot be used inside @media. */
 @media (min-width: 40rem) {
-  :root {
-    --dock-h: 0px;
-  }
-
   .menu-btn,
-  .nav-panel,
-  .dock {
+  .nav-panel {
     display: none !important;
   }
 
@@ -962,6 +957,14 @@ details p {
 
 /* --bp-wide is 53.75rem. */
 @media (min-width: 53.75rem) {
+  :root {
+    --dock-h: 0px;
+  }
+
+  .dock {
+    display: none !important;
+  }
+
   .split,
   .team-grid,
   .price-tables {
@@ -1340,6 +1343,11 @@ details p {
   display: flex;
   align-items: flex-start;
   gap: var(--s2);
+}
+
+.fact-list .icon {
+  margin-top: 0.15rem;
+  color: var(--burgundy);
 }
 
 .stat {
@@ -1747,8 +1755,8 @@ details p {
 .home-hero-copy {
   display: grid;
   align-content: start;
-  gap: var(--s1);
-  padding: var(--s1) var(--s3) var(--s2);
+  gap: var(--s2);
+  padding: var(--s2) var(--s3) var(--s3);
 }
 
 .home-hero .kicker {
@@ -1767,20 +1775,20 @@ details p {
 
 .home-hero h1 {
   margin: 0;
-  font-size: clamp(1.5rem, 6.2vw, var(--text-3xl));
+  font-size: clamp(var(--text-2xl), 7vw, var(--text-3xl));
   line-height: var(--leading-tight);
 }
 
 .home-hero .offer,
 .home-hero .lead {
   margin-bottom: 0;
-  font-size: var(--text-sm);
-  line-height: var(--leading-snug);
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
 }
 
 .home-hero .cta-row {
-  margin-top: var(--s1);
-  gap: var(--s1);
+  margin-top: var(--s2);
+  gap: var(--s2);
 }
 
 .home-hero .btn-primary {
@@ -1994,17 +2002,40 @@ details p {
 }
 
 .section-burgundy .course-card p,
+.section-navy .course-card p,
 .section-burgundy .step-card p,
 .section-burgundy .level-card p,
 .section-burgundy .card p {
   color: var(--gray);
 }
 
+.section-navy a.course-card {
+  color: var(--ink);
+}
+
+.section-navy .chips li {
+  color: var(--burgundy);
+  border-color: var(--line);
+}
+
+.section-navy .chips li.is-muted {
+  color: var(--gray);
+}
+
+.section-navy .course-card-action,
+.section-navy .course-card:hover .course-card-action,
+.section-navy .course-card:active .course-card-action {
+  color: var(--cream);
+}
+
 .section-burgundy details p,
 .section-burgundy .resource-row .muted,
-.section-navy .muted,
-.section-navy .media-frame figcaption {
+.section-navy .muted {
   color: var(--on-navy);
+}
+
+.section-navy .media-frame figcaption {
+  color: var(--gray);
 }
 
 .section-burgundy details,
@@ -2117,6 +2148,32 @@ details p {
   color: var(--burgundy);
 }
 
+.section-burgundy .card a.btn-primary,
+.section-burgundy .person a.btn-primary,
+.section-navy .card a.btn-primary,
+.section-navy .person a.btn-primary {
+  background: var(--burgundy);
+  color: var(--cream);
+}
+
+.section-burgundy .card a.btn-secondary,
+.section-burgundy .person a.btn-secondary,
+.section-navy .card a.btn-secondary,
+.section-navy .person a.btn-secondary {
+  color: var(--navy);
+  border-color: var(--navy);
+}
+
+.person .btn {
+  width: 100%;
+}
+
+.team-more {
+  display: flex;
+  justify-content: center;
+  margin: var(--s4) 0 0;
+}
+
 @media (min-width: 40rem) {
   .course-card-body p {
     min-height: calc(var(--course-summary-lines) * var(--text-md) * var(--leading-body));
@@ -2162,7 +2219,7 @@ details p {
 
 @media (min-width: 40rem) {
   .home-hero {
-    min-height: calc(100svh - var(--header-h));
+    min-height: calc(100svh - var(--header-h) - var(--dock-h));
     justify-content: center;
   }
 
@@ -2171,7 +2228,7 @@ details p {
   }
 
   .home-hero-copy {
-    gap: var(--s2);
+    gap: var(--s3);
     padding: var(--s5) var(--s4);
   }
 
@@ -2190,7 +2247,7 @@ details p {
   }
 
   .home-hero .cta-row {
-    margin-top: var(--s2);
+    margin-top: var(--s3);
     gap: var(--s2);
   }
 }
@@ -2232,18 +2289,26 @@ details p {
     grid-column: 1;
     grid-row: 1;
     align-content: center;
+    gap: var(--s3);
     padding: var(--s6) var(--s5);
-    background: var(--cream);
+    background: var(--burgundy);
+    color: var(--cream);
   }
 
+  .home-hero-copy :focus-visible {
+    box-shadow: 0 0 0 calc(var(--focus) + var(--stroke-mark)) var(--cream);
+  }
+
+  .home-hero .breadcrumbs,
+  .home-hero .breadcrumbs a,
   .home-hero .kicker,
   .home-hero h1 {
-    color: var(--burgundy);
+    color: var(--cream);
   }
 
   .home-hero .offer,
   .home-hero .lead {
-    color: var(--ink);
+    color: var(--on-navy);
     font-size: var(--text-md);
   }
 
@@ -2251,19 +2316,34 @@ details p {
     font-size: var(--text-lg);
   }
 
-  .home-hero .btn-primary {
+  .home-hero-copy .btn-primary {
+    background: var(--cream);
+    color: var(--burgundy);
+  }
+
+  .home-hero-copy .btn-primary:hover {
+    background: var(--cream-2);
+    color: var(--burgundy-deep);
+  }
+
+  .home-hero-copy .btn-secondary {
+    color: var(--cream);
+    border-color: var(--cream);
+  }
+
+  .home-hero-copy .btn-secondary:hover {
+    background: color-mix(in srgb, var(--cream) 16%, transparent);
+    color: var(--cream);
+  }
+
+  .home-hero-form .btn-primary {
     background: var(--burgundy);
     color: var(--cream);
   }
 
-  .home-hero .btn-primary:hover {
+  .home-hero-form .btn-primary:hover {
     background: var(--burgundy-deep);
     color: var(--cream);
-  }
-
-  .home-hero .btn-secondary {
-    color: var(--navy);
-    border-color: var(--navy);
   }
 
   .home-hero .cta-row {

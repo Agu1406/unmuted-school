@@ -2,6 +2,7 @@
 import spain from '../../assets/photos/spain.jpg';
 import cristina from '../../assets/photos/teacher.jpg';
 import agustin from '../../assets/photos/team-agustin.jpg';
+import Button from '../../components/Button.astro';
 import Card from '../../components/Card.astro';
 import CloseCta from '../../components/CloseCta.astro';
 import CourseList from '../../components/CourseList.astro';
@@ -12,7 +13,7 @@ import MediaFrame from '../../components/MediaFrame.astro';
 import Section from '../../components/Section.astro';
 import Split from '../../components/Split.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { localePath, prices } from '../../data/site';
+import { contacts, localePath, prices } from '../../data/site';
 import { t } from '../../i18n';
 import { fill } from '../../lib/copy';
 import { localeStaticPaths, requireLocale } from '../../lib/paths';
@@ -30,9 +31,9 @@ const groupPrice = formatLessonPrice(locale, prices.spanish.group);
 
 <BaseLayout locale={locale} title={copy.home.title} description={copy.home.description}>
   <HomeHero locale={locale} pathname={Astro.url.pathname} />
-  <CloseCta locale={locale} />
+  <CloseCta locale={locale} tone="cream" />
 
-  <Section title={copy.home.coursesTitle} lead={copy.home.coursesLead} tone="cream" reveal>
+  <Section title={copy.home.coursesTitle} lead={copy.home.coursesLead} tone="navy" reveal>
     <CourseList locale={locale} heading="h3" />
     <MediaFrame
       src={spain}
@@ -44,7 +45,7 @@ const groupPrice = formatLessonPrice(locale, prices.spanish.group);
     />
   </Section>
 
-  <Section title={copy.home.methodSection} tone="navy" reveal>
+  <Section title={copy.home.methodSection} tone="cream" reveal>
     <Split class="equal-panels">
       <div class="panel-card">
         <div class="icon-label">
@@ -82,7 +83,7 @@ const groupPrice = formatLessonPrice(locale, prices.spanish.group);
     </Split>
   </Section>
 
-  <Section title={copy.home.teamTitle} lead={copy.home.teamLead} tone="cream" reveal>
+  <Section title={copy.home.teamTitle} lead={copy.home.teamLead} tone="burgundy" reveal>
     <div class="team-grid">
       <Card class="person">
         <MediaFrame
@@ -98,6 +99,9 @@ const groupPrice = formatLessonPrice(locale, prices.spanish.group);
         <p class="place">{copy.team.cristina.role}</p>
         <p class="muted">{copy.team.cristina.place}</p>
         <p>{copy.team.cristina.bio}</p>
+        <Button href={contacts.instagramUrl} variant="secondary" rel="noopener noreferrer" icon="instagram">
+          {copy.team.cristina.instagram}
+        </Button>
       </Card>
       <Card class="person">
         <MediaFrame
@@ -112,13 +116,13 @@ const groupPrice = formatLessonPrice(locale, prices.spanish.group);
         <p class="place">{copy.team.agustin.role}</p>
         <p class="muted">{copy.team.agustin.place}</p>
         <p>{copy.team.agustin.bio}</p>
-        <p>
-          <a class="text-link" href="https://agustinmarquez.dev" rel="noopener noreferrer">{copy.team.agustin.site}</a>
-        </p>
+        <Button href={contacts.agustinSiteUrl} variant="secondary" rel="noopener noreferrer" icon="arrow">
+          {copy.team.agustin.site}
+        </Button>
       </Card>
     </div>
-    <p>
-      <a class="text-link" href={localePath(locale, 'equipo/')}>{copy.home.more}</a>
+    <p class="team-more">
+      <Button href={localePath(locale, 'equipo/')} variant="secondary">{copy.home.more}</Button>
     </p>
   </Section>
 

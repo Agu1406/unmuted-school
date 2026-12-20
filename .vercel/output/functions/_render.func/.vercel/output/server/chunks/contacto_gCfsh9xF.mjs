@@ -286,7 +286,8 @@ var catalog = {
 				role: "Засновниця, викладачка іспанської",
 				place: "Київ + онлайн · очно в Малага",
 				bio: "Я Христя, засновниця UNMUTED та викладачка іспанської. П’ять років жила в Іспанії, самостійно пройшла шлях від нуля до C1 і тепер допомагаю іншим закохатися в мову. Створила UNMUTED, бо хотіла зробити навчання цікавим, живим.",
-				photoAlt: "Христя крупним планом на терасі в Іспанії"
+				photoAlt: "Христя крупним планом на терасі в Іспанії",
+				instagram: "Instagram"
 			},
 			agustin: {
 				name: "Agustín",
@@ -663,7 +664,8 @@ var catalog = {
 				role: "Fundadora y profesora de español",
 				place: "Puente en ucraniano · Kyiv y online · presencial en Málaga",
 				bio: "Soy Khrystyna, fundadora de UNMUTED y profesora de español. Viví cinco años en España, recorrí sola el camino de cero a C1 y ahora ayudo a otras personas a enamorarse del idioma. Creé UNMUTED porque quería que aprender fuera interesante y vivo.",
-				photoAlt: "Cristina en una terraza de España, de cerca"
+				photoAlt: "Cristina en una terraza de España, de cerca",
+				instagram: "Instagram"
 			},
 			agustin: {
 				name: "Agustín",
@@ -1041,7 +1043,8 @@ var catalog = {
 				role: "Founder and Spanish teacher",
 				place: "Ukrainian bridge · Kyiv and online · in person in Málaga",
 				bio: "I am Khrystyna, founder of UNMUTED and a Spanish teacher. I lived in Spain for five years, went from zero to C1 on my own, and now help other people fall in love with the language. I created UNMUTED because I wanted learning to feel interesting and alive.",
-				photoAlt: "Cristina close up on a terrace in Spain"
+				photoAlt: "Cristina close up on a terrace in Spain",
+				instagram: "Instagram"
 			},
 			agustin: {
 				name: "Agustín",

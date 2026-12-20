@@ -4,7 +4,7 @@
  *
  * @author Agu1406
  * @since 20/12/2026
- * @version 1.2.0
+ * @version 1.3.0
  */
 import { t } from '../i18n';
 import type { Locale } from '../data/site';
@@ -12,13 +12,14 @@ import CtaGroup from './CtaGroup.astro';
 
 interface Props {
   locale: Locale;
+  tone?: 'burgundy' | 'cream';
 }
 
-const { locale } = Astro.props;
+const { locale, tone = 'burgundy' } = Astro.props;
 const copy = t(locale);
 ---
 
-<section class="section section-burgundy close-cta" data-reveal>
+<section class:list={['section', `section-${tone}`, 'close-cta']} data-reveal>
   <div class="wrap">
     <p class="kicker">{copy.close.kicker}</p>
     <h2>{copy.close.title}</h2>

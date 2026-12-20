@@ -1,0 +1,1 @@
+import{r as e}from"./site.jSo_jC-Z.js";import{t}from"./locale-pref.CwdkslfU.js";var n=t()??`uk`;location.replace(e(n));

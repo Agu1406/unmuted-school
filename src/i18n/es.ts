@@ -223,6 +223,7 @@ export const es: Messages = {
       place: 'Puente en ucraniano · Kyiv y online · presencial en Málaga',
       bio: 'Soy Khrystyna, fundadora de UNMUTED y profesora de español. Viví cinco años en España, recorrí sola el camino de cero a C1 y ahora ayudo a otras personas a enamorarse del idioma. Creé UNMUTED porque quería que aprender fuera interesante y vivo.',
       photoAlt: 'Cristina en una terraza de España, de cerca',
+      instagram: 'Instagram',
     },
     agustin: {
       name: 'Agustín',

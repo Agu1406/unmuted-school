@@ -1,1 +1,0 @@
-import{n as e}from"./site.pz1-cyNR.js";var t=`unmuted-locale`;function n(){try{let t=localStorage.getItem(`unmuted-locale`)??void 0;return e(t)?t:null}catch{return null}}function r(e){try{localStorage.setItem(t,e)}catch{}}export{r as n,n as t};

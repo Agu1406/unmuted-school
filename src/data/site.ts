@@ -25,6 +25,7 @@ export const contacts = {
   instagramHandle: '@unmuted.school',
   tiktokUrl: 'https://www.tiktok.com/@laprofecristy23',
   tiktokHandle: '@laprofecristy23',
+  agustinSiteUrl: 'https://agustinmarquez.dev',
   emails: {
     agustin: 'agustin6041@outlook.es',
     cristina: 'storonskakhrystyna@gmail.com',

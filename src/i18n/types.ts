@@ -149,6 +149,7 @@ export type Messages = {
       place: string;
       bio: string;
       photoAlt: string;
+      instagram: string;
     };
     agustin: {
       name: string;
