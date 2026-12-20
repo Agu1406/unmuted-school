@@ -1,0 +1,68 @@
+---
+/**
+ * Migas visibles: inicio y página actual.
+ *
+ * @author Agu1406
+ * @since 20/12/2026
+ * @version 1.0.0
+ */
+import { localePath, type Locale } from '../data/site';
+import { t } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  pathname: string;
+  current: string;
+}
+
+const { locale, pathname, current } = Astro.props;
+const copy = t(locale);
+const home = localePath(locale);
+const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
+const parts = path.split('/').filter(Boolean);
+const section = parts[1];
+const sectionHref = section ? localePath(locale, `${section}/`) : home;
+const sectionLabel =
+  section === 'cursos'
+    ? copy.nav.courses
+    : section === 'metodo'
+      ? copy.nav.method
+      : section === 'equipo'
+        ? copy.nav.team
+        : section === 'precios'
+          ? copy.nav.prices
+          : section === 'faq'
+            ? copy.nav.faq
+            : section === 'contacto'
+              ? copy.nav.contact
+              : section === 'recursos'
+                ? copy.resources.h1
+                : section === 'aviso-legal'
+                  ? copy.footer.legal
+                  : section === 'privacidad'
+                    ? copy.footer.privacy
+                    : section === 'cookies'
+                      ? copy.footer.cookies
+                      : current;
+const isHome = path === home;
+const isSection = Boolean(section) && parts.length === 2;
+const currentLabel = current || copy.notFound.h1;
+---
+
+{
+  !isHome && (
+    <nav class="breadcrumbs" aria-label={copy.crumbs.label}>
+      <ol>
+        <li>
+          <a href={home}>{copy.crumbs.home}</a>
+        </li>
+        {!isSection && section && (
+          <li>
+            <a href={sectionHref}>{sectionLabel}</a>
+          </li>
+        )}
+        <li aria-current="page">{currentLabel}</li>
+      </ol>
+    </nav>
+  )
+}

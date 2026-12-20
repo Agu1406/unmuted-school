@@ -1,7 +1,9 @@
 ---
 import CloseCta from '../../../components/CloseCta.astro';
 import Icon from '../../../components/Icon.astro';
-import MediaFrame from '../../../components/MediaFrame.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Section from '../../../components/Section.astro';
+import TrialBand from '../../../components/TrialBand.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { t } from '../../../i18n';
 import { courseMedia } from '../../../lib/course-media';
@@ -23,18 +25,28 @@ const course = copy.courses.items[slug];
   description={course.summary}
   path={`cursos/${slug}/`}
 >
-  <article class="wrap page-hero">
-    <div class="split">
-      <div>
-        <p class="kicker kicker-icon">
-          <Icon name={courseMedia[slug].icon} />
-          <span>{copy.nav.courses}</span>
-        </p>
-        <h1>{course.name}</h1>
-        <p class="lead">{course.summary}</p>
-      </div>
-      <MediaFrame src={courseMedia[slug].photo} alt={course.photoAlt} ratio="landscape" />
-    </div>
+  <PageHero
+    locale={locale}
+    pathname={Astro.url.pathname}
+    as="article"
+    kicker={copy.nav.courses}
+    title={course.name}
+    lead={course.summary}
+    photo={courseMedia[slug].photo}
+    photoAlt={course.photoAlt}
+    caption={course.photoCaption}
+    objectPosition={
+      slug === 'espanol'
+        ? '48% 82%'
+        : slug === 'dele'
+          ? '42% 58%'
+          : slug === 'spanish-for-travel'
+            ? '50% 62%'
+            : '50% 42%'
+    }
+  />
+  <CloseCta locale={locale} />
+  <Section title={copy.courses.detailTitle} tone="cream">
     <div class="prose">
       {course.body.map((paragraph) => <p>{paragraph}</p>)}
     </div>
@@ -58,6 +70,6 @@ const course = copy.courses.items[slug];
         ))
       }
     </ul>
-    <CloseCta locale={locale} />
-  </article>
+  </Section>
+  <TrialBand locale={locale} />
 </BaseLayout>

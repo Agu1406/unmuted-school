@@ -1,4 +1,11 @@
 ---
+/**
+ * Invitación a la clase de prueba, justo después del hero.
+ *
+ * @author Agu1406
+ * @since 20/12/2026
+ * @version 1.2.0
+ */
 import { t } from '../i18n';
 import type { Locale } from '../data/site';
 import CtaGroup from './CtaGroup.astro';
@@ -11,11 +18,11 @@ const { locale } = Astro.props;
 const copy = t(locale);
 ---
 
-<section class="close-cta" data-reveal>
-  <div class="close-cta-copy">
+<section class="section section-burgundy close-cta" data-reveal>
+  <div class="wrap">
     <p class="kicker">{copy.close.kicker}</p>
     <h2>{copy.close.title}</h2>
     <p>{copy.close.lead}</p>
+    <CtaGroup locale={locale} />
   </div>
-  <CtaGroup locale={locale} />
 </section>

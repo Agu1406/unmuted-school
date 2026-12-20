@@ -1,0 +1,18 @@
+---
+/**
+ * Dos columnas a partir de --bp-wide.
+ *
+ * @author Agu1406
+ * @since 20/12/2026
+ * @version 1.0.0
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['split', className]}>
+  <slot />
+</div>

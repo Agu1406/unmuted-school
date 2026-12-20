@@ -3,7 +3,9 @@ import cristina from '../../assets/photos/teacher-street.jpg';
 import CloseCta from '../../components/CloseCta.astro';
 import CtaGroup from '../../components/CtaGroup.astro';
 import Icon from '../../components/Icon.astro';
-import MediaFrame from '../../components/MediaFrame.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import TrialBand from '../../components/TrialBand.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { contacts } from '../../data/site';
 import { t } from '../../i18n';
@@ -16,7 +18,6 @@ export function getStaticPaths() {
 
 const locale = requireLocale(Astro.params.locale);
 const copy = t(locale);
-
 const channels =
   locale === 'uk'
     ? [
@@ -47,24 +48,23 @@ const emails = [
   })}
   path="contacto/"
 >
-  <section class="wrap page-hero">
-    <div class="split">
-      <div>
-        <p class="kicker">UNMUTED</p>
-        <h1>{copy.contact.h1}</h1>
-        <p class="lead">{copy.contact.lead}</p>
-        <p>{copy.contact.writeLead}</p>
-        <CtaGroup locale={locale} />
-      </div>
-      <MediaFrame
-        src={cristina}
-        alt={copy.contact.photoAlt}
-        caption={copy.contact.photoCaption}
-        ratio="portrait"
-      />
-    </div>
+  <PageHero
+    locale={locale}
+    pathname={Astro.url.pathname}
+    kicker="UNMUTED"
+    title={copy.contact.h1}
+    lead={copy.contact.lead}
+    photo={cristina}
+    photoAlt={copy.contact.photoAlt}
+    caption={copy.contact.photoCaption}
+    objectPosition="50% 52%"
+  >
+    <p>{copy.contact.writeLead}</p>
+    <CtaGroup locale={locale} />
+  </PageHero>
+  <CloseCta locale={locale} />
 
-    <h2>{copy.contact.channels}</h2>
+  <Section tone="cream" title={copy.contact.channels}>
     <div class="channel-grid">
       {
         channels.map((channel) => (
@@ -95,14 +95,17 @@ const emails = [
         ))
       }
     </div>
+  </Section>
 
-    <section id="calcom" class="note">
+  <Section tone="navy" title={copy.contact.calcomTitle}>
+    <div id="calcom" class="note">
       <p class="icon-label">
         <Icon name="calendar" />
         <strong>{copy.cta.bookPending}</strong>
       </p>
       <p>{copy.cta.bookPendingNote}</p>
-    </section>
-    <CloseCta locale={locale} />
-  </section>
+    </div>
+  </Section>
+
+  <TrialBand locale={locale} status />
 </BaseLayout>

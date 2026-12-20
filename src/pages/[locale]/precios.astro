@@ -1,13 +1,17 @@
 ---
+import photo from '../../assets/photos/desk-snow.png';
 import CloseCta from '../../components/CloseCta.astro';
 import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
 import PriceTable from '../../components/PriceTable.astro';
+import Section from '../../components/Section.astro';
+import TrialBand from '../../components/TrialBand.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { prices } from '../../data/site';
 import { t } from '../../i18n';
 import { localeStaticPaths, requireLocale } from '../../lib/paths';
 import { fill } from '../../lib/copy';
-import { formatLessonPrice } from '../../lib/prices';
+import { formatLessonPrice, formatTrialPrice } from '../../lib/prices';
 
 export function getStaticPaths() {
   return localeStaticPaths();
@@ -15,6 +19,7 @@ export function getStaticPaths() {
 
 const locale = requireLocale(Astro.params.locale);
 const copy = t(locale);
+const trialPrice = formatTrialPrice(locale);
 
 const tables = [
   { title: copy.prices.spanish, data: prices.spanish, icon: 'speech' as const },
@@ -26,7 +31,7 @@ const tables = [
     { label: copy.prices.individual, value: formatLessonPrice(locale, table.data.individual, copy.prices.perHour) },
     { label: copy.prices.pair, value: formatLessonPrice(locale, table.data.pair, copy.prices.perHour) },
     { label: copy.prices.group, value: formatLessonPrice(locale, table.data.group, copy.prices.perHour) },
-    { label: copy.prices.trial, value: formatLessonPrice(locale, table.data.trial), trial: true },
+    { label: copy.prices.trial, value: trialPrice, trial: true },
   ],
 }));
 
@@ -40,23 +45,31 @@ const packs = prices.packs.map((pack, index) => ({
 <BaseLayout
   locale={locale}
   title={copy.prices.title}
-  description={fill(copy.prices.description, { price: formatLessonPrice(locale, prices.spanish.trial) })}
+  description={fill(copy.prices.description, { price: trialPrice })}
   path="precios/"
 >
-  <section class="wrap page-hero">
-    <p class="kicker">UNMUTED</p>
-    <h1>{copy.prices.h1}</h1>
-    <p class="lead">{copy.prices.lead}</p>
-
+  <PageHero
+    locale={locale}
+    pathname={Astro.url.pathname}
+    kicker="UNMUTED"
+    title={copy.prices.h1}
+    lead={copy.prices.lead}
+    photo={photo}
+    photoAlt={copy.prices.photoAlt}
+    caption={copy.prices.photoCaption}
+  >
     <article class="trial-card" data-reveal>
       <p class="icon-label">
         <Icon name="clock" />
         <span>{copy.prices.trial}</span>
       </p>
-      <p class="trial-price">{formatLessonPrice(locale, prices.spanish.trial)}</p>
+      <p class="trial-price">{trialPrice}</p>
       <p>{copy.prices.trialLead}</p>
     </article>
+  </PageHero>
+  <CloseCta locale={locale} />
 
+  <Section title={copy.prices.sectionTitle} tone="cream">
     <div class="price-tables">
       {
         tables.map((table) => (
@@ -64,8 +77,9 @@ const packs = prices.packs.map((pack, index) => ({
         ))
       }
     </div>
+  </Section>
 
-    <h2 class="packs-title">{copy.prices.packsTitle}</h2>
+  <Section title={copy.prices.packsTitle} tone="navy">
     <div class="pack-grid">
       {
         packs.map((pack) => (
@@ -79,8 +93,12 @@ const packs = prices.packs.map((pack, index) => ({
         ))
       }
     </div>
+  </Section>
+
+  <Section title={copy.prices.notesTitle} tone="cream">
     {copy.prices.conversionNote && <p class="note">{copy.prices.conversionNote}</p>}
     <p class="note">{copy.prices.note}</p>
-    <CloseCta locale={locale} />
-  </section>
+  </Section>
+
+  <TrialBand locale={locale} />
 </BaseLayout>

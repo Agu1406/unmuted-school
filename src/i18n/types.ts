@@ -3,6 +3,7 @@ export type CourseCopy = {
   summary: string;
   body: string[];
   photoAlt: string;
+  photoCaption: string;
   levels: { name: string; format: string; duration: string }[];
 };
 
@@ -11,6 +12,7 @@ export type Messages = {
   skip: string;
   brandTag: string;
   nav: {
+    home: string;
     courses: string;
     method: string;
     team: string;
@@ -21,11 +23,40 @@ export type Messages = {
     close: string;
   };
   langSwitch: string;
+  langNames: Record<'uk' | 'es' | 'en', string>;
   cta: {
     telegram: string;
     whatsapp: string;
+    telegramShort: string;
+    whatsappShort: string;
     bookPending: string;
+    bookPendingShort: string;
+    bookPendingAria: string;
     bookPendingNote: string;
+  };
+  form: {
+    title: string;
+    lead: string;
+    name: string;
+    email: string;
+    course: string;
+    coursePlaceholder: string;
+    message: string;
+    privacy: string;
+    privacyLink: string;
+    adult: string;
+    submit: string;
+    sending: string;
+    sent: string;
+    unconfigured: string;
+    consent: string;
+    nameError: string;
+    emailError: string;
+    courseError: string;
+    messageError: string;
+    rate: string;
+    sendError: string;
+    honeypot: string;
   };
   footer: {
     rights: string;
@@ -35,6 +66,14 @@ export type Messages = {
     follow: string;
     city: string;
     primary: string;
+    pages: string;
+    channels: string;
+    legalNav: string;
+    site: string;
+  };
+  crumbs: {
+    label: string;
+    home: string;
   };
   close: {
     kicker: string;
@@ -63,6 +102,8 @@ export type Messages = {
     pricesLead: string;
     fromPrice: string;
     more: string;
+    methodSection: string;
+    teamLead: string;
   };
   courses: {
     title: string;
@@ -80,6 +121,10 @@ export type Messages = {
     byProgramme: string;
     levelChips: Record<'espanol' | 'english' | 'spanish-for-travel' | 'dele', string>;
     formatChips: Record<'individual' | 'pair' | 'group', string>;
+    noPair: string;
+    noGroup: string;
+    sectionTitle: string;
+    detailTitle: string;
   };
   method: {
     title: string;
@@ -89,12 +134,15 @@ export type Messages = {
     steps: { title: string; body: string }[];
     photoAlt: string;
     photoCaption: string;
+    sectionTitle: string;
   };
   team: {
     title: string;
     description: string;
     h1: string;
     lead: string;
+    photoAlt: string;
+    photoCaption: string;
     cristina: {
       name: string;
       role: string;
@@ -104,8 +152,13 @@ export type Messages = {
     };
     agustin: {
       name: string;
+      role: string;
+      place: string;
+      bio: string;
       photoAlt: string;
+      site: string;
     };
+    sectionTitle: string;
   };
   prices: {
     title: string;
@@ -126,6 +179,10 @@ export type Messages = {
     pack24: string;
     conversionNote?: string;
     note: string;
+    sectionTitle: string;
+    notesTitle: string;
+    photoAlt: string;
+    photoCaption: string;
   };
   faq: {
     title: string;
@@ -134,6 +191,7 @@ export type Messages = {
     photoAlt: string;
     photoCaption: string;
     items: { q: string; a: string }[];
+    sectionTitle: string;
   };
   resources: {
     title: string;
@@ -153,6 +211,7 @@ export type Messages = {
       | 'British Council',
       string
     >;
+    sectionTitle: string;
   };
   contact: {
     title: string;
@@ -164,6 +223,12 @@ export type Messages = {
     writeLead: string;
     channels: string;
     email: string;
+    calcomTitle: string;
+  };
+  trialBand: {
+    title: string;
+    lead: string;
+    advantages: string[];
   };
   legal: {
     noticeTitle: string;
@@ -173,11 +238,15 @@ export type Messages = {
     privacyDescription: string;
     cookiesDescription: string;
     updated: string;
+    photoAlt: string;
+    photoCaption: string;
   };
   notFound: {
     title: string;
     h1: string;
     lead: string;
     home: string;
+    photoAlt: string;
+    photoCaption: string;
   };
 };

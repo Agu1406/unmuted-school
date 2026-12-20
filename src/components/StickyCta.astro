@@ -1,4 +1,11 @@
 ---
+/**
+ * Dock móvil: canal principal y reserva pendiente.
+ *
+ * @author Agu1406
+ * @since 20/12/2026
+ * @version 1.1.0
+ */
 import { ctaLinks } from '../lib/cta';
 import type { Locale } from '../data/site';
 import Icon from './Icon.astro';
@@ -12,12 +19,17 @@ const cta = ctaLinks(locale);
 ---
 
 <div class="dock" data-cta-locale={locale} data-cta-primary={cta.primaryKind}>
-  <a class="dock-primary" href={cta.primaryHref} rel="noopener noreferrer">
+  <a
+    class="dock-primary"
+    href={cta.primaryHref}
+    rel="noopener noreferrer"
+    aria-label={cta.primaryLabel}
+  >
     <Icon name={cta.primaryKind} />
-    <span>{cta.primaryLabel}</span>
+    <span>{cta.primaryShort}</span>
   </a>
-  <a class="dock-secondary" href={cta.secondaryHref}>
+  <a class="dock-secondary" href={cta.secondaryHref} aria-label={cta.secondaryLabel}>
     <Icon name="calendar" />
-    <span>{cta.secondaryLabel}</span>
+    <span>{cta.secondaryShort}</span>
   </a>
 </div>

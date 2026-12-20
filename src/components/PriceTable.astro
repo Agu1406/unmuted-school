@@ -1,4 +1,11 @@
 ---
+/**
+ * Tabla de precios de un idioma.
+ *
+ * @author Agu1406
+ * @since 20/12/2026
+ * @version 1.1.0
+ */
 import Card from './Card.astro';
 import Icon, { type IconName } from './Icon.astro';
 
@@ -21,7 +28,7 @@ const { title, caption, rows, icon = 'speech' } = Astro.props;
 <Card as="section" class="price-card">
   <div class="icon-label">
     <Icon name={icon} />
-    <h2>{title}</h2>
+    <h3>{title}</h3>
   </div>
   <table>
     <caption class="sr-only">{caption}</caption>

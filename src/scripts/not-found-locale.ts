@@ -1,3 +1,10 @@
+/**
+ * Localiza el chrome de la 404 según el prefijo de la URL.
+ *
+ * @author Agu1406
+ * @since 20/12/2026
+ * @version 1.1.0
+ */
 import { contacts, localePath, navPaths, primaryCta, isLocale, switchLocalePath } from '../data/site';
 import { t } from '../i18n';
 
@@ -6,6 +13,7 @@ const locale = isLocale(first) ? first : 'uk';
 const copy = t(locale);
 const cta = primaryCta(locale);
 const ctaLabel = locale === 'uk' ? copy.cta.telegram : copy.cta.whatsapp;
+const ctaShort = locale === 'uk' ? copy.cta.telegramShort : copy.cta.whatsappShort;
 const ctaIcon = locale === 'uk' ? 'telegram' : 'whatsapp';
 
 const ICON_PATHS = {
@@ -50,6 +58,15 @@ document.querySelectorAll<HTMLElement>('[data-not-found-locale]').forEach((block
   }
 });
 
+const crumbCurrent = document.querySelector('.breadcrumbs [aria-current="page"]');
+if (crumbCurrent) crumbCurrent.textContent = copy.notFound.h1;
+
+const crumbHome = document.querySelector<HTMLAnchorElement>('.breadcrumbs a');
+if (crumbHome) {
+  crumbHome.href = localePath(locale);
+  crumbHome.textContent = copy.crumbs.home;
+}
+
 const skip = document.querySelector('.skip');
 if (skip) skip.textContent = copy.skip;
 
@@ -63,18 +80,31 @@ document.querySelectorAll<HTMLElement>('.nav-desktop, .nav-panel').forEach((nav)
 const langNav = document.querySelector('.lang');
 if (langNav) langNav.setAttribute('aria-label', copy.langSwitch);
 
+document.querySelectorAll<HTMLElement>('[data-lang-btn] [data-flag]').forEach((node) => {
+  node.hidden = node.getAttribute('data-flag') !== locale;
+});
+
+const langCurrent = document.querySelector('[data-lang-current]');
+if (langCurrent) langCurrent.textContent = `${copy.langSwitch}: ${copy.langNames[locale]}`;
+
 const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
 if (menuBtn) {
   menuBtn.setAttribute('data-open', copy.nav.menu);
   menuBtn.setAttribute('data-close', copy.nav.close);
-  if (menuBtn.getAttribute('aria-expanded') !== 'true') menuBtn.textContent = copy.nav.menu;
+  if (menuBtn.getAttribute('aria-expanded') !== 'true') {
+    menuBtn.setAttribute('aria-label', copy.nav.menu);
+  }
 }
 
-navPaths.forEach((item) => {
+const desktopLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav-desktop a')];
+const panelLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav-panel a:not(.nav-panel-cta)')];
+navPaths.forEach((item, index) => {
   const href = localePath(locale, item.path);
-  document.querySelectorAll<HTMLAnchorElement>(`.nav-desktop a[href$="/${item.path}"], .nav-panel a[href$="/${item.path}"]`).forEach((link) => {
+  const label = copy.nav[item.key];
+  [desktopLinks[index], panelLinks[index]].forEach((link) => {
+    if (!link) return;
     link.href = href;
-    link.textContent = copy.nav[item.key];
+    link.textContent = label;
   });
 });
 
@@ -84,36 +114,58 @@ document.querySelectorAll<HTMLAnchorElement>('.lang a[hreflang]').forEach((link)
   link.href = switchLocalePath(location.pathname, code);
   if (code === locale) link.setAttribute('aria-current', 'true');
   else link.removeAttribute('aria-current');
+  const name = link.querySelector('.lang-name');
+  if (name) name.textContent = copy.langNames[code];
 });
 
 const panelCta = document.querySelector<HTMLAnchorElement>('.nav-panel-cta');
 if (panelCta) {
   panelCta.href = cta.href;
+  panelCta.setAttribute('aria-label', ctaLabel);
   const label = panelCta.querySelector('span');
-  if (label) label.textContent = ctaLabel;
+  if (label) label.textContent = ctaShort;
   setCtaIcon(panelCta, ctaIcon);
 }
 
 document.querySelectorAll<HTMLAnchorElement>('.dock a').forEach((link, index) => {
   if (index === 0) {
     link.href = cta.href;
+    link.setAttribute('aria-label', ctaLabel);
     const label = link.querySelector('span');
-    if (label) label.textContent = ctaLabel;
+    if (label) label.textContent = ctaShort;
     setCtaIcon(link, ctaIcon);
   } else {
     link.href = `${localePath(locale, 'contacto/')}#calcom`;
+    link.setAttribute('aria-label', copy.cta.bookPending);
     const label = link.querySelector('span');
-    if (label) label.textContent = copy.cta.bookPending;
+    if (label) label.textContent = copy.cta.bookPendingShort;
   }
 });
 
-const footerCol = document.querySelector('.footer-grid > div:last-child');
-const footerParas = footerCol?.querySelectorAll(':scope > p');
-if (footerParas?.[0]) footerParas[0].textContent = copy.footer.primary;
-if (footerParas?.[1]) footerParas[1].textContent = copy.footer.follow;
+const footerCols = document.querySelectorAll('.footer-grid > *');
+const footerPagesTitle = footerCols[1]?.querySelector(':scope > p');
+if (footerPagesTitle) footerPagesTitle.textContent = copy.footer.pages;
+const footerPageLinks = footerCols[1]?.querySelectorAll<HTMLAnchorElement>('a');
+footerPageLinks?.forEach((link, index) => {
+  if (index < navPaths.length) {
+    const item = navPaths[index];
+    if (!item) return;
+    link.href = localePath(locale, item.path);
+    link.textContent = copy.nav[item.key];
+    return;
+  }
+  link.href = localePath(locale, 'recursos/');
+  link.textContent = copy.resources.h1;
+});
+
+const footerChannelsTitle = footerCols[2]?.querySelector(':scope > p');
+if (footerChannelsTitle) footerChannelsTitle.textContent = copy.footer.channels;
 
 const footerCity = document.querySelector('.site-footer .icon-label span');
 if (footerCity) footerCity.textContent = copy.footer.city;
+
+const footerSite = document.querySelector<HTMLAnchorElement>('.site-footer .footer-col a[href="https://agustinmarquez.dev"]');
+if (footerSite) footerSite.textContent = copy.footer.site;
 
 const footerPrimary = document.querySelector<HTMLAnchorElement>('.footer-primary');
 if (footerPrimary) {
@@ -126,8 +178,7 @@ if (footerPrimary) {
   setCtaIcon(footerPrimary, ctaIcon);
 }
 
-const socialLinks = document.querySelectorAll<HTMLAnchorElement>('.site-footer div.footer-links a');
-const extraSocial = socialLinks[2];
+const extraSocial = footerCols[2]?.querySelectorAll<HTMLAnchorElement>('.footer-list a')[2];
 if (extraSocial) {
   const extraLabel = extraSocial.querySelector('span');
   if (locale === 'uk') {
@@ -141,10 +192,12 @@ if (extraSocial) {
   }
 }
 
-const legalLinks = document.querySelectorAll<HTMLAnchorElement>('.site-footer p.footer-links a');
-const legalHrefs = ['aviso-legal/', 'privacidad/', 'cookies/', 'recursos/'] as const;
-const legalLabels = [copy.footer.legal, copy.footer.privacy, copy.footer.cookies, copy.resources.h1];
-legalLinks.forEach((link, index) => {
+const legalTitle = footerCols[3]?.querySelector(':scope > p');
+if (legalTitle) legalTitle.textContent = copy.footer.legalNav;
+const legalLinks = footerCols[3]?.querySelectorAll<HTMLAnchorElement>('a');
+const legalHrefs = ['aviso-legal/', 'privacidad/', 'cookies/'] as const;
+const legalLabels = [copy.footer.legal, copy.footer.privacy, copy.footer.cookies];
+legalLinks?.forEach((link, index) => {
   const path = legalHrefs[index];
   const label = legalLabels[index];
   if (!path || !label) return;

@@ -1,5 +1,14 @@
 ---
+/**
+ * Cambio de idioma: bandera actual en móvil y tres banderas en escritorio.
+ *
+ * @author Agu1406
+ * @since 20/12/2026
+ * @version 1.1.0
+ */
 import { locales, switchLocalePath, type Locale } from '../data/site';
+import { t } from '../i18n';
+import Flag from './Flag.astro';
 
 interface Props {
   locale: Locale;
@@ -8,19 +17,39 @@ interface Props {
 }
 
 const { locale, pathname, label } = Astro.props;
+const copy = t(locale);
 ---
 
-<nav class="lang" aria-label={label}>
-  {
-    locales.map((code) => (
-      <a
-        href={switchLocalePath(pathname, code)}
-        hreflang={code}
-        lang={code}
-        aria-current={code === locale ? 'true' : undefined}
-      >
-        {code.toUpperCase()}
-      </a>
-    ))
-  }
+<nav class="lang" aria-label={label} data-lang>
+  <button
+    class="lang-btn"
+    type="button"
+    aria-expanded="false"
+    aria-controls="lang-panel"
+    data-lang-btn
+  >
+    {
+      locales.map((code) => (
+        <span class="lang-btn-flag" data-flag={code} hidden={code !== locale}>
+          <Flag locale={code} />
+        </span>
+      ))
+    }
+    <span class="sr-only" data-lang-current>{label}: {copy.langNames[locale]}</span>
+  </button>
+  <div id="lang-panel" class="lang-panel" data-lang-panel>
+    {
+      locales.map((code) => (
+        <a
+          href={switchLocalePath(pathname, code)}
+          hreflang={code}
+          lang={code}
+          aria-current={code === locale ? 'true' : undefined}
+        >
+          <Flag locale={code} />
+          <span class="lang-name">{copy.langNames[code]}</span>
+        </a>
+      ))
+    }
+  </div>
 </nav>

@@ -1,0 +1,81 @@
+---
+/**
+ * Formulario de clase de prueba. Visible aunque el envío no esté configurado.
+ *
+ * @author Agu1406
+ * @since 20/12/2026
+ * @version 1.2.0
+ */
+import { courses, localePath, type Locale } from '../data/site';
+import { t } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  prefix: string;
+  compact?: boolean;
+}
+
+const { locale, prefix, compact = false } = Astro.props;
+const copy = t(locale);
+const form = copy.form;
+---
+
+<form
+  class:list={['trial-form', compact && 'trial-form-compact']}
+  method="post"
+  action="/api/contacto/"
+  data-trial-form
+  data-sending={form.sending}
+  data-sent={form.sent}
+  data-error={form.sendError}
+>
+  <h3 id={`${prefix}-title`}>{form.title}</h3>
+  <p class="trial-form-lead">{form.lead}</p>
+  <input type="hidden" name="locale" value={locale} />
+  <p class="trial-honeypot" aria-hidden="true">
+    <label for={`${prefix}-website`}>
+      {form.honeypot}
+      <input id={`${prefix}-website`} name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    </label>
+  </p>
+  <div class="trial-form-pair">
+    <label class="trial-label" for={`${prefix}-name`}>
+      {form.name}
+      <input id={`${prefix}-name`} name="name" type="text" autocomplete="name" required maxlength="80" />
+    </label>
+    <label class="trial-label" for={`${prefix}-email`}>
+      {form.email}
+      <input id={`${prefix}-email`} name="email" type="email" autocomplete="email" required />
+    </label>
+  </div>
+  <label class="trial-label" for={`${prefix}-course`}>
+    {form.course}
+    <select id={`${prefix}-course`} name="course" required>
+      <option value="">{form.coursePlaceholder}</option>
+      {
+        courses.map((course) => (
+          <option value={course.slug}>{copy.courses.items[course.slug].name}</option>
+        ))
+      }
+    </select>
+  </label>
+  <label class="trial-label" for={`${prefix}-message`}>
+    {form.message}
+    <textarea id={`${prefix}-message`} name="message" rows={compact ? 2 : 3} required maxlength="2000"></textarea>
+  </label>
+  <div class="trial-checks">
+    <label class="trial-check" for={`${prefix}-privacy`}>
+      <input id={`${prefix}-privacy`} name="privacy" type="checkbox" value="1" required />
+      <span>
+        {form.privacy}{' '}
+        <a href={localePath(locale, 'privacidad/')}>{form.privacyLink}</a>
+      </span>
+    </label>
+    <label class="trial-check" for={`${prefix}-adult`}>
+      <input id={`${prefix}-adult`} name="adult" type="checkbox" value="1" required />
+      <span>{form.adult}</span>
+    </label>
+  </div>
+  <button class="btn btn-primary" type="submit">{form.submit}</button>
+  <p class="trial-feedback" data-trial-feedback tabindex="-1" aria-live="polite"></p>
+</form>

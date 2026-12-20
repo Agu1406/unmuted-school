@@ -2,7 +2,9 @@
 import photo from '../../assets/photos/flags.jpg';
 import CloseCta from '../../components/CloseCta.astro';
 import Icon from '../../components/Icon.astro';
-import MediaFrame from '../../components/MediaFrame.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import TrialBand from '../../components/TrialBand.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n';
 import { localeStaticPaths, requireLocale } from '../../lib/paths';
@@ -17,20 +19,19 @@ const stepIcons = ['chat', 'layers', 'materials'] as const;
 ---
 
 <BaseLayout locale={locale} title={copy.method.title} description={copy.method.description} path="metodo/">
-  <section class="wrap page-hero split">
-    <div>
-      <p class="kicker">UNMUTED</p>
-      <h1>{copy.method.h1}</h1>
-      <p class="lead">{copy.method.lead}</p>
-    </div>
-    <MediaFrame
-      src={photo}
-      alt={copy.method.photoAlt}
-      caption={copy.method.photoCaption}
-      ratio="landscape"
-    />
-  </section>
-  <section class="wrap section-tight">
+  <PageHero
+    locale={locale}
+    pathname={Astro.url.pathname}
+    kicker="UNMUTED"
+    title={copy.method.h1}
+    lead={copy.method.lead}
+    photo={photo}
+    photoAlt={copy.method.photoAlt}
+    caption={copy.method.photoCaption}
+    objectPosition="42% 58%"
+  />
+  <CloseCta locale={locale} />
+  <Section title={copy.method.sectionTitle} tone="cream">
     <ol class="step-list">
       {
         copy.method.steps.map((step, index) => (
@@ -39,12 +40,12 @@ const stepIcons = ['chat', 'layers', 'materials'] as const;
               <Icon name={stepIcons[index] ?? 'chat'} />
               <span class="step-index">{String(index + 1).padStart(2, '0')}</span>
             </p>
-            <h2>{step.title}</h2>
+            <h3>{step.title}</h3>
             <p>{step.body}</p>
           </li>
         ))
       }
     </ol>
-    <CloseCta locale={locale} />
-  </section>
+  </Section>
+  <TrialBand locale={locale} />
 </BaseLayout>

@@ -50,13 +50,13 @@ export const prices = {
     individual: 700,
     pair: 450,
     group: 350,
-    trial: 200,
+    trial: 0,
   },
   english: {
     individual: 600,
     pair: 400,
     group: 350,
-    trial: 200,
+    trial: 0,
   },
   packs: [
     { classes: 4, weeksLabel: '2', discount: 10 },
@@ -112,6 +112,7 @@ export const resources = [
 ] as const;
 
 export const navPaths = [
+  { key: 'home', path: '' },
   { key: 'courses', path: 'cursos/' },
   { key: 'method', path: 'metodo/' },
   { key: 'team', path: 'equipo/' },

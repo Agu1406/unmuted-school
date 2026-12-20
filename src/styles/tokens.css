@@ -37,13 +37,12 @@
   --radius-md: 0.5rem;
 
   --wrap: 70rem;
-  --header-h: 4.5rem;
+  --header-h: 5rem;
   --control-sm: 2.5rem;
   --control-md: 2.75rem;
   --control-lg: 3rem;
-  --dock-bar: 5.5rem;
-  --menu-btn-w: 6.5rem;
-  --dock-h: 0px;
+  --dock-bar: 7rem;
+  --dock-h: calc(var(--dock-bar) + env(safe-area-inset-bottom, 0px));
   --measure: 42rem;
   --measure-cta: 36rem;
   --measure-form: 32rem;

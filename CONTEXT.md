@@ -56,7 +56,7 @@ No publicado. El contacto es por Telegram o WhatsApp. Cal.com queda pendiente.
 | Domicilio | Madrid, España (sin calle ni código postal) |
 | Actividad | Enseñanza de idiomas, online y presencial en Málaga y Madrid |
 | Páginas | `/{locale}/aviso-legal/`, `/{locale}/privacidad/`, `/{locale}/cookies/` |
-| Cookies | Sin analítica ni publicidad. Sin banner: no hay cookies no esenciales en la visita normal. |
+| Cookies | Sin analítica ni publicidad. Sin banner: no hay cookies no esenciales en la visita normal. El idioma elegido se guarda en localStorage (`unmuted-locale`). |
 
 Textos legales: `src/data/legal.ts`. El README y el aviso legal piden no publicar NIF, NIE ni domicilio completo.
 
@@ -71,18 +71,20 @@ Precios canónicos en grivnas (`prices` en `site.ts`). En `es` la UI convierte a
 | Spanish for Travel | Según nivel | Individual, grupo | Según programa |
 | Preparación DELE | Nivel objetivo | Individual | Según programa |
 
+Confirmado por el titular, todavía sin precio, edad ni duración publicados: niveles C1 y C2, DELE A2 para la nacionalidad, test de nivel, certificado de la escuela, clases para menores, español para empresas, clases grabadas y preparación SIELE. No crear fichas ni tarifas de estos puntos hasta tener esos datos. El formulario de la web lo envía un adulto.
+
 | Formato | Español (UAH) | Inglés (UAH) |
 |---------|---------------|--------------|
 | Individual / hora | 700 | 600 |
 | Pareja / hora, por persona | 450 | 400 |
 | Grupo hasta 4 / hora, por persona | 350 | 350 |
-| Prueba 30 min | 200 | 200 |
+| Prueba 30 min | Gratis | Gratis |
 
 Packs de pago adelantado: 4 clases (2 semanas) 10 %, 8 clases (1 mes) 15 %, 24 clases (3 meses) 20 %. Grupo máximo: 4. Materiales: los da la escuela. Hay opción de clases con hablante nativo de español (FAQ).
 
 ## 7. Navegación
 
-Prefijo de idioma obligatorio. Raíz `/` redirige a `/uk/`.
+Prefijo de idioma obligatorio. Raíz `/` usa la preferencia de `localStorage` o `/uk/`. Una URL con prefijo no se reescribe.
 
 | Ruta | Contenido |
 |------|-----------|
@@ -99,7 +101,7 @@ Prefijo de idioma obligatorio. Raíz `/` redirige a `/uk/`.
 | `/{locale}/privacidad/` | Privacidad |
 | `/{locale}/cookies/` | Cookies |
 
-Nav principal (`navPaths`): cursos, método, equipo, precios, FAQ, contacto. Recursos no está en esa lista.
+Nav principal (`navPaths`): inicio, cursos, método, equipo, precios, FAQ, contacto. Recursos no está en esa lista.
 
 ## 8. Afirmaciones permitidas
 
@@ -113,7 +115,7 @@ Solo lo verificable en código o copy publicado.
 | Clase habitual 60 min; prueba 30 min | `prices` |
 | Materiales incluidos | Método / FAQ |
 | Cristina: fundadora y profesora de español; puente en ucraniano | `team.cristina` |
-| Agustín forma parte del equipo | Página equipo (nombre y foto; sin bio publicada) |
+| Agustín forma parte del equipo; inglés C2 | Página equipo. Enlace a https://agustinmarquez.dev. No publicar que imparte el curso de inglés ni que es el hablante nativo. |
 | Clases en Málaga, Madrid y online | Copy home `es`/`en` y aviso legal |
 | Precios públicos | `site.ts` + página de precios |
 
@@ -124,18 +126,18 @@ No publicar reseñas, cifras de alumnos, rankings ni un dominio o enlace de Cal.
 | Qué | Dónde | Notas |
 |-----|--------|--------|
 | Fotos públicas | `src/assets/photos/` | Nombres en inglés |
-| Foto de Agustín | `team-agustin.jpg` | Solo en la página de equipo |
+| Foto de Agustín | `team-agustin.jpg` | Home y página de equipo |
 | Foto de grupo con banderas | No se publica | README |
-| Logo | `src/assets/unmuted-logo-v2-mark.jpg`, `unmuted-logo-v2.jpg` | Cabecera usa el mark |
+| Logo | `src/assets/unmuted-logo-v2-mark.jpg`, `unmuted-logo-v2.jpg`, `unmuted-dove.jpg` | Cabecera usa la paloma recortada y el wordmark en HTML |
 | Favicon | `public/favicon.ico`, `favicon.png`, `favicon-32.png` | |
 
 ## 10. Marcadores de fase 1
 
 - Dominio propio no comprado. Host temporal de producción: `https://unmuted-school.vercel.app`. URL principal: `https://unmuted-school.vercel.app/uk/`. El marcador `unmuted.invalid` queda para el build local sin `SITE_URL`.
 - Cal.com: nota en contacto, sin iframe.
-- Formulario: no hay `<form>` en las páginas. Resend se conectará más adelante. No hay claves API en el repo.
+- Formulario: `TrialForm` al final de las páginas de contenido y, desde `53.75rem`, también en el hero de la home. Visible aunque el envío no esté configurado. Si faltan `RESEND_API_KEY` o `CONTACT_TO`, el `POST` a `/api/contacto/` responde 503 y pide escribir por WhatsApp o Telegram. La clave no entra en git ni en el chat.
 - LSSI: NIF, NIE y domicilio de notificación se cargan con `LEGAL_JSON` en Vercel o `src/data/legal.local.json` en local. Nunca en git.
-- Sitio estático: sin adapter SSR y sin rutas `api/`.
+- Páginas prerenderizadas. El endpoint del formulario usa el adapter de Vercel y `prerender = false`.
 
 ## 11. Cómo corre
 

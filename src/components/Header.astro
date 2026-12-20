@@ -1,6 +1,13 @@
 ---
+/**
+ * Cabecera sticky: paloma, wordmark, nav, idioma y menú móvil.
+ *
+ * @author Agu1406
+ * @since 20/12/2026
+ * @version 1.2.0
+ */
 import { Image } from 'astro:assets';
-import logo from '../assets/unmuted-logo-v2-mark.jpg';
+import dove from '../assets/unmuted-dove.jpg';
 import { localePath, navPaths, type Locale } from '../data/site';
 import { t } from '../i18n';
 import { ctaLinks } from '../lib/cta';
@@ -21,7 +28,7 @@ const cta = ctaLinks(locale);
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href={localePath(locale)}>
-      <Image src={logo} alt="UNMUTED Language School" width={96} height={96} priority />
+      <Image src={dove} alt="" width={120} height={86} priority />
       <span class="brand-text">
         <strong>UNMUTED</strong>
         <span>{copy.brandTag}</span>
@@ -31,7 +38,7 @@ const cta = ctaLinks(locale);
       {
         navPaths.map((item) => {
           const href = localePath(locale, item.path);
-          const isCurrent = current === href || current.startsWith(href);
+          const isCurrent = item.path === '' ? current === href : current === href || current.startsWith(href);
           return (
             <a href={href} aria-current={isCurrent ? 'page' : undefined}>
               {copy.nav[item.key]}
@@ -46,18 +53,20 @@ const cta = ctaLinks(locale);
       type="button"
       aria-expanded="false"
       aria-controls="mobile-nav"
+      aria-label={copy.nav.menu}
       data-menu-btn
       data-open={copy.nav.menu}
       data-close={copy.nav.close}
     >
-      {copy.nav.menu}
+      <Icon name="menu" class="menu-icon-open" />
+      <Icon name="close" class="menu-icon-close" />
     </button>
   </div>
   <nav id="mobile-nav" class="nav-panel wrap" data-menu-panel aria-label={copy.nav.menu}>
     {
       navPaths.map((item) => {
         const href = localePath(locale, item.path);
-        const isCurrent = current === href || current.startsWith(href);
+        const isCurrent = item.path === '' ? current === href : current === href || current.startsWith(href);
         return (
           <a href={href} aria-current={isCurrent ? 'page' : undefined}>
             {copy.nav[item.key]}
@@ -65,9 +74,14 @@ const cta = ctaLinks(locale);
         );
       })
     }
-    <a class="nav-panel-cta" href={cta.primaryHref} rel="noopener noreferrer">
+    <a
+      class="nav-panel-cta"
+      href={cta.primaryHref}
+      rel="noopener noreferrer"
+      aria-label={cta.primaryLabel}
+    >
       <Icon name={cta.primaryKind} />
-      <span>{cta.primaryLabel}</span>
+      <span>{cta.primaryShort}</span>
     </a>
   </nav>
 </header>

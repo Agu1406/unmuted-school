@@ -1,0 +1,60 @@
+---
+/**
+ * Cierre de página: ventajas y formulario de clase de prueba.
+ *
+ * @author Agu1406
+ * @since 20/12/2026
+ * @version 1.1.0
+ */
+import { Image } from 'astro:assets';
+import photo from '../assets/photos/group-table.png';
+import type { Locale } from '../data/site';
+import { t } from '../i18n';
+import TrialForm from './TrialForm.astro';
+
+interface Props {
+  locale: Locale;
+  hideFormOnWide?: boolean;
+  status?: boolean;
+}
+
+const { locale, hideFormOnWide = false, status = false } = Astro.props;
+const copy = t(locale);
+---
+
+<section
+  class:list={['section', 'section-cream', 'trial-band', hideFormOnWide && 'trial-band-home']}
+  id="clase-de-prueba"
+>
+  <div class="wrap">
+    <h2>{copy.trialBand.title}</h2>
+    <p class="lead">{copy.trialBand.lead}</p>
+    {
+      status && (
+        <p
+          class="note"
+          data-form-status
+          data-sent={copy.form.sent}
+          data-config={copy.form.unconfigured}
+          data-rate={copy.form.rate}
+          data-consent={copy.form.consent}
+          data-error={copy.form.sendError}
+          hidden
+        />
+      )
+    }
+    <div class="trial-band-inner">
+      <div class="trial-band-copy">
+        <ul class="fact-list">
+          {copy.trialBand.advantages.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="trial-band-stage">
+        <Image src={photo} alt="" widths={[480, 768, 1200]} sizes="(min-width: 53.75rem) 42vw, 100vw" />
+        <div class="trial-band-form">
+          <TrialForm locale={locale} prefix="page-trial" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -6,10 +6,15 @@ const canonical = new URL('/uk/', Astro.site);
 <html lang="uk">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="refresh" content="0;url=/uk/" />
+    <noscript>
+      <meta http-equiv="refresh" content="0;url=/uk/" />
+    </noscript>
     <link rel="canonical" href={canonical.href} />
     <meta name="robots" content="noindex" />
     <title>UNMUTED</title>
+    <script>
+      import '../scripts/root-locale';
+    </script>
   </head>
   <body>
     <p><a href="/uk/">UNMUTED</a></p>

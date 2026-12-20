@@ -1,0 +1,54 @@
+---
+/**
+ * Banderas de idioma en SVG.
+ *
+ * @author Agu1406
+ * @since 20/12/2026
+ * @version 1.0.0
+ */
+import type { Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+---
+
+<svg
+  class:list={['flag', className]}
+  data-flag={locale}
+  viewBox="0 0 24 16"
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    locale === 'uk' && (
+      <>
+        <rect width="24" height="8" fill="#0057b7" />
+        <rect y="8" width="24" height="8" fill="#ffd700" />
+      </>
+    )
+  }
+  {
+    locale === 'es' && (
+      <>
+        <rect width="24" height="16" fill="#c60b1e" />
+        <rect y="4" width="24" height="8" fill="#ffc400" />
+      </>
+    )
+  }
+  {
+    locale === 'en' && (
+      <>
+        <rect width="24" height="16" fill="#012169" />
+        <path d="M0 0 L24 16 M24 0 L0 16" stroke="#fff" stroke-width="3.2" />
+        <path d="M0 0 L24 16" stroke="#c8102e" stroke-width="1.2" />
+        <path d="M24 0 L0 16" stroke="#c8102e" stroke-width="1.2" />
+        <path d="M12 0 V16 M0 8 H24" stroke="#fff" stroke-width="5.2" />
+        <path d="M12 0 V16 M0 8 H24" stroke="#c8102e" stroke-width="3" />
+      </>
+    )
+  }
+</svg>

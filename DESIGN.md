@@ -22,7 +22,7 @@ Escuela de idiomas para hablantes de ucraniano. Español e inglés, conversació
 | `--line` | `#d9c9be` | Separadores |
 | `--on-navy` | `#e4d8cf` | Texto sobre navy |
 
-Ritmo: página en `--cream`. CTA de contacto en burgundy. Navy para el secundario (reserva pendiente). Mostaza en el anillo de foco, no en texto ni filetes. Sin modo oscuro de página completa. Sin paleta de cerrajería, barbería ni portfolio.
+Ritmo: hero claro en `--cream`, luego burgundy, cream y navy. Burgundy y navy no se tocan: entre ellas va cream, y el color al otro lado de esa cream es el opuesto. CTA de contacto en burgundy. El dock secundario es cream con borde navy. Mostaza en el anillo de foco, no en texto ni filetes. Sin modo oscuro de página completa. Sin paleta de cerrajería, barbería ni portfolio.
 
 ## Tipografía
 
@@ -39,25 +39,55 @@ Escala: `--s1` a `--s7`. No inventar otra escala.
 | Token | Valor |
 |---|---|
 | `--wrap` | `70rem` |
-| `--header-h` | `4.5rem` |
+| `--header-h` | `5rem` |
 | `--measure` | `42rem` |
-| `--dock-bar` | `5.5rem` |
+| `--dock-bar` | `7rem` |
 | `--bp-nav` | `40rem` |
 | `--bp-wide` | `53.75rem` |
 
 Radios: `--radius-none`, `--radius-sm` (`0.25rem`), `--radius-md` (`0.5rem`). Foco: `--focus` (`0.1875rem`) sólido `--mustard` y anillo compañero `--navy` para 3:1 sobre cream.
 
-Breakpoints reales en CSS: hasta `39.99rem` (nav móvil + dock), desde `40rem` (nav escritorio), desde `53.75rem` (hero a dos columnas). Las variables CSS no se usan dentro de `@media`.
+CSS mobile-first: base móvil (nav + dock), desde `40rem` nav de escritorio, desde `53.75rem` hero a dos columnas. Las variables CSS no se usan dentro de `@media`.
 
 ## Composición
 
+Piezas Lego (páginas nuevas se montan con estas, no con markup suelto):
+
+- `BaseLayout`: html, skip, `Header`, `main`, `Footer`, `StickyCta`.
+- `HomeHero`: foto a sangre, velo cream en móvil y copy. El mini `TrialForm` va a la derecha desde `53.75rem`. Solo en la home. Pie de foto sobre el borde inferior de la imagen.
+- `TrialForm`: clase de prueba. Visible aunque el envío no esté configurado.
+- `CloseCta`: invitación a la prueba gratis, sección burgundy propia justo después del hero en las páginas de contenido. Legales y 404 no la llevan.
+- `TrialBand`: sección final con ventajas y formulario. En tablet y móvil es el único sitio del formulario, salvo la home de escritorio.
+- `PageHero`: foto a sangre, velo cream, migas, kicker, `h1` y lead. El pie va sobre la imagen. Páginas interiores, legales y 404.
+- `Section`: wrap, `h2` grande y centrado al inicio, lead centrado si existe, slot y `tone` (`cream`, `burgundy`, `navy`).
+- `Split`: dos columnas desde `--bp-wide`.
+- `MediaFrame`, `CtaGroup`, `Breadcrumbs`, `Button`, `Card`, `CourseList`, `PriceTable`, `LegalArticle`.
+
+Reglas:
+
 - Un `h1` por vista. Skip link a `#contenido`.
-- Cabecera sticky: logo mark, nav, cambio de idioma, botón Menú en móvil.
-- Hero: kicker, `h1`, oferta con precio, lead, CTAs y foto en `MediaFrame`.
+- Cabecera sticky: paloma recortada de `unmuted-logo-v2-mark.jpg`, wordmark HTML `UNMUTED` + `Language School`, nav, botón de idioma y hamburguesa. Idioma y hamburguesa comparten marco burgundy y fondo cream.
+- En móvil el wordmark va apilado junto a la paloma. Desde `40rem`, `UNMUTED` y `Language School` van en la misma fila si caben; si no, `Language School` baja para no chocar con la nav ni con el idioma.
+- Home, móvil y tablet: foto a sangre, velo cream translúcido, titular, texto y los dos CTA. El copy va en tinta y burgundy, centrado en vertical dentro del bloque de foto. El pie de foto va sobre el borde inferior de la imagen, tinta sobre cream. El formulario no va en el hero. El bloque mide al menos el viewport menos cabecera y, en móvil, el dock.
+- Home, escritorio (`53.75rem`): copy 40 % a un lado, foto 60 % al otro, mini formulario posado sobre la foto. El velo de la foto es cream translúcido. Sin el corte diagonal del portfolio.
+- Páginas interiores, legales y 404: el mismo hero de foto a sangre con velo cream. En móvil y tablet el copy va centrado en vertical. Sin formulario en esos heroes.
+- Invitación `CloseCta` burgundy justo después del hero en las páginas de contenido. El formulario va al final en `TrialBand`.
+- Formulario: en tablet y móvil solo en `TrialBand` al final de las páginas de contenido. En la home de escritorio el formulario del final se oculta para dejar uno solo, el del hero. Aviso legal, privacidad y cookies no llevan formulario.
+- Cada sección de contenido abre con un `h2` grande, centrado en horizontal. Los títulos internos (persona, paso, tarifa) son `h3`.
+- Ritmo de página: hero claro; luego `CloseCta` burgundy; después cream, y si hay otra banda de color, navy. Burgundy y navy no se tocan: entre ellas va siempre cream. Si la banda anterior a esa cream es navy, la siguiente es burgundy, y al revés. `TrialBand` queda cream antes del pie burgundy. Cada tono pinta fondo, texto, enlaces, foco y tarjetas. Las páginas legales no llevan llamada comercial de prueba.
 - Cursos, precios y recursos en listas o tablas de datos, no en tres cajas de marketing vacías.
 - FAQ en `details`.
 - Fotos con `MediaFrame` y pie cuando aporta contexto.
-- Iconos: SVG propios en `src/components/Icon.astro`. Pocos y con función (Telegram, WhatsApp, canales, curso).
+- Iconos: SVG propios en `src/components/Icon.astro`. Banderas de idioma en `Flag.astro`. Pocos y con función (Telegram, WhatsApp, canales, curso, menú).
+
+## Idioma
+
+- Control en móvil: un botón con la bandera del locale actual (Ucrania, España, Reino Unido). Al abrir, lista `Українська`, `Español`, `English` con su bandera.
+- Desde `40rem`, sin hamburguesa, se ven las tres banderas como enlaces, arrimadas al borde derecho del header.
+- Sin JavaScript se ven las tres banderas como enlaces `hreflang`.
+- La elección se guarda en `localStorage` (`unmuted-locale`). No es cookie. Sin banner.
+- `/` usa esa preferencia si existe; si no, `/uk/`. Una URL con prefijo no se reescribe.
+- `x-default` y canonical de entrada siguen en `/uk/` para crawlers y visitas sin preferencia.
 
 ## CTAs
 
@@ -66,17 +96,20 @@ Canal principal según idioma (`primaryCta` en `site.ts`):
 - `uk`: Telegram
 - `es` / `en`: WhatsApp
 
-Secundario: enlace a `/{locale}/contacto/#calcom` con la etiqueta de reserva pendiente. No incrustar Cal.com mientras `calcomUrl` sea `null`.
+Secundario: enlace a `/{locale}/contacto/#calcom`. En el dock y en el panel móvil la etiqueta es `Reservar`, `Book` o `Записатися`. `CtaGroup` puede usar la frase larga. No incrustar Cal.com mientras `calcomUrl` sea `null`.
 
 Dock móvil (`.dock` en `StickyCta.astro`):
 
 - Visible por debajo de `40rem`.
-- Dos columnas: primario burgundy, secundario navy.
-- Altura `--dock-bar`. El `body` reserva `--dock-h`.
+- Dos columnas con padding, hueco y `safe-area-inset-bottom`.
+- Icono de `2rem` encima y una palabra debajo: `Telegram` o `WhatsApp`, y `Reservar`, `Book` o `Записатися`. El nombre accesible es la frase completa.
+- Primario burgundy relleno. Secundario cream con borde navy.
+- Hover y `:active` cambian fondo, borde y color. `prefers-reduced-motion` anula la transición.
+- Altura mínima del botón `5.5rem`. `--dock-bar` cubre botón más padding. El `body` reserva `--dock-h`.
 - Sin FAB circular.
 - Telegram / WhatsApp funcionan sin JavaScript.
 
-En escritorio los mismos destinos van en `CtaGroup` y en el cierre de página (`CloseCta`).
+En escritorio los mismos destinos van en `CtaGroup`, en `CloseCta` justo después del hero y en el cierre de página (`TrialBand`).
 
 ## Movimiento
 
@@ -85,7 +118,7 @@ Permitido, y nada más:
 - Reveal al entrar en viewport: `rise-in` 420 ms, opacidad y `0.75rem` (`[data-reveal]` + `site-chrome.ts`).
 - View transition de 160 ms al cambiar de idioma.
 - Scroll suave en `html`.
-- Hover ya definido en botones y tarjetas.
+- Hover y `:active` ya definidos en botones, tarjetas y dock.
 
 Todo se anula con `prefers-reduced-motion: reduce`. Sin JavaScript el contenido se ve. No añadir GSAP, Lenis, Three.js ni Lottie salvo petición y cambio de este archivo.
 
@@ -93,25 +126,25 @@ Todo se anula con `prefers-reduced-motion: reduce`. Sin JavaScript el contenido 
 
 - Contraste AA como mínimo.
 - Foco visible mostaza con anillo compañero navy.
-- Menú móvil visible sin JavaScript. Con JS, el botón abre y cierra el panel.
-- Menú móvil: `aria-expanded`, Escape cierra, Tab cicla botón y enlaces, el foco vuelve al botón.
-- Cambio de idioma: enlaces con `hreflang`. El script puede sustituir el documento; si falla, navegación normal.
+- Menú móvil visible sin JavaScript. Con JS, la hamburguesa abre y cierra el panel.
+- Menú móvil: `aria-expanded`, `aria-label` (el texto no se pinta), Escape cierra, Tab cicla botón y enlaces, el foco vuelve al botón.
+- Cambio de idioma: botón de bandera con `aria-expanded`. Enlaces con `hreflang`. El script puede sustituir el documento; si falla, navegación normal.
 - `lang` del `html` según locale.
 - Objetivos táctiles del dock a altura de barra.
 
 ## Marca
 
-- Wordmark: UNMUTED + «Language School».
-- Cabecera: `unmuted-logo-v2-mark.jpg`.
+- Wordmark: UNMUTED + «Language School», en HTML.
+- Cabecera: paloma y destello recortados en `unmuted-dove.jpg`. El mark completo no se pinta junto al wordmark.
 - Favicon raster en `public/`. No sustituir por el isotipo de otro repo.
 
 ## Fotos
 
-Viven en `src/assets/photos/`. Alt y pies en i18n. La foto de Agustín solo en equipo. No publicar la foto de grupo con banderas. No presentar imágenes generadas como el equipo o las clases.
+Viven en `src/assets/photos/`. Alt y pies en i18n. La foto de Agustín, `team-agustin.jpg`, en home y en equipo. Las fotos de ambiente (terraza, balcón, escritorio, mesa) no se presentan como el aula ni como el equipo. No presentar imágenes generadas como el equipo o las clases.
 
 ## Copy
 
-Tres idiomas: ucraniano, español de España, inglés. Hechos desde `CONTEXT.md` / `site.ts`. Precios con `formatLessonPrice`. Sin superlativos sin respaldo. Sin reseñas inventadas.
+Tres idiomas: ucraniano, español de España, inglés. Hechos desde `CONTEXT.md` / `site.ts`. Precios con `formatLessonPrice`. La prueba de 30 minutos se muestra con `formatTrialPrice` (Gratis, Безкоштовно, Free). Sin superlativos sin respaldo. Sin reseñas inventadas.
 
 Prosa:
 

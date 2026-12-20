@@ -19,5 +19,13 @@ const copy = t(locale);
   description={copy.legal.cookiesDescription}
   path="cookies/"
 >
-  <LegalArticle title={copy.legal.cookiesTitle} updated={copy.legal.updated} paragraphs={cookiesPolicy(locale)} />
+  <LegalArticle
+    locale={locale}
+    pathname={Astro.url.pathname}
+    title={copy.legal.cookiesTitle}
+    updated={copy.legal.updated}
+    paragraphs={cookiesPolicy(locale)}
+    photoAlt={copy.legal.photoAlt}
+    caption={copy.legal.photoCaption}
+  />
 </BaseLayout>

@@ -1,0 +1,31 @@
+---
+description: Pride Versioning (PROUD.DEFAULT.SHAME) en JSDoc de componentes. Al tocar un component, bump @version.
+globs: src/components/**/*.astro,src/scripts/**/*.ts
+alwaysApply: false
+---
+
+# Pride Versioning (componentes)
+
+Fuente: [pridever.org](https://pridever.org/). En el comentario de cabecera del componente o script:
+
+```ts
+/**
+ * Descripción breve.
+ *
+ * @author Agu1406
+ * @since dd/MM/yyyy
+ * @version PROUD.DEFAULT.SHAME
+ */
+```
+
+## Bumps
+
+- **PROUD** (primer dígito): cambio del que estás orgulloso, `N+1.0.0`.
+- **DEFAULT** (segundo): release «vale», `P.D+1.0`.
+- **SHAME** (tercero): arreglo vergonzoso, `P.D.S+1`.
+
+No uses semver clásico (breaking/feature/patch) aquí. No reescribas `@author` ni `@since`.
+
+## Alcance
+
+Solo `src/components/` y `src/scripts/` de chrome. No páginas, no `lib/`, no i18n.

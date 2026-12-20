@@ -19,5 +19,13 @@ const copy = t(locale);
   description={copy.legal.noticeDescription}
   path="aviso-legal/"
 >
-  <LegalArticle title={copy.legal.noticeTitle} updated={copy.legal.updated} paragraphs={legalNotice(locale)} />
+  <LegalArticle
+    locale={locale}
+    pathname={Astro.url.pathname}
+    title={copy.legal.noticeTitle}
+    updated={copy.legal.updated}
+    paragraphs={legalNotice(locale)}
+    photoAlt={copy.legal.photoAlt}
+    caption={copy.legal.photoCaption}
+  />
 </BaseLayout>

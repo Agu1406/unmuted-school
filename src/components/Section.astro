@@ -1,0 +1,41 @@
+---
+/**
+ * Bloque de sección: wrap, h2 centrado, lead, tono y slot.
+ *
+ * @author Agu1406
+ * @since 20/12/2026
+ * @version 1.2.0
+ */
+interface Props {
+  title: string;
+  lead?: string;
+  tone?: 'cream' | 'burgundy' | 'navy';
+  navy?: boolean;
+  reveal?: boolean;
+  rule?: boolean;
+  tight?: boolean;
+}
+
+const {
+  title,
+  lead,
+  tone = 'cream',
+  navy = false,
+  reveal = false,
+  rule = false,
+  tight = false,
+} = Astro.props;
+const band = navy ? 'navy' : tone;
+---
+
+<section
+  class:list={[tight ? 'wrap section-tight' : 'section', `section-${band}`]}
+  data-reveal={reveal || undefined}
+>
+  <div class:list={[!tight && 'wrap']}>
+    {rule && <hr class="rule" />}
+    <h2>{title}</h2>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

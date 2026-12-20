@@ -1,15 +1,38 @@
 ---
+/**
+ * Artículo legal: hero con título, fecha y párrafos.
+ *
+ * @author Agu1406
+ * @since 20/12/2026
+ * @version 1.1.0
+ */
+import photo from '../assets/photos/desk-snow.png';
+import type { Locale } from '../data/site';
+import PageHero from './PageHero.astro';
+
 interface Props {
+  locale: Locale;
+  pathname: string;
   title: string;
   updated: string;
   paragraphs: string[];
+  photoAlt: string;
+  caption: string;
 }
 
-const { title, updated, paragraphs } = Astro.props;
+const { locale, pathname, title, updated, paragraphs, photoAlt, caption } = Astro.props;
 ---
 
-<article class="wrap page-hero prose">
-  <h1>{title}</h1>
+<PageHero
+  locale={locale}
+  pathname={pathname}
+  title={title}
+  photo={photo}
+  photoAlt={photoAlt}
+  caption={caption}
+  as="article"
+/>
+<div class="wrap prose legal-body">
   <p class="note">{updated}</p>
   {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-</article>
+</div>

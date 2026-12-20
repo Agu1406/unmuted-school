@@ -1,0 +1,52 @@
+---
+/**
+ * Hero de la home: foto a sangre en móvil y dos columnas en escritorio.
+ *
+ * @author Agu1406
+ * @since 20/12/2026
+ * @version 2.2.0
+ */
+import { Image } from 'astro:assets';
+import hero from '../assets/photos/hero.jpg';
+import { t } from '../i18n';
+import { fill } from '../lib/copy';
+import { formatTrialPrice } from '../lib/prices';
+import type { Locale } from '../data/site';
+import Breadcrumbs from './Breadcrumbs.astro';
+import CtaGroup from './CtaGroup.astro';
+import TrialForm from './TrialForm.astro';
+
+interface Props {
+  locale: Locale;
+  pathname: string;
+}
+
+const { locale, pathname } = Astro.props;
+const copy = t(locale);
+const trialPrice = formatTrialPrice(locale);
+---
+
+<section class="home-hero" aria-labelledby="home-hero-title">
+  <div class="home-hero-stage">
+    <Image
+      src={hero}
+      alt={copy.home.photoAlt}
+      widths={[480, 768, 1200, 1600]}
+      sizes="(min-width: 53.75rem) 60vw, 100vw"
+      priority
+    />
+    <div class="home-hero-veil" aria-hidden="true"></div>
+    <p class="home-hero-caption">{copy.home.photoCaption}</p>
+  </div>
+  <div class="home-hero-copy">
+    <Breadcrumbs locale={locale} pathname={pathname} current={copy.nav.home} />
+    <p class="kicker">{copy.home.kicker}</p>
+    <h1 id="home-hero-title">{copy.home.h1}</h1>
+    <p class="offer">{fill(copy.home.offer, { price: trialPrice })}</p>
+    <p class="lead">{copy.home.lead}</p>
+    <CtaGroup locale={locale} />
+  </div>
+  <div class="home-hero-form">
+    <TrialForm locale={locale} prefix="home-hero-trial" compact />
+  </div>
+</section>

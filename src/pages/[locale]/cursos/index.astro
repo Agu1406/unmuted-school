@@ -2,7 +2,9 @@
 import sagrada from '../../../assets/photos/sagrada.jpg';
 import CloseCta from '../../../components/CloseCta.astro';
 import CourseList from '../../../components/CourseList.astro';
-import MediaFrame from '../../../components/MediaFrame.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Section from '../../../components/Section.astro';
+import TrialBand from '../../../components/TrialBand.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { t } from '../../../i18n';
 import { localeStaticPaths, requireLocale } from '../../../lib/paths';
@@ -16,21 +18,20 @@ const copy = t(locale);
 ---
 
 <BaseLayout locale={locale} title={copy.courses.title} description={copy.courses.description} path="cursos/">
-  <section class="wrap page-hero split">
-    <div>
-      <p class="kicker">UNMUTED</p>
-      <h1>{copy.courses.h1}</h1>
-      <p class="lead">{copy.courses.lead}</p>
-    </div>
-    <MediaFrame
-      src={sagrada}
-      alt={copy.courses.photoAlt}
-      caption={copy.courses.photoCaption}
-      ratio="landscape"
-    />
-  </section>
-  <section class="wrap section-tight">
-    <CourseList locale={locale} heading="h2" />
-    <CloseCta locale={locale} />
-  </section>
+  <PageHero
+    locale={locale}
+    pathname={Astro.url.pathname}
+    kicker="UNMUTED"
+    title={copy.courses.h1}
+    lead={copy.courses.lead}
+    photo={sagrada}
+    photoAlt={copy.courses.photoAlt}
+    caption={copy.courses.photoCaption}
+    objectPosition="50% 40%"
+  />
+  <CloseCta locale={locale} />
+  <Section title={copy.courses.sectionTitle} tone="cream">
+    <CourseList locale={locale} heading="h3" />
+  </Section>
+  <TrialBand locale={locale} />
 </BaseLayout>

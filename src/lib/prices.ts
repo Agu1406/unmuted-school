@@ -15,3 +15,9 @@ export function formatLessonPrice(locale: Locale, amountUah: number, perHour?: s
   const amount = locale === 'es' ? `${eurosFromUah(amountUah)} €` : `${amountUah} UAH`;
   return perHour ? `${amount} ${perHour}` : amount;
 }
+
+export function formatTrialPrice(locale: Locale): string {
+  if (locale === 'uk') return 'Безкоштовно';
+  if (locale === 'en') return 'Free';
+  return 'Gratis';
+}

@@ -1,8 +1,13 @@
 ---
+import hero from '../../assets/photos/terrace-street.png';
 import cristina from '../../assets/photos/teacher-terrace.jpg';
 import agustin from '../../assets/photos/team-agustin.jpg';
 import Card from '../../components/Card.astro';
+import CloseCta from '../../components/CloseCta.astro';
 import MediaFrame from '../../components/MediaFrame.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import TrialBand from '../../components/TrialBand.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n';
 import { localeStaticPaths, requireLocale } from '../../lib/paths';
@@ -16,10 +21,18 @@ const copy = t(locale);
 ---
 
 <BaseLayout locale={locale} title={copy.team.title} description={copy.team.description} path="equipo/">
-  <section class="wrap page-hero">
-    <p class="kicker">UNMUTED</p>
-    <h1>{copy.team.h1}</h1>
-    <p class="lead">{copy.team.lead}</p>
+  <PageHero
+    locale={locale}
+    pathname={Astro.url.pathname}
+    kicker="UNMUTED"
+    title={copy.team.h1}
+    lead={copy.team.lead}
+    photo={hero}
+    photoAlt={copy.team.photoAlt}
+    caption={copy.team.photoCaption}
+  />
+  <CloseCta locale={locale} />
+  <Section title={copy.team.sectionTitle} tone="cream">
     <div class="team-grid">
       <Card class="person">
         <MediaFrame
@@ -28,8 +41,9 @@ const copy = t(locale);
           ratio="portrait"
           widths={[480, 768]}
           sizes="(min-width: 53.75rem) 36vw, 100vw"
+          objectPosition="42% 38%"
         />
-        <h2>{copy.team.cristina.name}</h2>
+        <h3>{copy.team.cristina.name}</h3>
         <p class="place">{copy.team.cristina.role}</p>
         <p class="muted">{copy.team.cristina.place}</p>
         <p>{copy.team.cristina.bio}</p>
@@ -41,9 +55,17 @@ const copy = t(locale);
           ratio="portrait"
           widths={[480, 768]}
           sizes="(min-width: 53.75rem) 36vw, 100vw"
+          objectPosition="50% 18%"
         />
-        <h2>{copy.team.agustin.name}</h2>
+        <h3>{copy.team.agustin.name}</h3>
+        <p class="place">{copy.team.agustin.role}</p>
+        <p class="muted">{copy.team.agustin.place}</p>
+        <p>{copy.team.agustin.bio}</p>
+        <p>
+          <a class="text-link" href="https://agustinmarquez.dev" rel="noopener noreferrer">{copy.team.agustin.site}</a>
+        </p>
       </Card>
     </div>
-  </section>
+  </Section>
+  <TrialBand locale={locale} />
 </BaseLayout>

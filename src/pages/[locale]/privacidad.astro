@@ -19,5 +19,13 @@ const copy = t(locale);
   description={copy.legal.privacyDescription}
   path="privacidad/"
 >
-  <LegalArticle title={copy.legal.privacyTitle} updated={copy.legal.updated} paragraphs={privacyPolicy(locale)} />
+  <LegalArticle
+    locale={locale}
+    pathname={Astro.url.pathname}
+    title={copy.legal.privacyTitle}
+    updated={copy.legal.updated}
+    paragraphs={privacyPolicy(locale)}
+    photoAlt={copy.legal.photoAlt}
+    caption={copy.legal.photoCaption}
+  />
 </BaseLayout>

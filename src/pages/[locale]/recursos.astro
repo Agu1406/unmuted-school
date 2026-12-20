@@ -2,7 +2,9 @@
 import spain from '../../assets/photos/spain.jpg';
 import CloseCta from '../../components/CloseCta.astro';
 import Icon from '../../components/Icon.astro';
-import MediaFrame from '../../components/MediaFrame.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import TrialBand from '../../components/TrialBand.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { resources } from '../../data/site';
 import { t } from '../../i18n';
@@ -17,20 +19,18 @@ const copy = t(locale);
 ---
 
 <BaseLayout locale={locale} title={copy.resources.title} description={copy.resources.description} path="recursos/">
-  <section class="wrap page-hero split">
-    <div>
-      <p class="kicker">UNMUTED</p>
-      <h1>{copy.resources.h1}</h1>
-      <p class="lead">{copy.resources.lead}</p>
-    </div>
-    <MediaFrame
-      src={spain}
-      alt={copy.resources.photoAlt}
-      caption={copy.resources.photoCaption}
-      ratio="landscape"
-    />
-  </section>
-  <section class="wrap section-tight">
+  <PageHero
+    locale={locale}
+    pathname={Astro.url.pathname}
+    kicker="UNMUTED"
+    title={copy.resources.h1}
+    lead={copy.resources.lead}
+    photo={spain}
+    photoAlt={copy.resources.photoAlt}
+    caption={copy.resources.photoCaption}
+  />
+  <CloseCta locale={locale} />
+  <Section title={copy.resources.sectionTitle} tone="cream">
     <div class="resource-list">
       {
         resources.map((item) => (
@@ -45,6 +45,6 @@ const copy = t(locale);
         ))
       }
     </div>
-    <CloseCta locale={locale} />
-  </section>
+  </Section>
+  <TrialBand locale={locale} />
 </BaseLayout>

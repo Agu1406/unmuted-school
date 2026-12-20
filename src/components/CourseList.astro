@@ -1,4 +1,11 @@
 ---
+/**
+ * Rejilla de fichas de curso.
+ *
+ * @author Agu1406
+ * @since 20/12/2026
+ * @version 1.2.0
+ */
 import { courses, localePath, type Locale } from '../data/site';
 import { t } from '../i18n';
 import { courseMedia } from '../lib/course-media';
@@ -12,15 +19,24 @@ interface Props {
 const { locale, heading = 'h3' } = Astro.props;
 const copy = t(locale);
 
-function chipsFor(slug: (typeof courses)[number]['slug']): string[] {
+function chipsFor(slug: (typeof courses)[number]['slug']) {
   const course = courses.find((item) => item.slug === slug);
   if (!course) return [];
-  const levels = copy.courses.levelChips[slug];
-  const formats = course.formats.map((format) => copy.courses.formatChips[format]);
+  const formats = new Set<string>(course.formats);
   const duration = course.minutes
     ? `${course.minutes} ${copy.courses.minutesShort}`
     : copy.courses.byProgramme;
-  return [levels, ...formats, duration];
+  return [
+    { label: copy.courses.levelChips[slug] },
+    { label: copy.courses.formatChips.individual },
+    formats.has('pair')
+      ? { label: copy.courses.formatChips.pair }
+      : { label: copy.courses.noPair, muted: true },
+    formats.has('group')
+      ? { label: copy.courses.formatChips.group }
+      : { label: copy.courses.noGroup, muted: true },
+    { label: duration },
+  ];
 }
 ---
 
@@ -37,6 +53,15 @@ function chipsFor(slug: (typeof courses)[number]['slug']): string[] {
         photo={courseMedia[course.slug].photo}
         photoAlt={copy.courses.items[course.slug].photoAlt}
         chips={chipsFor(course.slug)}
+        objectPosition={
+          course.slug === 'espanol'
+            ? '48% 82%'
+            : course.slug === 'dele'
+              ? '42% 58%'
+              : course.slug === 'spanish-for-travel'
+                ? '50% 62%'
+                : '50% 42%'
+        }
       />
     ))
   }

@@ -1,4 +1,11 @@
 ---
+/**
+ * Ficha de curso con foto, chips y acción visible.
+ *
+ * @author Agu1406
+ * @since 20/12/2026
+ * @version 1.2.0
+ */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon, { type IconName } from './Icon.astro';
@@ -12,16 +19,23 @@ interface Props {
   icon: IconName;
   photo: ImageMetadata;
   photoAlt: string;
-  chips: string[];
+  chips: { label: string; muted?: boolean }[];
+  objectPosition?: string;
 }
 
-const { href, title, summary, action, heading = 'h3', icon, photo, photoAlt, chips } = Astro.props;
+const { href, title, summary, action, heading = 'h3', icon, photo, photoAlt, chips, objectPosition } = Astro.props;
 const Heading = heading;
 ---
 
 <a class="course-card" href={href} data-reveal>
   <div class="course-card-photo">
-    <Image src={photo} alt={photoAlt} widths={[360, 640]} sizes="(min-width: 53.75rem) 22vw, 100vw" />
+    <Image
+      src={photo}
+      alt={photoAlt}
+      widths={[360, 640]}
+      sizes="(min-width: 53.75rem) 22vw, 100vw"
+      style={objectPosition ? `object-position: ${objectPosition}` : undefined}
+    />
   </div>
   <div class="course-card-body">
     <div class="icon-label">
@@ -30,11 +44,13 @@ const Heading = heading;
     </div>
     <p>{summary}</p>
     <ul class="chips">
-      {chips.map((chip) => (
-        <li>{chip}</li>
-      ))}
+      {
+        chips.map((chip) => (
+          <li class:list={[chip.muted && 'is-muted']}>{chip.label}</li>
+        ))
+      }
     </ul>
-    <span class="meta meta-link">
+    <span class="course-card-action">
       {action}
       <Icon name="arrow" />
     </span>

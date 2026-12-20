@@ -1,3 +1,14 @@
+/**
+ * Chrome del sitio: idioma, menú, dock y reveal.
+ *
+ * @author Agu1406
+ * @since 20/12/2026
+ * @version 1.0.1
+ */
+import { isLocale } from '../data/site';
+import { saveLocalePref } from '../lib/locale-pref';
+import { paintQueryStatus } from './trial-form';
+
 const LOCALE_LINK = '.lang a[hreflang]';
 
 const pageCache = new Map<string, Promise<string>>();
@@ -81,15 +92,42 @@ function menuPanel(): HTMLElement | null {
   return panel instanceof HTMLElement ? panel : null;
 }
 
+function langButton(): HTMLButtonElement | null {
+  const button = document.querySelector('[data-lang-btn]');
+  return button instanceof HTMLButtonElement ? button : null;
+}
+
+function langPanel(): HTMLElement | null {
+  const panel = document.querySelector('[data-lang-panel]');
+  return panel instanceof HTMLElement ? panel : null;
+}
+
 function setMenu(open: boolean, restoreFocus = false): void {
   const button = menuButton();
   const panel = menuPanel();
   if (!button || !panel) return;
+  if (open) setLang(false);
   panel.classList.toggle('is-open', open);
   button.setAttribute('aria-expanded', open ? 'true' : 'false');
-  button.textContent = open
-    ? button.getAttribute('data-close') || 'Close'
-    : button.getAttribute('data-open') || 'Menu';
+  button.setAttribute(
+    'aria-label',
+    open ? button.getAttribute('data-close') || 'Close' : button.getAttribute('data-open') || 'Menu',
+  );
+  if (open) {
+    const first = panel.querySelector<HTMLElement>('a');
+    first?.focus();
+  } else if (restoreFocus) {
+    button.focus();
+  }
+}
+
+function setLang(open: boolean, restoreFocus = false): void {
+  const button = langButton();
+  const panel = langPanel();
+  if (!button || !panel) return;
+  if (open) setMenu(false);
+  panel.classList.toggle('is-open', open);
+  button.setAttribute('aria-expanded', open ? 'true' : 'false');
   if (open) {
     const first = panel.querySelector<HTMLElement>('a');
     first?.focus();
@@ -103,6 +141,32 @@ function menuFocusables(): HTMLElement[] {
   const panel = menuPanel();
   if (!button || !panel || !panel.classList.contains('is-open')) return [];
   return [button, ...panel.querySelectorAll<HTMLElement>('a')];
+}
+
+function langFocusables(): HTMLElement[] {
+  const button = langButton();
+  const panel = langPanel();
+  if (!button || !panel || !panel.classList.contains('is-open')) return [];
+  return [button, ...panel.querySelectorAll<HTMLElement>('a')];
+}
+
+function trapTab(event: KeyboardEvent, items: HTMLElement[]): void {
+  if (!items.length) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  const active = document.activeElement;
+  if (!(active instanceof HTMLElement) || !items.includes(active)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+    return;
+  }
+  if (event.shiftKey && active === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && active === last) {
+    event.preventDefault();
+    first.focus();
+  }
 }
 
 function bindReveal(): void {
@@ -141,6 +205,7 @@ function applyDocument(next: Document, scrollY: number, openDetails: boolean[]):
   });
   restoreScroll(scrollY);
   bindReveal();
+  paintQueryStatus();
 }
 
 async function paint(apply: () => void): Promise<void> {
@@ -185,6 +250,13 @@ function bindChrome(): void {
     const target = event.target;
     if (!(target instanceof Element)) return;
 
+    const langBtn = target.closest('[data-lang-btn]');
+    if (langBtn instanceof HTMLButtonElement) {
+      const open = langBtn.getAttribute('aria-expanded') !== 'true';
+      setLang(open, !open);
+      return;
+    }
+
     const menuBtn = target.closest('[data-menu-btn]');
     if (menuBtn instanceof HTMLButtonElement) {
       const open = menuBtn.getAttribute('aria-expanded') !== 'true';
@@ -197,48 +269,49 @@ function bindChrome(): void {
       setMenu(false);
     }
 
+    const langRoot = target.closest('[data-lang]');
+    if (!langRoot) setLang(false);
+
     const link = target.closest(LOCALE_LINK);
     if (!(link instanceof HTMLAnchorElement)) return;
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
       return;
     }
 
+    const code = link.getAttribute('hreflang') ?? undefined;
+    if (isLocale(code)) saveLocalePref(code);
+
     const url = new URL(link.href, location.href);
     if (url.origin !== location.origin) return;
     event.preventDefault();
+    setLang(false);
     if (url.pathname === location.pathname && url.search === location.search && url.hash === location.hash) return;
     void showLocale(url, 'push');
   });
 
   document.addEventListener('keydown', (event) => {
-    const button = menuButton();
-    const panel = menuPanel();
-    if (!button || !panel || !panel.classList.contains('is-open')) return;
+    const langOpen = langPanel()?.classList.contains('is-open');
+    const menuOpen = menuPanel()?.classList.contains('is-open');
 
     if (event.key === 'Escape') {
-      event.preventDefault();
-      setMenu(false, true);
+      if (langOpen) {
+        event.preventDefault();
+        setLang(false, true);
+        return;
+      }
+      if (menuOpen) {
+        event.preventDefault();
+        setMenu(false, true);
+      }
       return;
     }
 
     if (event.key !== 'Tab') return;
-    const items = menuFocusables();
-    if (!items.length) return;
-    const first = items[0];
-    const last = items[items.length - 1];
-    const active = document.activeElement;
-    if (!(active instanceof HTMLElement) || !items.includes(active)) {
-      event.preventDefault();
-      (event.shiftKey ? last : first).focus();
+    if (langOpen) {
+      trapTab(event, langFocusables());
       return;
     }
-    if (event.shiftKey && active === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && active === last) {
-      event.preventDefault();
-      first.focus();
-    }
+    if (menuOpen) trapTab(event, menuFocusables());
   });
 
   window.addEventListener('popstate', () => {
