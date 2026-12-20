@@ -1,5 +1,6 @@
 ---
 import Card from './Card.astro';
+import Icon, { type IconName } from './Icon.astro';
 
 interface Row {
   label: string;
@@ -10,13 +11,17 @@ interface Row {
 interface Props {
   title: string;
   rows: Row[];
+  icon?: IconName;
 }
 
-const { title, rows } = Astro.props;
+const { title, rows, icon = 'speech' } = Astro.props;
 ---
 
-<Card as="section">
-  <h2>{title}</h2>
+<Card as="section" class="price-card">
+  <div class="icon-label">
+    <Icon name={icon} />
+    <h2>{title}</h2>
+  </div>
   <table>
     <tbody>
       {

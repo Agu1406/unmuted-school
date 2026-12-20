@@ -34,6 +34,12 @@ export type Messages = {
     cookies: string;
     follow: string;
     city: string;
+    primary: string;
+  };
+  close: {
+    kicker: string;
+    title: string;
+    lead: string;
   };
   home: {
     title: string;
@@ -44,12 +50,18 @@ export type Messages = {
     photoAlt: string;
     teacherPhotoAlt: string;
     bandAlt: string;
+    photoCaption: string;
+    bandCaption: string;
+    teacherCaption: string;
+    offer: string;
     coursesTitle: string;
     coursesLead: string;
     methodTitle: string;
+    methodFacts: string[];
     teamTitle: string;
     pricesTitle: string;
     pricesLead: string;
+    fromPrice: string;
     more: string;
   };
   courses: {
@@ -59,17 +71,25 @@ export type Messages = {
     lead: string;
     photoAlt: string;
     open: string;
+    photoCaption: string;
     items: Record<'espanol' | 'english' | 'spanish-for-travel' | 'dele', CourseCopy>;
     level: string;
     format: string;
     duration: string;
+    minutesShort: string;
+    byProgramme: string;
+    levelChips: Record<'espanol' | 'english' | 'spanish-for-travel' | 'dele', string>;
+    formatChips: Record<'individual' | 'pair' | 'group', string>;
   };
   method: {
     title: string;
     description: string;
     h1: string;
+    lead: string;
     paragraphs: string[];
+    steps: { title: string; body: string }[];
     photoAlt: string;
+    photoCaption: string;
   };
   team: {
     title: string;
@@ -99,6 +119,7 @@ export type Messages = {
     pair: string;
     group: string;
     trial: string;
+    trialLead: string;
     perHour: string;
     packsTitle: string;
     pack4: string;
@@ -112,6 +133,7 @@ export type Messages = {
     description: string;
     h1: string;
     photoAlt: string;
+    photoCaption: string;
     items: { q: string; a: string }[];
   };
   resources: {
@@ -120,7 +142,18 @@ export type Messages = {
     h1: string;
     lead: string;
     photoAlt: string;
+    photoCaption: string;
     open: string;
+    blurbs: Record<
+      | 'Wordwall'
+      | 'Quizlet'
+      | 'SpanishDict'
+      | 'Linguee'
+      | 'Instituto Cervantes'
+      | 'BBC Learning English'
+      | 'British Council',
+      string
+    >;
   };
   contact: {
     title: string;
@@ -128,6 +161,8 @@ export type Messages = {
     h1: string;
     lead: string;
     photoAlt: string;
+    photoCaption: string;
+    writeLead: string;
     formTitle: string;
     formNote: string;
     name: string;
@@ -135,6 +170,7 @@ export type Messages = {
     message: string;
     sendDisabled: string;
     channels: string;
+    email: string;
   };
   legal: {
     noticeTitle: string;

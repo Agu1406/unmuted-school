@@ -28,6 +28,12 @@ export const en: Messages = {
     cookies: 'Cookies',
     follow: 'Social',
     city: 'Madrid · Málaga · online',
+    primary: 'Main channel',
+  },
+  close: {
+    kicker: 'Next step',
+    title: 'Start with the trial class',
+    lead: 'Message us on WhatsApp. Cal.com booking is confirmed on the same channel until the public link is ready.',
   },
   home: {
     title: 'UNMUTED — Spanish and English for Ukrainian speakers',
@@ -39,12 +45,22 @@ export const en: Messages = {
     photoAlt: 'Spanish flag above Barcelona at sunset',
     teacherPhotoAlt: 'Cristina in a Spanish square beside a palm tree',
     bandAlt: 'Palau de les Arts in Valencia among palm trees',
+    photoCaption: 'Barcelona at sunset, with the flag and the Sagrada Família.',
+    bandCaption: 'Valencia: city, light, and palms. The same tone as the classes.',
+    teacherCaption: 'Cristina, founder and Spanish teacher.',
+    offer: 'Spanish and English, from zero to B2+ and DELE. Groups of up to 4. 30-minute trial class: {price}.',
     coursesTitle: 'Courses',
     coursesLead: 'Spanish and English. One-to-one, in pairs, or in groups of up to 4 people.',
     methodTitle: 'How we teach',
+    methodFacts: [
+      'Speaking from the first lessons',
+      'Grammar, video, and real situations',
+      'Materials included, through to DELE',
+    ],
     teamTitle: 'Who teaches',
     pricesTitle: 'Prices in hryvnia',
     pricesLead: 'The 30-minute trial class is 200 UAH. Prepaid packs have a discount.',
+    fromPrice: 'From {price} an hour in a group.',
     more: 'Read more',
   },
   courses: {
@@ -54,6 +70,20 @@ export const en: Messages = {
     lead: 'Choose a track. A regular class lasts 60 minutes. Groups are up to 4 people.',
     photoAlt: 'Sagrada Familia in Barcelona among palm trees and flowers',
     open: 'Course details',
+    photoCaption: 'The Sagrada Família, a palm, and flowers: a place where the language is already in use.',
+    minutesShort: 'min',
+    byProgramme: 'Depends on the programme',
+    levelChips: {
+      espanol: 'A0–B2+',
+      english: 'By level',
+      'spanish-for-travel': 'By level',
+      dele: 'Target level',
+    },
+    formatChips: {
+      individual: 'One-to-one',
+      pair: 'Pair',
+      group: 'Group of up to 4',
+    },
     items: {
       espanol: {
         name: 'Spanish',
@@ -108,6 +138,22 @@ export const en: Messages = {
     title: 'UNMUTED method',
     description: 'Speaking from the first lessons, grammar, video, and real situations. From zero to DELE.',
     h1: 'Method',
+    lead: 'Speaking from day one, with grammar, video, and materials from the school.',
+    photoCaption: 'Flags and a palm: Spain as the setting for the classes.',
+    steps: [
+      {
+        title: 'Speak from the first class',
+        body: 'We believe a language is meant to be used. That is why UNMUTED has plenty of conversation from the first lessons.',
+      },
+      {
+        title: 'Grammar, video, and real life',
+        body: 'We combine grammar, vocabulary, interactive exercises, video, and real-life situations. We do not want you to only do textbook drills: we want you to hold a conversation, give your opinion, and feel confident.',
+      },
+      {
+        title: 'Materials included, through to DELE',
+        body: 'We work from zero to advanced levels and prepare students for DELE. We provide all the materials you need.',
+      },
+    ],
     paragraphs: [
       'We believe a language is meant to be used. That is why UNMUTED has plenty of conversation from the first lessons.',
       'We combine grammar, vocabulary, interactive exercises, video, and real-life situations. We do not want you to only do textbook drills: we want you to hold a conversation, give your opinion, and feel confident.',
@@ -143,6 +189,7 @@ export const en: Messages = {
     pair: 'Pair class, per person',
     group: 'Group of up to 4, per person',
     trial: 'Trial class (30 min)',
+    trialLead: 'This is how we see the level and confirm the format. 30 minutes, with a public price.',
     perHour: 'per hour',
     packsTitle: 'Discounts for paying in advance',
     pack4: '4 classes (2 weeks)',
@@ -155,6 +202,7 @@ export const en: Messages = {
     description: 'Answers on starting from zero, level, materials, native speaker, groups, DELE, and booking.',
     h1: 'FAQ',
     photoAlt: 'Palm trees and grass in a park in Spain',
+    photoCaption: 'A park: the language is also practised outside class.',
     items: [
       {
         q: 'Can I start from zero?',
@@ -196,7 +244,17 @@ export const en: Messages = {
     h1: 'Resources',
     lead: 'Materials we recommend for practice on your own.',
     photoAlt: 'Palau de les Arts in Valencia among palm trees',
+    photoCaption: 'Valencia, for practice on your own as well.',
     open: 'Open',
+    blurbs: {
+      Wordwall: 'Games and short practice.',
+      Quizlet: 'Vocabulary cards.',
+      SpanishDict: 'Dictionary and conjugation.',
+      Linguee: 'Examples of use in context.',
+      'Instituto Cervantes': 'A reference for the exam and the language.',
+      'BBC Learning English': 'Listening and English practice.',
+      'British Council': 'English activities by level.',
+    },
   },
   contact: {
     title: 'Contact UNMUTED',
@@ -204,6 +262,9 @@ export const en: Messages = {
     h1: 'Contact',
     lead: 'On English pages the main channel is WhatsApp. You can also write on Instagram Direct.',
     photoAlt: 'Cristina on a street in Spain, wearing a hat',
+    photoCaption: 'Cristina, on a street in Spain.',
+    writeLead: 'Message us on WhatsApp to book the trial class or ask about the format.',
+    email: 'Email',
     formTitle: 'Form',
     formNote: 'The contact form is only on the Ukrainian pages.',
     name: 'Name',

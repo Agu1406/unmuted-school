@@ -2,6 +2,7 @@ const LOCALE_LINK = '.lang a[hreflang]';
 
 const pageCache = new Map<string, Promise<string>>();
 let swapToken = 0;
+let revealObserver: IntersectionObserver | null = null;
 
 function reduceMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -56,6 +57,69 @@ function restoreScroll(top: number): void {
   window.scrollTo({ top: Math.min(top, max), left: 0, behavior: 'instant' });
 }
 
+function menuButton(): HTMLButtonElement | null {
+  const button = document.querySelector('[data-menu-btn]');
+  return button instanceof HTMLButtonElement ? button : null;
+}
+
+function menuPanel(): HTMLElement | null {
+  const panel = document.querySelector('[data-menu-panel]');
+  return panel instanceof HTMLElement ? panel : null;
+}
+
+function setMenu(open: boolean, restoreFocus = false): void {
+  const button = menuButton();
+  const panel = menuPanel();
+  if (!button || !panel) return;
+  panel.classList.toggle('is-open', open);
+  panel.hidden = !open;
+  button.setAttribute('aria-expanded', open ? 'true' : 'false');
+  button.textContent = open
+    ? button.getAttribute('data-close') || 'Close'
+    : button.getAttribute('data-open') || 'Menu';
+  if (open) {
+    const first = panel.querySelector<HTMLElement>('a');
+    first?.focus();
+  } else if (restoreFocus) {
+    button.focus();
+  }
+}
+
+function menuFocusables(): HTMLElement[] {
+  const button = menuButton();
+  const panel = menuPanel();
+  if (!button || !panel || panel.hidden) return [];
+  return [button, ...panel.querySelectorAll<HTMLElement>('a')];
+}
+
+function bindReveal(): void {
+  revealObserver?.disconnect();
+  const nodes = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+  if (!nodes.length) return;
+  if (reduceMotion() || !('IntersectionObserver' in window)) {
+    nodes.forEach((node) => node.classList.add('is-in'));
+    return;
+  }
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        revealObserver?.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+  );
+  nodes.forEach((node) => {
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      node.classList.add('is-in');
+      return;
+    }
+    revealObserver?.observe(node);
+  });
+}
+
 function applyDocument(next: Document, scrollY: number, openDetails: boolean[]): void {
   syncHead(next);
   document.body.replaceChildren(...[...next.body.childNodes].map((node) => document.importNode(node, true)));
@@ -63,6 +127,7 @@ function applyDocument(next: Document, scrollY: number, openDetails: boolean[]):
     if (openDetails[index]) item.open = true;
   });
   restoreScroll(scrollY);
+  bindReveal();
 }
 
 async function paint(apply: () => void): Promise<void> {
@@ -100,20 +165,23 @@ async function showLocale(url: URL, mode: 'push' | 'replace' | 'none'): Promise<
 }
 
 function bindChrome(): void {
+  document.documentElement.classList.add('js');
+  bindReveal();
+
   document.addEventListener('click', (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
 
-    const menuButton = target.closest('[data-menu-btn]');
-    if (menuButton instanceof HTMLButtonElement) {
-      const panel = document.querySelector('[data-menu-panel]');
-      const open = panel?.classList.toggle('is-open');
-      if (panel instanceof HTMLElement) panel.hidden = !open;
-      menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
-      menuButton.textContent = open
-        ? menuButton.getAttribute('data-close') || 'Close'
-        : menuButton.getAttribute('data-open') || 'Menu';
+    const menuBtn = target.closest('[data-menu-btn]');
+    if (menuBtn instanceof HTMLButtonElement) {
+      const open = menuBtn.getAttribute('aria-expanded') !== 'true';
+      setMenu(open, !open);
       return;
+    }
+
+    const panelLink = target.closest('[data-menu-panel] a');
+    if (panelLink) {
+      setMenu(false);
     }
 
     const link = target.closest(LOCALE_LINK);
@@ -127,6 +195,32 @@ function bindChrome(): void {
     event.preventDefault();
     if (url.pathname === location.pathname && url.search === location.search && url.hash === location.hash) return;
     void showLocale(url, 'push');
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const button = menuButton();
+    const panel = menuPanel();
+    if (!button || !panel || panel.hidden) return;
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setMenu(false, true);
+      return;
+    }
+
+    if (event.key !== 'Tab') return;
+    const items = menuFocusables();
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    const active = document.activeElement;
+    if (event.shiftKey && active === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
   });
 
   window.addEventListener('popstate', () => {

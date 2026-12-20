@@ -40,7 +40,7 @@ const canonical = new URL(canonicalPath, Astro.site);
   <body>
     <a class="skip" href="#contenido">{copy.skip}</a>
     <Header locale={locale} pathname={pathname} />
-    <main id="contenido">
+    <main id="contenido" tabindex="-1">
       <slot />
     </main>
     <Footer locale={locale} />

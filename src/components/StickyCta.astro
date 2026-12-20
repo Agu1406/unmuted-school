@@ -1,6 +1,7 @@
 ---
 import { ctaLinks } from '../lib/cta';
 import type { Locale } from '../data/site';
+import Icon from './Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -11,6 +12,12 @@ const cta = ctaLinks(locale);
 ---
 
 <div class="dock" data-cta-locale={locale} data-cta-primary={cta.primaryKind}>
-  <a class="dock-primary" href={cta.primaryHref} rel="noopener noreferrer">{cta.primaryLabel}</a>
-  <a class="dock-secondary" href={cta.secondaryHref}>{cta.secondaryLabel}</a>
+  <a class="dock-primary" href={cta.primaryHref} rel="noopener noreferrer">
+    <Icon name={cta.primaryKind} />
+    <span>{cta.primaryLabel}</span>
+  </a>
+  <a class="dock-secondary" href={cta.secondaryHref}>
+    <Icon name="calendar" />
+    <span>{cta.secondaryLabel}</span>
+  </a>
 </div>

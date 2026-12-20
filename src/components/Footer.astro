@@ -1,6 +1,7 @@
 ---
 import { contacts, localePath, type Locale } from '../data/site';
 import { t } from '../i18n';
+import Icon from './Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -8,22 +9,50 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = t(locale);
+const primary =
+  locale === 'uk'
+    ? { icon: 'telegram' as const, href: contacts.telegramUrl, label: `Telegram ${contacts.telegramHandle}` }
+    : { icon: 'whatsapp' as const, href: contacts.whatsappUrl, label: `WhatsApp ${contacts.whatsappDisplay}` };
 ---
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <p><strong>UNMUTED</strong> Language School</p>
-      <p>{copy.footer.city}</p>
-      <p>{copy.footer.rights}</p>
+      <p class="footer-brand"><strong>UNMUTED</strong> Language School</p>
+      <p class="icon-label icon-label-light">
+        <Icon name="pin" />
+        <span>{copy.footer.city}</span>
+      </p>
     </div>
     <div>
+      <p>{copy.footer.primary}</p>
+      <a class="footer-primary" href={primary.href} rel="noopener noreferrer">
+        <Icon name={primary.icon} />
+        <span>{primary.label}</span>
+      </a>
       <p>{copy.footer.follow}</p>
       <div class="footer-links">
-        <a href={contacts.instagramUrl}>Instagram {contacts.instagramHandle}</a>
-        <a href={contacts.tiktokUrl}>TikTok {contacts.tiktokHandle}</a>
-        <a href={contacts.telegramUrl}>Telegram {contacts.telegramHandle}</a>
-        <a href={contacts.whatsappUrl}>WhatsApp {contacts.whatsappDisplay}</a>
+        <a href={contacts.instagramUrl} rel="noopener noreferrer">
+          <Icon name="instagram" />
+          <span>Instagram {contacts.instagramHandle}</span>
+        </a>
+        <a href={contacts.tiktokUrl} rel="noopener noreferrer">
+          <Icon name="tiktok" />
+          <span>TikTok {contacts.tiktokHandle}</span>
+        </a>
+        {
+          locale === 'uk' ? (
+            <a href={contacts.whatsappUrl} rel="noopener noreferrer">
+              <Icon name="whatsapp" />
+              <span>WhatsApp {contacts.whatsappDisplay}</span>
+            </a>
+          ) : (
+            <a href={contacts.telegramUrl} rel="noopener noreferrer">
+              <Icon name="telegram" />
+              <span>Telegram {contacts.telegramHandle}</span>
+            </a>
+          )
+        }
       </div>
       <p class="footer-links">
         <a href={localePath(locale, 'aviso-legal/')}>{copy.footer.legal}</a>

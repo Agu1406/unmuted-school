@@ -1,6 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import spain from '../../assets/photos/spain.jpg';
+import CloseCta from '../../components/CloseCta.astro';
+import Icon from '../../components/Icon.astro';
+import MediaFrame from '../../components/MediaFrame.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { resources } from '../../data/site';
 import { t } from '../../i18n';
@@ -21,18 +23,28 @@ const copy = t(locale);
       <h1>{copy.resources.h1}</h1>
       <p class="lead">{copy.resources.lead}</p>
     </div>
-    <Image src={spain} alt={copy.resources.photoAlt} widths={[480, 768]} sizes="(min-width: 53.75rem) 40vw, 100vw" />
+    <MediaFrame
+      src={spain}
+      alt={copy.resources.photoAlt}
+      caption={copy.resources.photoCaption}
+      ratio="landscape"
+    />
   </section>
   <section class="wrap section-tight">
     <div class="resource-list">
       {
         resources.map((item) => (
-          <a class="resource-row" href={item.url} rel="noopener noreferrer">
-            <strong>{item.name}</strong>
+          <a class="resource-row" href={item.url} rel="noopener noreferrer" data-reveal>
+            <span class="icon-label">
+              <Icon name="book" />
+              <strong>{item.name}</strong>
+            </span>
+            <span class="muted">{copy.resources.blurbs[item.name]}</span>
             <span class="meta">{copy.resources.open}</span>
           </a>
         ))
       }
     </div>
+    <CloseCta locale={locale} />
   </section>
 </BaseLayout>

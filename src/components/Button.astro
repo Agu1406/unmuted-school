@@ -1,24 +1,33 @@
 ---
+import Icon, { type IconName } from './Icon.astro';
+
 interface Props {
   href?: string;
   variant?: 'primary' | 'secondary';
   type?: 'button' | 'submit';
   disabled?: boolean;
   rel?: string;
+  icon?: IconName;
 }
 
-const { href, variant = 'primary', type = 'button', disabled = false, rel } = Astro.props;
+const { href, variant = 'primary', type = 'button', disabled = false, rel, icon } = Astro.props;
 const className = `btn btn-${variant}`;
 ---
 
 {
   href ? (
     <a class={className} href={href} rel={rel}>
-      <slot />
+      {icon && <Icon name={icon} />}
+      <span>
+        <slot />
+      </span>
     </a>
   ) : (
     <button class={className} type={type} disabled={disabled}>
-      <slot />
+      {icon && <Icon name={icon} />}
+      <span>
+        <slot />
+      </span>
     </button>
   )
 }
