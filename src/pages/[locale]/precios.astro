@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { prices } from '../../data/site';
 import { t } from '../../i18n';
 import { localeStaticPaths, requireLocale } from '../../lib/paths';
+import { formatLessonPrice } from '../../lib/prices';
 
 export function getStaticPaths() {
   return localeStaticPaths();
@@ -18,10 +19,10 @@ const tables = [
 ].map((table) => ({
   title: table.title,
   rows: [
-    { label: copy.prices.individual, value: `${table.data.individual} UAH ${copy.prices.perHour}` },
-    { label: copy.prices.pair, value: `${table.data.pair} UAH ${copy.prices.perHour}` },
-    { label: copy.prices.group, value: `${table.data.group} UAH ${copy.prices.perHour}` },
-    { label: copy.prices.trial, value: `${table.data.trial} UAH`, trial: true },
+    { label: copy.prices.individual, value: formatLessonPrice(locale, table.data.individual, copy.prices.perHour) },
+    { label: copy.prices.pair, value: formatLessonPrice(locale, table.data.pair, copy.prices.perHour) },
+    { label: copy.prices.group, value: formatLessonPrice(locale, table.data.group, copy.prices.perHour) },
+    { label: copy.prices.trial, value: formatLessonPrice(locale, table.data.trial), trial: true },
   ],
 }));
 ---
@@ -32,9 +33,7 @@ const tables = [
     <h1>{copy.prices.h1}</h1>
     <p class="lead">{copy.prices.lead}</p>
     <div class="price-tables">
-      {
-        tables.map((table) => <PriceTable title={table.title} rows={table.rows} />)
-      }
+      {tables.map((table) => <PriceTable title={table.title} rows={table.rows} />)}
     </div>
     <h2>{copy.prices.packsTitle}</h2>
     <div class="packs">
@@ -42,6 +41,7 @@ const tables = [
       <div class="pack"><span>{copy.prices.pack8}</span><span>−15%</span></div>
       <div class="pack"><span>{copy.prices.pack24}</span><span>−20%</span></div>
     </div>
+    {copy.prices.conversionNote && <p class="note">{copy.prices.conversionNote}</p>}
     <p class="note">{copy.prices.note}</p>
   </section>
 </BaseLayout>

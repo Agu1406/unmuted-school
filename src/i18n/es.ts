@@ -41,8 +41,8 @@ export const es: Messages = {
     coursesLead: 'Español e inglés. Individual, en pareja o en grupo de hasta 4 personas.',
     methodTitle: 'Cómo enseñamos',
     teamTitle: 'Quién da clase',
-    pricesTitle: 'Precios en grivnas',
-    pricesLead: 'La clase de prueba de 30 minutos cuesta 200 UAH. Hay descuento en packs de pago adelantado.',
+    pricesTitle: 'Precios en euros',
+    pricesLead: 'La clase de prueba de 30 minutos cuesta 5 €. Hay descuento en packs de pago adelantado.',
     more: 'Ver más',
   },
   courses: {
@@ -129,9 +129,9 @@ export const es: Messages = {
   },
   prices: {
     title: 'Precios UNMUTED',
-    description: 'Precios en UAH: español e inglés, grupo de hasta 4 personas, prueba de 200 UAH.',
+    description: 'Precios en euros: español e inglés, grupo de hasta 4 personas, prueba de 5 €.',
     h1: 'Precios',
-    lead: 'Todos los precios están en grivnas (UAH). El grupo es de hasta 4 personas; el precio es por persona.',
+    lead: 'Todos los precios están en euros. El grupo es de hasta 4 personas; el precio es por persona.',
     spanish: 'Español',
     english: 'Inglés',
     individual: 'Clase individual',
@@ -143,6 +143,8 @@ export const es: Messages = {
     pack4: '4 clases (2 semanas)',
     pack8: '8 clases (1 mes)',
     pack24: '24 clases (3 meses)',
+    conversionNote:
+      'Los importes en euros salen de los precios públicos en grivnas, convertidos con el tipo oficial del Banco Nacional de Ucrania del 20 de diciembre de 2026 (1 € = 48,4295 ₴) y redondeados al euro superior.',
     note: 'En Spanish for Travel y DELE la duración depende del programa. El formato exacto se concreta tras la clase de prueba.',
   },
   faq: {
