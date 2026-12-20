@@ -59,6 +59,20 @@ html {
   }
 }
 
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+  animation-timing-function: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 body {
   margin: 0;
   font-family: var(--sans);
@@ -117,9 +131,9 @@ textarea:focus-visible {
 }
 
 .header-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
-  justify-content: space-between;
   gap: 0.55rem;
   min-height: var(--header-h);
 }
@@ -161,6 +175,8 @@ textarea:focus-visible {
 .nav-desktop {
   display: none;
   align-items: center;
+  justify-content: center;
+  justify-self: center;
   gap: 1.1rem;
 }
 
@@ -179,6 +195,7 @@ textarea:focus-visible {
 .lang {
   display: flex;
   gap: 0.25rem;
+  justify-self: end;
 }
 
 .lang a {
@@ -616,6 +633,10 @@ details p {
   .menu-btn,
   .nav-panel {
     display: none !important;
+  }
+
+  .header-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
   .nav-desktop {

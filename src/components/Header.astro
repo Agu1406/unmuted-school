@@ -70,14 +70,3 @@ const current = pathname.endsWith('/') ? pathname : `${pathname}/`;
     }
   </nav>
 </header>
-
-<script>
-  const btn = document.querySelector('[data-menu-btn]');
-  const panel = document.querySelector('[data-menu-panel]');
-  btn?.addEventListener('click', () => {
-    const open = panel?.classList.toggle('is-open');
-    if (panel instanceof HTMLElement) panel.hidden = !open;
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.textContent = open ? btn.getAttribute('data-close') || 'Close' : btn.getAttribute('data-open') || 'Menu';
-  });
-</script>
