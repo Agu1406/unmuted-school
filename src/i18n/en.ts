@@ -35,7 +35,7 @@ export const en: Messages = {
       'UNMUTED language school: Spanish and English from zero to B2+ and DELE. Classes in Málaga, Madrid, and online.',
     kicker: 'Spanish and English',
     h1: 'A language is learned by using it',
-    lead: 'UNMUTED is a space with plenty of speaking from the first lessons. Spanish with Cristina and with Agustín, a native speaker, and English from zero or with a previous level.',
+    lead: 'UNMUTED is a space with plenty of speaking from the first lessons. Spanish with Cristina and with Agustín, and English from zero or with a previous level.',
     photoAlt: 'Spanish flag above Barcelona at sunset',
     teacherPhotoAlt: 'Cristina in a Spanish square beside a palm tree',
     bandAlt: 'Palau de les Arts in Valencia among palm trees',
@@ -117,9 +117,9 @@ export const en: Messages = {
   },
   team: {
     title: 'UNMUTED team',
-    description: 'Cristina teaches Spanish and is the bridge for Ukrainian speakers. Agustín is a native speaker in Madrid.',
+    description: 'Cristina teaches Spanish and is the bridge for Ukrainian speakers. Agustín is also on the team.',
     h1: 'Team',
-    lead: 'Cristina supports Ukrainian speakers moving into Spanish and English. Agustín is a native Spanish speaker.',
+    lead: 'Cristina supports Ukrainian speakers moving into Spanish and English.',
     cristina: {
       name: 'Cristina',
       role: 'Founder and Spanish teacher',
@@ -129,9 +129,6 @@ export const en: Messages = {
     },
     agustin: {
       name: 'Agustín',
-      role: 'Native Spanish speaker',
-      place: 'Madrid + online',
-      bio: 'Agustín is a native Spanish speaker in Madrid. He helps students practise living language and understand Spanish people and culture better.',
       photoAlt: 'Portrait of Agustín',
     },
   },

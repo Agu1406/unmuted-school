@@ -35,7 +35,7 @@ export const es: Messages = {
       'Escuela UNMUTED: español e inglés de cero a B2+ y DELE. Clases en Málaga, Madrid y online.',
     kicker: 'Español e inglés',
     h1: 'Un idioma se aprende usándolo',
-    lead: 'UNMUTED es un espacio con mucha conversación desde las primeras clases. Español con Cristina y con Agustín, hablante nativo, e inglés desde cero o con nivel previo.',
+    lead: 'UNMUTED es un espacio con mucha conversación desde las primeras clases. Español con Cristina y con Agustín, e inglés desde cero o con nivel previo.',
     photoAlt: 'Bandera de España sobre Barcelona al atardecer',
     teacherPhotoAlt: 'Cristina en una plaza de España junto a una palmera',
     bandAlt: 'El Palau de les Arts de Valencia entre palmeras',
@@ -117,9 +117,9 @@ export const es: Messages = {
   },
   team: {
     title: 'Equipo UNMUTED',
-    description: 'Cristina enseña español y es el puente para hablantes de ucraniano. Agustín es nativo, en Madrid.',
+    description: 'Cristina enseña español y es el puente para hablantes de ucraniano. En el equipo también está Agustín.',
     h1: 'Equipo',
-    lead: 'Cristina acompaña en ucraniano el paso al español y al inglés. Agustín es hablante nativo de español.',
+    lead: 'Cristina acompaña en ucraniano el paso al español y al inglés.',
     cristina: {
       name: 'Cristina',
       role: 'Fundadora y profesora de español',
@@ -129,9 +129,6 @@ export const es: Messages = {
     },
     agustin: {
       name: 'Agustín',
-      role: 'Hablante nativo de español',
-      place: 'Madrid + online',
-      bio: 'Agustín es hablante nativo de español y está en Madrid. Ayuda a practicar el idioma vivo y a entender mejor a los españoles y su cultura.',
       photoAlt: 'Retrato de Agustín',
     },
   },

@@ -85,9 +85,6 @@ export type Messages = {
     };
     agustin: {
       name: string;
-      role: string;
-      place: string;
-      bio: string;
       photoAlt: string;
     };
   };
