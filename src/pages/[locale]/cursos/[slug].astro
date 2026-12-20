@@ -1,4 +1,9 @@
 ---
+import { Image } from 'astro:assets';
+import conversation from '../../../assets/photos/conversation.jpg';
+import flags from '../../../assets/photos/flags.jpg';
+import palms from '../../../assets/photos/palms.jpg';
+import travel from '../../../assets/photos/travel.jpg';
 import CtaGroup from '../../../components/CtaGroup.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { t } from '../../../i18n';
@@ -12,6 +17,12 @@ const locale = requireLocale(Astro.params.locale);
 const slug = requireCourse(Astro.params.slug);
 const copy = t(locale);
 const course = copy.courses.items[slug];
+const photos = {
+  espanol: conversation,
+  english: palms,
+  'spanish-for-travel': travel,
+  dele: flags,
+} as const;
 ---
 
 <BaseLayout
@@ -21,9 +32,14 @@ const course = copy.courses.items[slug];
   path={`cursos/${slug}/`}
 >
   <article class="wrap page-hero">
-    <p class="kicker">{copy.nav.courses}</p>
-    <h1>{course.name}</h1>
-    <p class="lead">{course.summary}</p>
+    <div class="split">
+      <div>
+        <p class="kicker">{copy.nav.courses}</p>
+        <h1>{course.name}</h1>
+        <p class="lead">{course.summary}</p>
+      </div>
+      <Image src={photos[slug]} alt={course.photoAlt} widths={[480, 768]} sizes="(min-width: 53.75rem) 40vw, 100vw" />
+    </div>
     <div class="prose">
       {course.body.map((paragraph) => <p>{paragraph}</p>)}
     </div>

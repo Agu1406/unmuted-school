@@ -35,8 +35,10 @@ export const es: Messages = {
       'Escuela UNMUTED: español e inglés de cero a B2+ y DELE. Clases en Málaga, Madrid y online.',
     kicker: 'Español e inglés',
     h1: 'Un idioma se aprende usándolo',
-    lead: 'UNMUTED es un espacio con mucha conversación desde las primeras clases. Español con Cristina y con Agustin, hablante nativo, e inglés desde cero o con nivel previo.',
+    lead: 'UNMUTED es un espacio con mucha conversación desde las primeras clases. Español con Cristina y con Agustín, hablante nativo, e inglés desde cero o con nivel previo.',
     photoAlt: 'Bandera de España sobre Barcelona al atardecer',
+    teacherPhotoAlt: 'Cristina en una plaza de España junto a una palmera',
+    bandAlt: 'El Palau de les Arts de Valencia entre palmeras',
     coursesTitle: 'Cursos',
     coursesLead: 'Español e inglés. Individual, en pareja o en grupo de hasta 4 personas.',
     methodTitle: 'Cómo enseñamos',
@@ -50,6 +52,7 @@ export const es: Messages = {
     description: 'Español A0–B2+, inglés, Spanish for Travel y preparación DELE.',
     h1: 'Cursos',
     lead: 'Elige un itinerario. La clase habitual dura 60 minutos. Los grupos son de hasta 4 personas.',
+    photoAlt: 'La Sagrada Familia de Barcelona entre palmeras y flores',
     open: 'Ver el curso',
     items: {
       espanol: {
@@ -59,6 +62,7 @@ export const es: Messages = {
           'Español principiante A0–A1, intermedio A2–B1 y superior B2+. Formato individual, en pareja o en grupo. En B2+, individual o en pareja.',
           'La clase dura 60 minutos. Se puede empezar desde cero, aunque nunca hayas estudiado el idioma.',
         ],
+        photoAlt: 'Cristina en una terraza de España, junto a palmeras',
         levels: [
           { name: 'A0–A1 Principiante', format: 'Individual / pareja / grupo', duration: '60 min' },
           { name: 'A2–B1 Intermedio', format: 'Individual / pareja / grupo', duration: '60 min' },
@@ -72,6 +76,7 @@ export const es: Messages = {
           'El curso de inglés se adapta al nivel. Formato individual, en pareja o en grupo de hasta 4 personas.',
           'La clase dura 60 minutos. La prueba dura 30 minutos.',
         ],
+        photoAlt: 'Palmeras y césped en un parque de España',
         levels: [{ name: 'Según nivel', format: 'Individual / pareja / grupo', duration: '60 min' }],
       },
       'spanish-for-travel': {
@@ -81,6 +86,7 @@ export const es: Messages = {
           'Para quien quiere hablar en un viaje: café, trayecto, alojamiento y conversaciones sencillas.',
           'El nivel se ve en la clase de prueba. Formato individual o grupo. La duración depende del programa.',
         ],
+        photoAlt: 'Chipirones, limón y un refresco en una mesa de terraza en España',
         levels: [{ name: 'Según nivel', format: 'Individual / grupo', duration: 'Según programa' }],
       },
       dele: {
@@ -90,6 +96,7 @@ export const es: Messages = {
           'Preparamos el DELE según el nivel objetivo. Formato individual; la duración depende del programa.',
           'En la clase de prueba vemos por dónde conviene empezar.',
         ],
+        photoAlt: 'Banderas de España y de la Comunidad Valenciana junto a una palmera',
         levels: [{ name: 'Según nivel objetivo', format: 'Individual', duration: 'Según programa' }],
       },
     },
@@ -106,25 +113,26 @@ export const es: Messages = {
       'Combinamos gramática, léxico, ejercicios interactivos, vídeo y situaciones de la vida real. No queremos que solo hagas ejercicios del libro: queremos que puedas mantener una conversación, expresar tu opinión y sentirte con seguridad.',
       'Trabajamos desde cero hasta niveles avanzados y preparamos el DELE. Todos los materiales necesarios los damos nosotros.',
     ],
-    photoAlt: 'Palmeras y edificios en España',
+    photoAlt: 'Banderas de España y de la Comunidad Valenciana junto a una palmera',
   },
   team: {
     title: 'Equipo UNMUTED',
-    description: 'Cristina enseña español y es el puente para hablantes de ucraniano. Agustin es nativo, en Madrid.',
+    description: 'Cristina enseña español y es el puente para hablantes de ucraniano. Agustín es nativo, en Madrid.',
     h1: 'Equipo',
-    lead: 'Cristina acompaña en ucraniano el paso al español y al inglés. Agustin es hablante nativo de español.',
+    lead: 'Cristina acompaña en ucraniano el paso al español y al inglés. Agustín es hablante nativo de español.',
     cristina: {
       name: 'Cristina',
       role: 'Fundadora y profesora de español',
       place: 'Puente en ucraniano · Kyiv y online · presencial en Málaga',
       bio: 'Soy Khrystyna, fundadora de UNMUTED y profesora de español. Viví cinco años en España, recorrí sola el camino de cero a C1 y ahora ayudo a otras personas a enamorarse del idioma. Creé UNMUTED porque quería que aprender fuera interesante y vivo.',
-      photoAlt: 'Cristina en una plaza de España junto a una palmera',
+      photoAlt: 'Cristina en una terraza de España, de cerca',
     },
     agustin: {
-      name: 'Agustin',
-      role: 'Hablante nativo de español y profesor',
+      name: 'Agustín',
+      role: 'Hablante nativo de español',
       place: 'Madrid + online',
-      bio: 'Agustin es hablante nativo de español y profesor en Madrid. Ayuda a practicar el idioma vivo y a entender mejor a los españoles y su cultura.',
+      bio: 'Agustín es hablante nativo de español y está en Madrid. Ayuda a practicar el idioma vivo y a entender mejor a los españoles y su cultura.',
+      photoAlt: 'Retrato de Agustín',
     },
   },
   prices: {
@@ -151,6 +159,7 @@ export const es: Messages = {
     title: 'Preguntas sobre las clases UNMUTED',
     description: 'Respuestas: empezar de cero, nivel, materiales, nativo, grupos, DELE y cómo apuntarse.',
     h1: 'Preguntas',
+    photoAlt: 'Palmeras y césped en un parque de España',
     items: [
       {
         q: '¿Se puede empezar desde cero?',
@@ -191,6 +200,7 @@ export const es: Messages = {
     description: 'Wordwall, Quizlet, SpanishDict, Linguee, Cervantes, BBC Learning English, British Council.',
     h1: 'Recursos',
     lead: 'Materiales que recomendamos para practicar por tu cuenta.',
+    photoAlt: 'El Palau de les Arts de Valencia entre palmeras',
     open: 'Abrir',
   },
   contact: {
@@ -198,6 +208,7 @@ export const es: Messages = {
     description: 'WhatsApp +34 611 29 19 13, Instagram y TikTok.',
     h1: 'Contacto',
     lead: 'En las páginas en español el canal principal es WhatsApp. También puedes escribir por Instagram Direct.',
+    photoAlt: 'Cristina en una calle de España, con sombrero',
     formTitle: 'Formulario',
     formNote: 'El formulario de envío está solo en las páginas en ucraniano.',
     name: 'Nombre',

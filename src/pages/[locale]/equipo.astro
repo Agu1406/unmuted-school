@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import cristina from '../../assets/fotos/cristina-04-terraza-close.jpg';
+import cristina from '../../assets/photos/teacher-terrace.jpg';
+import agustin from '../../assets/photos/team-agustin.jpg';
 import Card from '../../components/Card.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n';
@@ -28,6 +29,7 @@ const copy = t(locale);
         <p>{copy.team.cristina.bio}</p>
       </Card>
       <Card class="person">
+        <Image src={agustin} alt={copy.team.agustin.photoAlt} widths={[480, 768]} sizes="(min-width: 53.75rem) 36vw, 100vw" />
         <h2>{copy.team.agustin.name}</h2>
         <p class="place">{copy.team.agustin.role}</p>
         <p class="muted">{copy.team.agustin.place}</p>

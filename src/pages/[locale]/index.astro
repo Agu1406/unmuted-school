@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import hero from '../../assets/fotos/barcelona-01-sagrada.jpg';
-import cristina from '../../assets/fotos/cristina-02-plaza.jpg';
+import hero from '../../assets/photos/hero.jpg';
+import spain from '../../assets/photos/spain.jpg';
+import cristina from '../../assets/photos/teacher.jpg';
 import ContactForm from '../../components/ContactForm.astro';
 import CourseList from '../../components/CourseList.astro';
 import CtaGroup from '../../components/CtaGroup.astro';
@@ -38,6 +39,9 @@ const copy = t(locale);
       <h2>{copy.home.coursesTitle}</h2>
       <p class="lead">{copy.home.coursesLead}</p>
       <CourseList locale={locale} heading="h3" />
+      <figure class="photo-band">
+        <Image src={spain} alt={copy.home.bandAlt} widths={[768, 1200]} sizes="(min-width: 53.75rem) 70rem, 100vw" />
+      </figure>
     </div>
   </section>
 
@@ -78,7 +82,7 @@ const copy = t(locale);
           <a href={localePath(locale, 'equipo/')}>{copy.home.more}</a>
         </p>
       </div>
-      <Image src={cristina} alt={copy.team.cristina.photoAlt} widths={[480, 768]} sizes="(min-width: 53.75rem) 36vw, 100vw" />
+      <Image src={cristina} alt={copy.home.teacherPhotoAlt} widths={[480, 768]} sizes="(min-width: 53.75rem) 36vw, 100vw" />
     </div>
   </section>
 

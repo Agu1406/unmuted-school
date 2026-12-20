@@ -472,6 +472,14 @@ h3 {
   gap: var(--s5);
 }
 
+.split > img,
+.page-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 28%;
+}
+
 .prose p {
   margin: 0 0 var(--s3);
   max-width: var(--measure);
@@ -778,6 +786,14 @@ details p {
 
 .level-table {
   margin: var(--s4) 0;
+}
+
+.section-tight {
+  padding: 0 0 var(--s6);
+}
+
+.photo-band {
+  margin: var(--s5) 0 0;
 }
 
 .photo-band img {
