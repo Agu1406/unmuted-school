@@ -35,8 +35,10 @@ export const en: Messages = {
       'UNMUTED language school: Spanish and English from zero to B2+ and DELE. Classes in Málaga, Madrid, and online.',
     kicker: 'Spanish and English',
     h1: 'A language is learned by using it',
-    lead: 'UNMUTED is a space with plenty of speaking from the first lessons. Spanish with Cristina and with Agustin, a native speaker, and English from zero or with a previous level.',
+    lead: 'UNMUTED is a space with plenty of speaking from the first lessons. Spanish with Cristina and with Agustín, and English from zero or with a previous level.',
     photoAlt: 'Spanish flag above Barcelona at sunset',
+    teacherPhotoAlt: 'Cristina in a Spanish square beside a palm tree',
+    bandAlt: 'Palau de les Arts in Valencia among palm trees',
     coursesTitle: 'Courses',
     coursesLead: 'Spanish and English. One-to-one, in pairs, or in groups of up to 4 people.',
     methodTitle: 'How we teach',
@@ -50,6 +52,7 @@ export const en: Messages = {
     description: 'Spanish A0–B2+, English, Spanish for Travel, and DELE preparation.',
     h1: 'Courses',
     lead: 'Choose a track. A regular class lasts 60 minutes. Groups are up to 4 people.',
+    photoAlt: 'Sagrada Familia in Barcelona among palm trees and flowers',
     open: 'Course details',
     items: {
       espanol: {
@@ -59,6 +62,7 @@ export const en: Messages = {
           'Spanish for beginners A0–A1, intermediate A2–B1, and higher B2+. One-to-one, pairs, or groups. At B2+, one-to-one or pairs.',
           'A class lasts 60 minutes. You can start from zero, even if you have never studied the language.',
         ],
+        photoAlt: 'Cristina on a terrace in Spain, beside palm trees',
         levels: [
           { name: 'A0–A1 Beginner', format: 'One-to-one / pair / group', duration: '60 min' },
           { name: 'A2–B1 Intermediate', format: 'One-to-one / pair / group', duration: '60 min' },
@@ -72,6 +76,7 @@ export const en: Messages = {
           'The English course follows your level. One-to-one, pairs, or groups of up to 4 people.',
           'A class lasts 60 minutes. The trial lasts 30 minutes.',
         ],
+        photoAlt: 'Palm trees and grass in a park in Spain',
         levels: [{ name: 'By level', format: 'One-to-one / pair / group', duration: '60 min' }],
       },
       'spanish-for-travel': {
@@ -81,6 +86,7 @@ export const en: Messages = {
           'For people who want to speak on a trip: cafés, transport, lodging, and simple conversations.',
           'We check the level in the trial class. One-to-one or group. Length depends on the programme.',
         ],
+        photoAlt: 'Fried squid, lemon, and a soft drink on a terrace table in Spain',
         levels: [{ name: 'By level', format: 'One-to-one / group', duration: 'Depends on the programme' }],
       },
       dele: {
@@ -90,6 +96,7 @@ export const en: Messages = {
           'We prepare DELE for the target level. One-to-one; length depends on the programme.',
           'The trial class shows where it is best to start.',
         ],
+        photoAlt: 'Spanish and Valencian flags beside a palm tree',
         levels: [{ name: 'By target level', format: 'One-to-one', duration: 'Depends on the programme' }],
       },
     },
@@ -106,25 +113,23 @@ export const en: Messages = {
       'We combine grammar, vocabulary, interactive exercises, video, and real-life situations. We do not want you to only do textbook drills: we want you to hold a conversation, give your opinion, and feel confident.',
       'We work from zero to advanced levels and prepare students for DELE. We provide all the materials you need.',
     ],
-    photoAlt: 'Palm trees and buildings in Spain',
+    photoAlt: 'Spanish and Valencian flags beside a palm tree',
   },
   team: {
     title: 'UNMUTED team',
-    description: 'Cristina teaches Spanish and is the bridge for Ukrainian speakers. Agustin is a native speaker in Madrid.',
+    description: 'Cristina teaches Spanish and is the bridge for Ukrainian speakers. Agustín is also on the team.',
     h1: 'Team',
-    lead: 'Cristina supports Ukrainian speakers moving into Spanish and English. Agustin is a native Spanish speaker.',
+    lead: 'Cristina supports Ukrainian speakers moving into Spanish and English.',
     cristina: {
       name: 'Cristina',
       role: 'Founder and Spanish teacher',
       place: 'Ukrainian bridge · Kyiv and online · in person in Málaga',
       bio: 'I am Khrystyna, founder of UNMUTED and a Spanish teacher. I lived in Spain for five years, went from zero to C1 on my own, and now help other people fall in love with the language. I created UNMUTED because I wanted learning to feel interesting and alive.',
-      photoAlt: 'Cristina in a Spanish square beside a palm tree',
+      photoAlt: 'Cristina close up on a terrace in Spain',
     },
     agustin: {
-      name: 'Agustin',
-      role: 'Native Spanish speaker and teacher',
-      place: 'Madrid + online',
-      bio: 'Agustin is a native Spanish speaker and a teacher in Madrid. He helps students practise living language and understand Spanish people and culture better.',
+      name: 'Agustín',
+      photoAlt: 'Portrait of Agustín',
     },
   },
   prices: {
@@ -149,6 +154,7 @@ export const en: Messages = {
     title: 'Questions about UNMUTED classes',
     description: 'Answers on starting from zero, level, materials, native speaker, groups, DELE, and booking.',
     h1: 'FAQ',
+    photoAlt: 'Palm trees and grass in a park in Spain',
     items: [
       {
         q: 'Can I start from zero?',
@@ -189,6 +195,7 @@ export const en: Messages = {
     description: 'Wordwall, Quizlet, SpanishDict, Linguee, Cervantes, BBC Learning English, British Council.',
     h1: 'Resources',
     lead: 'Materials we recommend for practice on your own.',
+    photoAlt: 'Palau de les Arts in Valencia among palm trees',
     open: 'Open',
   },
   contact: {
@@ -196,6 +203,7 @@ export const en: Messages = {
     description: 'WhatsApp +34 611 29 19 13, Instagram, and TikTok.',
     h1: 'Contact',
     lead: 'On English pages the main channel is WhatsApp. You can also write on Instagram Direct.',
+    photoAlt: 'Cristina on a street in Spain, wearing a hat',
     formTitle: 'Form',
     formNote: 'The contact form is only on the Ukrainian pages.',
     name: 'Name',

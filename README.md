@@ -19,7 +19,7 @@ La raíz `/` redirige a `/uk/`.
 
 ## Fotos
 
-No se publica `espana-grupo-banderas.jpg`.
+Las fotos públicas están en `src/assets/photos/`, con nombres en inglés. La foto de Agustín solo aparece en la página de equipo. No se publica la foto de grupo con banderas.
 
 ## Legal
 

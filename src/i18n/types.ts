@@ -2,6 +2,7 @@ export type CourseCopy = {
   name: string;
   summary: string;
   body: string[];
+  photoAlt: string;
   levels: { name: string; format: string; duration: string }[];
 };
 
@@ -41,6 +42,8 @@ export type Messages = {
     h1: string;
     lead: string;
     photoAlt: string;
+    teacherPhotoAlt: string;
+    bandAlt: string;
     coursesTitle: string;
     coursesLead: string;
     methodTitle: string;
@@ -54,6 +57,7 @@ export type Messages = {
     description: string;
     h1: string;
     lead: string;
+    photoAlt: string;
     open: string;
     items: Record<'espanol' | 'english' | 'spanish-for-travel' | 'dele', CourseCopy>;
     level: string;
@@ -81,9 +85,7 @@ export type Messages = {
     };
     agustin: {
       name: string;
-      role: string;
-      place: string;
-      bio: string;
+      photoAlt: string;
     };
   };
   prices: {
@@ -109,6 +111,7 @@ export type Messages = {
     title: string;
     description: string;
     h1: string;
+    photoAlt: string;
     items: { q: string; a: string }[];
   };
   resources: {
@@ -116,6 +119,7 @@ export type Messages = {
     description: string;
     h1: string;
     lead: string;
+    photoAlt: string;
     open: string;
   };
   contact: {
@@ -123,6 +127,7 @@ export type Messages = {
     description: string;
     h1: string;
     lead: string;
+    photoAlt: string;
     formTitle: string;
     formNote: string;
     name: string;

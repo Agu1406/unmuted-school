@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import sagrada from '../../../assets/photos/sagrada.jpg';
 import CourseList from '../../../components/CourseList.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { t } from '../../../i18n';
@@ -13,10 +15,15 @@ const copy = t(locale);
 ---
 
 <BaseLayout locale={locale} title={copy.courses.title} description={copy.courses.description} path="cursos/">
-  <section class="wrap page-hero">
-    <p class="kicker">UNMUTED</p>
-    <h1>{copy.courses.h1}</h1>
-    <p class="lead">{copy.courses.lead}</p>
+  <section class="wrap page-hero split">
+    <div>
+      <p class="kicker">UNMUTED</p>
+      <h1>{copy.courses.h1}</h1>
+      <p class="lead">{copy.courses.lead}</p>
+    </div>
+    <Image src={sagrada} alt={copy.courses.photoAlt} widths={[480, 768]} sizes="(min-width: 53.75rem) 40vw, 100vw" />
+  </section>
+  <section class="wrap section-tight">
     <CourseList locale={locale} heading="h2" />
   </section>
 </BaseLayout>
