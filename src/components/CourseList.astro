@@ -1,0 +1,27 @@
+---
+import { courses, localePath, type Locale } from '../data/site';
+import { t } from '../i18n';
+import CourseRow from './CourseRow.astro';
+
+interface Props {
+  locale: Locale;
+  heading?: 'h2' | 'h3';
+}
+
+const { locale, heading = 'h3' } = Astro.props;
+const copy = t(locale);
+---
+
+<div class="course-list">
+  {
+    courses.map((course) => (
+      <CourseRow
+        href={localePath(locale, `cursos/${course.slug}/`)}
+        title={copy.courses.items[course.slug].name}
+        summary={copy.courses.items[course.slug].summary}
+        action={copy.courses.open}
+        heading={heading}
+      />
+    ))
+  }
+</div>

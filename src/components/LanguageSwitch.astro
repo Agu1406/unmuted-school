@@ -1,0 +1,26 @@
+---
+import { locales, switchLocalePath, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  pathname: string;
+  label: string;
+}
+
+const { locale, pathname, label } = Astro.props;
+---
+
+<nav class="lang" aria-label={label}>
+  {
+    locales.map((code) => (
+      <a
+        href={switchLocalePath(pathname, code)}
+        hreflang={code}
+        lang={code}
+        aria-current={code === locale ? 'true' : undefined}
+      >
+        {code.toUpperCase()}
+      </a>
+    ))
+  }
+</nav>

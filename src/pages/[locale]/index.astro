@@ -2,8 +2,9 @@
 import { Image } from 'astro:assets';
 import hero from '../../assets/fotos/barcelona-01-sagrada.jpg';
 import cristina from '../../assets/fotos/cristina-02-plaza.jpg';
-import CtaGroup from '../../components/CtaGroup.astro';
 import ContactForm from '../../components/ContactForm.astro';
+import CourseList from '../../components/CourseList.astro';
+import CtaGroup from '../../components/CtaGroup.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { localePath, prices } from '../../data/site';
 import { t } from '../../i18n';
@@ -26,7 +27,7 @@ const copy = t(locale);
       <CtaGroup locale={locale} />
     </div>
     <figure class="hero-photo">
-      <Image src={hero} alt={copy.home.photoAlt} widths={[480, 768]} sizes="(min-width: 860px) 40vw, 100vw" />
+      <Image src={hero} alt={copy.home.photoAlt} widths={[480, 768]} sizes="(min-width: 53.75rem) 40vw, 100vw" />
     </figure>
   </section>
 
@@ -35,19 +36,7 @@ const copy = t(locale);
       <hr class="rule" />
       <h2>{copy.home.coursesTitle}</h2>
       <p class="lead">{copy.home.coursesLead}</p>
-      <div class="course-list">
-        {
-          (['espanol', 'english', 'spanish-for-travel', 'dele'] as const).map((slug) => (
-            <a class="course-row" href={localePath(locale, `cursos/${slug}/`)}>
-              <div>
-                <h3>{copy.courses.items[slug].name}</h3>
-                <p>{copy.courses.items[slug].summary}</p>
-              </div>
-              <span class="meta">{copy.courses.open}</span>
-            </a>
-          ))
-        }
-      </div>
+      <CourseList locale={locale} heading="h3" />
     </div>
   </section>
 
@@ -87,7 +76,7 @@ const copy = t(locale);
           <a href={localePath(locale, 'equipo/')}>{copy.home.more}</a>
         </p>
       </div>
-      <Image src={cristina} alt={copy.team.cristina.photoAlt} widths={[480, 768]} sizes="(min-width: 860px) 36vw, 100vw" />
+      <Image src={cristina} alt={copy.team.cristina.photoAlt} widths={[480, 768]} sizes="(min-width: 53.75rem) 36vw, 100vw" />
     </div>
   </section>
 

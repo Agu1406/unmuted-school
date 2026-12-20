@@ -7,7 +7,6 @@ export type CourseCopy = {
 
 export type Messages = {
   htmlLang: string;
-  localeName: string;
   skip: string;
   brandTag: string;
   nav: {
@@ -24,10 +23,8 @@ export type Messages = {
   cta: {
     telegram: string;
     whatsapp: string;
-    book: string;
     bookPending: string;
     bookPendingNote: string;
-    trial: string;
   };
   footer: {
     rights: string;
@@ -77,7 +74,6 @@ export type Messages = {
     lead: string;
     cristina: {
       name: string;
-      legal: string;
       role: string;
       place: string;
       bio: string;
@@ -85,7 +81,6 @@ export type Messages = {
     };
     agustin: {
       name: string;
-      legal: string;
       role: string;
       place: string;
       bio: string;
@@ -132,7 +127,6 @@ export type Messages = {
     name: string;
     reply: string;
     message: string;
-    send: string;
     sendDisabled: string;
     channels: string;
   };

@@ -1,4 +1,5 @@
 ---
+import PriceTable from '../../components/PriceTable.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { prices } from '../../data/site';
 import { t } from '../../i18n';
@@ -14,7 +15,15 @@ const copy = t(locale);
 const tables = [
   { title: copy.prices.spanish, data: prices.spanish },
   { title: copy.prices.english, data: prices.english },
-];
+].map((table) => ({
+  title: table.title,
+  rows: [
+    { label: copy.prices.individual, value: `${table.data.individual} UAH ${copy.prices.perHour}` },
+    { label: copy.prices.pair, value: `${table.data.pair} UAH ${copy.prices.perHour}` },
+    { label: copy.prices.group, value: `${table.data.group} UAH ${copy.prices.perHour}` },
+    { label: copy.prices.trial, value: `${table.data.trial} UAH`, trial: true },
+  ],
+}));
 ---
 
 <BaseLayout locale={locale} title={copy.prices.title} description={copy.prices.description} path="precios/">
@@ -24,37 +33,7 @@ const tables = [
     <p class="lead">{copy.prices.lead}</p>
     <div class="price-tables">
       {
-        tables.map((table) => (
-          <div>
-            <h2>{table.title}</h2>
-            <table>
-              <tbody>
-                <tr>
-                  <th>{copy.prices.individual}</th>
-                  <td>
-                    {table.data.individual} UAH {copy.prices.perHour}
-                  </td>
-                </tr>
-                <tr>
-                  <th>{copy.prices.pair}</th>
-                  <td>
-                    {table.data.pair} UAH {copy.prices.perHour}
-                  </td>
-                </tr>
-                <tr>
-                  <th>{copy.prices.group}</th>
-                  <td>
-                    {table.data.group} UAH {copy.prices.perHour}
-                  </td>
-                </tr>
-                <tr>
-                  <th class="trial">{copy.prices.trial}</th>
-                  <td class="trial">{table.data.trial} UAH</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        ))
+        tables.map((table) => <PriceTable title={table.title} rows={table.rows} />)
       }
     </div>
     <h2>{copy.prices.packsTitle}</h2>

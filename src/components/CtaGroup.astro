@@ -1,18 +1,17 @@
 ---
-import { localePath, primaryCta, type Locale } from '../data/site';
-import { t } from '../i18n';
+import { ctaLinks } from '../lib/cta';
+import type { Locale } from '../data/site';
+import Button from './Button.astro';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const copy = t(locale);
-const primary = primaryCta(locale);
-const primaryLabel = primary.kind === 'telegram' ? copy.cta.telegram : copy.cta.whatsapp;
+const cta = ctaLinks(locale);
 ---
 
 <div class="cta-row">
-  <a class="btn btn-primary" href={primary.href} rel="noopener noreferrer">{primaryLabel}</a>
-  <a class="btn btn-secondary" href={`${localePath(locale, 'contacto/')}#calcom`}>{copy.cta.bookPending}</a>
+  <Button href={cta.primaryHref} variant="primary" rel="noopener noreferrer">{cta.primaryLabel}</Button>
+  <Button href={cta.secondaryHref} variant="secondary">{cta.secondaryLabel}</Button>
 </div>

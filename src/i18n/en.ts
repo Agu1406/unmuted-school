@@ -2,7 +2,6 @@ import type { Messages } from './types';
 
 export const en: Messages = {
   htmlLang: 'en',
-  localeName: 'English',
   skip: 'Skip to content',
   brandTag: 'Language School',
   nav: {
@@ -19,10 +18,8 @@ export const en: Messages = {
   cta: {
     telegram: 'Message on Telegram',
     whatsapp: 'Message on WhatsApp',
-    book: 'Book',
     bookPending: 'Book with Cal.com',
     bookPendingNote: 'The public Cal.com link is not confirmed yet. For now, message us on WhatsApp.',
-    trial: 'Trial class',
   },
   footer: {
     rights: 'UNMUTED Language School',
@@ -118,7 +115,6 @@ export const en: Messages = {
     lead: 'Cristina supports Ukrainian speakers moving into Spanish and English. Agustin is a native Spanish speaker.',
     cristina: {
       name: 'Cristina',
-      legal: 'Storonska Khrystyna',
       role: 'Founder and Spanish teacher',
       place: 'Ukrainian bridge · Kyiv and online · in person in Málaga',
       bio: 'I am Khrystyna, founder of UNMUTED and a Spanish teacher. I lived in Spain for five years, went from zero to C1 on my own, and now help other people fall in love with the language. I created UNMUTED because I wanted learning to feel interesting and alive.',
@@ -126,7 +122,6 @@ export const en: Messages = {
     },
     agustin: {
       name: 'Agustin',
-      legal: 'Agustin Antonio Marquez Piña',
       role: 'Native Spanish speaker and teacher',
       place: 'Madrid + online',
       bio: 'Agustin is a native Spanish speaker and a teacher in Madrid. He helps students practise living language and understand Spanish people and culture better.',
@@ -206,7 +201,6 @@ export const en: Messages = {
     name: 'Name',
     reply: 'Contact for a reply',
     message: 'Message',
-    send: 'Send',
     sendDisabled: 'Sending is not connected yet',
     channels: 'Channels',
   },

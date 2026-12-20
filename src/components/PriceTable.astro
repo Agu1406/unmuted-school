@@ -1,0 +1,36 @@
+---
+import Card from './Card.astro';
+
+interface Row {
+  label: string;
+  value: string;
+  trial?: boolean;
+}
+
+interface Props {
+  title: string;
+  rows: Row[];
+}
+
+const { title, rows } = Astro.props;
+---
+
+<Card as="section">
+  <h2>{title}</h2>
+  <table>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th class={row.trial ? 'trial' : undefined} scope="row">
+              <span>{row.label}</span>
+            </th>
+            <td class={row.trial ? 'trial' : undefined}>
+              <span>{row.value}</span>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</Card>

@@ -2,7 +2,6 @@ import type { Messages } from './types';
 
 export const uk: Messages = {
   htmlLang: 'uk',
-  localeName: 'Українська',
   skip: 'Перейти до змісту',
   brandTag: 'Language School',
   nav: {
@@ -19,10 +18,8 @@ export const uk: Messages = {
   cta: {
     telegram: 'Написати в Telegram',
     whatsapp: 'Написати в WhatsApp',
-    book: 'Записатися',
     bookPending: 'Запис через Cal.com',
     bookPendingNote: 'Посилання на Cal.com ще не підтверджене. Поки що пишіть у Telegram.',
-    trial: 'Пробне заняття',
   },
   footer: {
     rights: 'UNMUTED Language School',
@@ -118,7 +115,6 @@ export const uk: Messages = {
     lead: 'Христя веде заняття українською як місток до іспанської та англійської. Agustin — носій іспанської.',
     cristina: {
       name: 'Христя',
-      legal: 'Storonska Khrystyna',
       role: 'Засновниця, викладачка іспанської',
       place: 'Київ + онлайн · очно в Малазі',
       bio: 'Я Христя, засновниця UNMUTED та викладачка іспанської. П’ять років жила в Іспанії, самостійно пройшла шлях від нуля до C1 і тепер допомагаю іншим закохатися в мову. Створила UNMUTED, бо хотіла зробити навчання цікавим, живим.',
@@ -126,7 +122,6 @@ export const uk: Messages = {
     },
     agustin: {
       name: 'Agustin',
-      legal: 'Agustin Antonio Marquez Piña',
       role: 'Носій іспанської, викладач',
       place: 'Мадрид + онлайн',
       bio: 'Agustin — носій іспанської мови та викладач із Мадрида. Допомагає учням практикувати живу мову, краще розуміти іспанців та їхню культуру.',
@@ -207,7 +202,6 @@ export const uk: Messages = {
     name: 'Ім’я',
     reply: 'Telegram або email для відповіді',
     message: 'Повідомлення',
-    send: 'Надіслати',
     sendDisabled: 'Надсилання ще не підключене',
     channels: 'Канали',
   },
