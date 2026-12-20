@@ -1,7 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import sagrada from '../../../assets/photos/sagrada.jpg';
+import CloseCta from '../../../components/CloseCta.astro';
 import CourseList from '../../../components/CourseList.astro';
+import MediaFrame from '../../../components/MediaFrame.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { t } from '../../../i18n';
 import { localeStaticPaths, requireLocale } from '../../../lib/paths';
@@ -21,9 +22,15 @@ const copy = t(locale);
       <h1>{copy.courses.h1}</h1>
       <p class="lead">{copy.courses.lead}</p>
     </div>
-    <Image src={sagrada} alt={copy.courses.photoAlt} widths={[480, 768]} sizes="(min-width: 53.75rem) 40vw, 100vw" />
+    <MediaFrame
+      src={sagrada}
+      alt={copy.courses.photoAlt}
+      caption={copy.courses.photoCaption}
+      ratio="landscape"
+    />
   </section>
   <section class="wrap section-tight">
     <CourseList locale={locale} heading="h2" />
+    <CloseCta locale={locale} />
   </section>
 </BaseLayout>

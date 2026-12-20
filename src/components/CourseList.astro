@@ -1,7 +1,8 @@
 ---
 import { courses, localePath, type Locale } from '../data/site';
 import { t } from '../i18n';
-import CourseRow from './CourseRow.astro';
+import { courseMedia } from '../lib/course-media';
+import CourseCard from './CourseCard.astro';
 
 interface Props {
   locale: Locale;
@@ -10,17 +11,32 @@ interface Props {
 
 const { locale, heading = 'h3' } = Astro.props;
 const copy = t(locale);
+
+function chipsFor(slug: (typeof courses)[number]['slug']): string[] {
+  const course = courses.find((item) => item.slug === slug);
+  if (!course) return [];
+  const levels = copy.courses.levelChips[slug];
+  const formats = course.formats.map((format) => copy.courses.formatChips[format]);
+  const duration = course.minutes
+    ? `${course.minutes} ${copy.courses.minutesShort}`
+    : copy.courses.byProgramme;
+  return [levels, ...formats, duration];
+}
 ---
 
-<div class="course-list">
+<div class="course-grid">
   {
     courses.map((course) => (
-      <CourseRow
+      <CourseCard
         href={localePath(locale, `cursos/${course.slug}/`)}
         title={copy.courses.items[course.slug].name}
         summary={copy.courses.items[course.slug].summary}
         action={copy.courses.open}
         heading={heading}
+        icon={courseMedia[course.slug].icon}
+        photo={courseMedia[course.slug].photo}
+        photoAlt={copy.courses.items[course.slug].photoAlt}
+        chips={chipsFor(course.slug)}
       />
     ))
   }

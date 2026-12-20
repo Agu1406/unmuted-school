@@ -12,6 +12,8 @@ const cta = ctaLinks(locale);
 ---
 
 <div class="cta-row">
-  <Button href={cta.primaryHref} variant="primary" rel="noopener noreferrer">{cta.primaryLabel}</Button>
-  <Button href={cta.secondaryHref} variant="secondary">{cta.secondaryLabel}</Button>
+  <Button href={cta.primaryHref} variant="primary" rel="noopener noreferrer" icon={cta.primaryKind}>
+    {cta.primaryLabel}
+  </Button>
+  <Button href={cta.secondaryHref} variant="secondary" icon="calendar">{cta.secondaryLabel}</Button>
 </div>

@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import logo from '../assets/unmuted-logo-v2-mark.jpg';
 import { localePath, navPaths, type Locale } from '../data/site';
 import { t } from '../i18n';
+import { ctaLinks } from '../lib/cta';
+import Icon from './Icon.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
 
 interface Props {
@@ -13,6 +15,7 @@ interface Props {
 const { locale, pathname } = Astro.props;
 const copy = t(locale);
 const current = pathname.endsWith('/') ? pathname : `${pathname}/`;
+const cta = ctaLinks(locale);
 ---
 
 <header class="site-header">
@@ -56,5 +59,9 @@ const current = pathname.endsWith('/') ? pathname : `${pathname}/`;
         <a href={localePath(locale, item.path)}>{copy.nav[item.key]}</a>
       ))
     }
+    <a class="nav-panel-cta" href={cta.primaryHref} rel="noopener noreferrer">
+      <Icon name={cta.primaryKind} />
+      <span>{cta.primaryLabel}</span>
+    </a>
   </nav>
 </header>

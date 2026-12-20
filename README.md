@@ -15,7 +15,7 @@ La raíz `/` redirige a `/uk/`.
 
 - **Dominio:** no está comprado. El build usa `SITE_URL` o el marcador `https://unmuted.invalid`.
 - **Cal.com:** la URL pública no está confirmada. El CTA secundario lleva a la nota de contacto, no a una reserva inventada.
-- **Formulario:** visible en las páginas ucranianas, desactivado. Resend se conectará más adelante. No hay claves API en el repo.
+- **Formulario:** oculto mientras el envío no esté conectado. El contacto usa Telegram en ucraniano y WhatsApp en español e inglés. Resend se conectará más adelante. No hay claves API en el repo.
 
 ## Fotos
 

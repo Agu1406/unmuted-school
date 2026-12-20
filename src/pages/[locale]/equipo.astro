@@ -1,8 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import cristina from '../../assets/photos/teacher-terrace.jpg';
 import agustin from '../../assets/photos/team-agustin.jpg';
 import Card from '../../components/Card.astro';
+import MediaFrame from '../../components/MediaFrame.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n';
 import { localeStaticPaths, requireLocale } from '../../lib/paths';
@@ -22,14 +22,26 @@ const copy = t(locale);
     <p class="lead">{copy.team.lead}</p>
     <div class="team-grid">
       <Card class="person">
-        <Image src={cristina} alt={copy.team.cristina.photoAlt} widths={[480, 768]} sizes="(min-width: 53.75rem) 36vw, 100vw" />
+        <MediaFrame
+          src={cristina}
+          alt={copy.team.cristina.photoAlt}
+          ratio="portrait"
+          widths={[480, 768]}
+          sizes="(min-width: 53.75rem) 36vw, 100vw"
+        />
         <h2>{copy.team.cristina.name}</h2>
         <p class="place">{copy.team.cristina.role}</p>
         <p class="muted">{copy.team.cristina.place}</p>
         <p>{copy.team.cristina.bio}</p>
       </Card>
       <Card class="person">
-        <Image src={agustin} alt={copy.team.agustin.photoAlt} widths={[480, 768]} sizes="(min-width: 53.75rem) 36vw, 100vw" />
+        <MediaFrame
+          src={agustin}
+          alt={copy.team.agustin.photoAlt}
+          ratio="portrait"
+          widths={[480, 768]}
+          sizes="(min-width: 53.75rem) 36vw, 100vw"
+        />
         <h2>{copy.team.agustin.name}</h2>
       </Card>
     </div>

@@ -1,8 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import cristina from '../../assets/photos/teacher-street.jpg';
-import ContactForm from '../../components/ContactForm.astro';
+import CloseCta from '../../components/CloseCta.astro';
 import CtaGroup from '../../components/CtaGroup.astro';
+import Icon from '../../components/Icon.astro';
+import MediaFrame from '../../components/MediaFrame.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { contacts } from '../../data/site';
 import { t } from '../../i18n';
@@ -14,6 +15,26 @@ export function getStaticPaths() {
 
 const locale = requireLocale(Astro.params.locale);
 const copy = t(locale);
+
+const channels =
+  locale === 'uk'
+    ? [
+        { icon: 'telegram' as const, label: 'Telegram', href: contacts.telegramUrl, value: contacts.telegramHandle, primary: true },
+        { icon: 'whatsapp' as const, label: 'WhatsApp', href: contacts.whatsappUrl, value: contacts.whatsappDisplay, primary: false },
+        { icon: 'instagram' as const, label: 'Instagram', href: contacts.instagramUrl, value: contacts.instagramHandle, primary: false },
+        { icon: 'tiktok' as const, label: 'TikTok', href: contacts.tiktokUrl, value: contacts.tiktokHandle, primary: false },
+      ]
+    : [
+        { icon: 'whatsapp' as const, label: 'WhatsApp', href: contacts.whatsappUrl, value: contacts.whatsappDisplay, primary: true },
+        { icon: 'telegram' as const, label: 'Telegram', href: contacts.telegramUrl, value: contacts.telegramHandle, primary: false },
+        { icon: 'instagram' as const, label: 'Instagram', href: contacts.instagramUrl, value: contacts.instagramHandle, primary: false },
+        { icon: 'tiktok' as const, label: 'TikTok', href: contacts.tiktokUrl, value: contacts.tiktokHandle, primary: false },
+      ];
+
+const emails = [
+  { href: `mailto:${contacts.emails.cristina}`, value: contacts.emails.cristina },
+  { href: `mailto:${contacts.emails.agustin}`, value: contacts.emails.agustin },
+];
 ---
 
 <BaseLayout locale={locale} title={copy.contact.title} description={copy.contact.description} path="contacto/">
@@ -23,34 +44,56 @@ const copy = t(locale);
         <p class="kicker">UNMUTED</p>
         <h1>{copy.contact.h1}</h1>
         <p class="lead">{copy.contact.lead}</p>
+        <p>{copy.contact.writeLead}</p>
         <CtaGroup locale={locale} />
       </div>
-      <Image src={cristina} alt={copy.contact.photoAlt} widths={[480, 768]} sizes="(min-width: 53.75rem) 36vw, 100vw" />
+      <MediaFrame
+        src={cristina}
+        alt={copy.contact.photoAlt}
+        caption={copy.contact.photoCaption}
+        ratio="portrait"
+      />
     </div>
+
     <h2>{copy.contact.channels}</h2>
-    <ul>
-      <li>
-        Telegram: <a href={contacts.telegramUrl}>{contacts.telegramHandle}</a>
-      </li>
-      <li>
-        WhatsApp: <a href={contacts.whatsappUrl}>{contacts.whatsappDisplay}</a>
-      </li>
-      <li>
-        Instagram: <a href={contacts.instagramUrl}>{contacts.instagramHandle}</a>
-      </li>
-      <li>
-        TikTok: <a href={contacts.tiktokUrl}>{contacts.tiktokHandle}</a>
-      </li>
-      <li>
-        Email: <a href={`mailto:${contacts.emails.agustin}`}>{contacts.emails.agustin}</a>
-        {' · '}
-        <a href={`mailto:${contacts.emails.cristina}`}>{contacts.emails.cristina}</a>
-      </li>
-    </ul>
+    <div class="channel-grid">
+      {
+        channels.map((channel) => (
+          <a
+            class:list={['channel-card', channel.primary && 'is-primary']}
+            href={channel.href}
+            rel="noopener noreferrer"
+            data-reveal
+          >
+            <span class="icon-label">
+              <Icon name={channel.icon} />
+              <strong>{channel.label}</strong>
+            </span>
+            <span>{channel.value}</span>
+            {channel.primary && <span class="meta">{copy.footer.primary}</span>}
+          </a>
+        ))
+      }
+      {
+        emails.map((email) => (
+          <a class="channel-card" href={email.href} data-reveal>
+            <span class="icon-label">
+              <Icon name="mail" />
+              <strong>{copy.contact.email}</strong>
+            </span>
+            <span>{email.value}</span>
+          </a>
+        ))
+      }
+    </div>
+
     <section id="calcom" class="note">
-      <h2>{copy.cta.bookPending}</h2>
+      <p class="icon-label">
+        <Icon name="calendar" />
+        <strong>{copy.cta.bookPending}</strong>
+      </p>
       <p>{copy.cta.bookPendingNote}</p>
     </section>
-    <ContactForm locale={locale} />
+    <CloseCta locale={locale} />
   </section>
 </BaseLayout>

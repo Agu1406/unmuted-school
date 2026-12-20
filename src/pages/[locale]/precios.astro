@@ -1,4 +1,6 @@
 ---
+import CloseCta from '../../components/CloseCta.astro';
+import Icon from '../../components/Icon.astro';
 import PriceTable from '../../components/PriceTable.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { prices } from '../../data/site';
@@ -14,10 +16,11 @@ const locale = requireLocale(Astro.params.locale);
 const copy = t(locale);
 
 const tables = [
-  { title: copy.prices.spanish, data: prices.spanish },
-  { title: copy.prices.english, data: prices.english },
+  { title: copy.prices.spanish, data: prices.spanish, icon: 'speech' as const },
+  { title: copy.prices.english, data: prices.english, icon: 'book' as const },
 ].map((table) => ({
   title: table.title,
+  icon: table.icon,
   rows: [
     { label: copy.prices.individual, value: formatLessonPrice(locale, table.data.individual, copy.prices.perHour) },
     { label: copy.prices.pair, value: formatLessonPrice(locale, table.data.pair, copy.prices.perHour) },
@@ -25,6 +28,12 @@ const tables = [
     { label: copy.prices.trial, value: formatLessonPrice(locale, table.data.trial), trial: true },
   ],
 }));
+
+const packs = [
+  { label: copy.prices.pack4, discount: '−10%' },
+  { label: copy.prices.pack8, discount: '−15%' },
+  { label: copy.prices.pack24, discount: '−20%' },
+];
 ---
 
 <BaseLayout locale={locale} title={copy.prices.title} description={copy.prices.description} path="precios/">
@@ -32,16 +41,40 @@ const tables = [
     <p class="kicker">UNMUTED</p>
     <h1>{copy.prices.h1}</h1>
     <p class="lead">{copy.prices.lead}</p>
+
+    <article class="trial-card" data-reveal>
+      <p class="icon-label">
+        <Icon name="clock" />
+        <span>{copy.prices.trial}</span>
+      </p>
+      <p class="trial-price">{formatLessonPrice(locale, prices.spanish.trial)}</p>
+      <p>{copy.prices.trialLead}</p>
+    </article>
+
     <div class="price-tables">
-      {tables.map((table) => <PriceTable title={table.title} rows={table.rows} />)}
+      {
+        tables.map((table) => (
+          <PriceTable title={table.title} rows={table.rows} icon={table.icon} />
+        ))
+      }
     </div>
-    <h2>{copy.prices.packsTitle}</h2>
-    <div class="packs">
-      <div class="pack"><span>{copy.prices.pack4}</span><span>−10%</span></div>
-      <div class="pack"><span>{copy.prices.pack8}</span><span>−15%</span></div>
-      <div class="pack"><span>{copy.prices.pack24}</span><span>−20%</span></div>
+
+    <h2 class="packs-title">{copy.prices.packsTitle}</h2>
+    <div class="pack-grid">
+      {
+        packs.map((pack) => (
+          <article class="pack-card" data-reveal>
+            <p class="icon-label">
+              <Icon name="materials" />
+              <span>{pack.label}</span>
+            </p>
+            <p class="pack-discount">{pack.discount}</p>
+          </article>
+        ))
+      }
     </div>
     {copy.prices.conversionNote && <p class="note">{copy.prices.conversionNote}</p>}
     <p class="note">{copy.prices.note}</p>
+    <CloseCta locale={locale} />
   </section>
 </BaseLayout>

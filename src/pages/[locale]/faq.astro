@@ -1,6 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import palms from '../../assets/photos/palms.jpg';
+import CloseCta from '../../components/CloseCta.astro';
+import MediaFrame from '../../components/MediaFrame.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n';
 import { localeStaticPaths, requireLocale } from '../../lib/paths';
@@ -19,18 +20,19 @@ const copy = t(locale);
       <p class="kicker">UNMUTED</p>
       <h1>{copy.faq.h1}</h1>
     </div>
-    <Image src={palms} alt={copy.faq.photoAlt} widths={[480, 768]} sizes="(min-width: 53.75rem) 40vw, 100vw" />
+    <MediaFrame src={palms} alt={copy.faq.photoAlt} caption={copy.faq.photoCaption} ratio="landscape" />
   </section>
   <section class="wrap section-tight">
     <div class="faq-list">
       {
-        copy.faq.items.map((item) => (
-          <details>
+        copy.faq.items.map((item, index) => (
+          <details open={index === 0}>
             <summary>{item.q}</summary>
             <p>{item.a}</p>
           </details>
         ))
       }
     </div>
+    <CloseCta locale={locale} />
   </section>
 </BaseLayout>

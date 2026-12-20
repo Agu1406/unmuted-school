@@ -28,6 +28,12 @@ export const es: Messages = {
     cookies: 'Cookies',
     follow: 'Redes',
     city: 'Madrid · Málaga · online',
+    primary: 'Canal principal',
+  },
+  close: {
+    kicker: 'Siguiente paso',
+    title: 'Empieza por la clase de prueba',
+    lead: 'Escribe por WhatsApp. La reserva con Cal.com se confirma por el mismo canal mientras el enlace público no esté listo.',
   },
   home: {
     title: 'UNMUTED — español e inglés para hablantes de ucraniano',
@@ -39,12 +45,22 @@ export const es: Messages = {
     photoAlt: 'Bandera de España sobre Barcelona al atardecer',
     teacherPhotoAlt: 'Cristina en una plaza de España junto a una palmera',
     bandAlt: 'El Palau de les Arts de Valencia entre palmeras',
+    photoCaption: 'Barcelona al atardecer, con la bandera y la Sagrada Família.',
+    bandCaption: 'Valencia: ciudad, luz y palmeras. El mismo tono de las clases.',
+    teacherCaption: 'Cristina, fundadora y profesora de español.',
+    offer: 'Español e inglés, de cero a B2+ y DELE. Grupos de hasta 4. Clase de prueba de 30 minutos: {price}.',
     coursesTitle: 'Cursos',
     coursesLead: 'Español e inglés. Individual, en pareja o en grupo de hasta 4 personas.',
     methodTitle: 'Cómo enseñamos',
+    methodFacts: [
+      'Conversación desde las primeras clases',
+      'Gramática, vídeo y situaciones reales',
+      'Materiales incluidos, hasta DELE',
+    ],
     teamTitle: 'Quién da clase',
     pricesTitle: 'Precios en euros',
     pricesLead: 'La clase de prueba de 30 minutos cuesta 5 €. Hay descuento en packs de pago adelantado.',
+    fromPrice: 'Desde {price} la hora, en grupo.',
     more: 'Ver más',
   },
   courses: {
@@ -54,6 +70,20 @@ export const es: Messages = {
     lead: 'Elige un itinerario. La clase habitual dura 60 minutos. Los grupos son de hasta 4 personas.',
     photoAlt: 'La Sagrada Familia de Barcelona entre palmeras y flores',
     open: 'Ver el curso',
+    photoCaption: 'La Sagrada Família, palmera y flores: el sitio donde se usa el idioma.',
+    minutesShort: 'min',
+    byProgramme: 'Según programa',
+    levelChips: {
+      espanol: 'A0–B2+',
+      english: 'Según nivel',
+      'spanish-for-travel': 'Según nivel',
+      dele: 'Nivel objetivo',
+    },
+    formatChips: {
+      individual: 'Individual',
+      pair: 'Pareja',
+      group: 'Grupo hasta 4',
+    },
     items: {
       espanol: {
         name: 'Español',
@@ -108,6 +138,22 @@ export const es: Messages = {
     title: 'Método UNMUTED',
     description: 'Conversación desde las primeras clases, gramática, vídeo y situaciones reales. De cero a DELE.',
     h1: 'Método',
+    lead: 'Conversación desde el primer día, con gramática, vídeo y materiales de la escuela.',
+    photoCaption: 'Banderas y palmera: España como contexto de las clases.',
+    steps: [
+      {
+        title: 'Hablar desde la primera clase',
+        body: 'Creemos que un idioma no se estudia solo: hay que usarlo. Por eso en UNMUTED hay mucha conversación desde las primeras clases.',
+      },
+      {
+        title: 'Gramática, vídeo y vida real',
+        body: 'Combinamos gramática, léxico, ejercicios interactivos, vídeo y situaciones de la vida real. No queremos que solo hagas ejercicios del libro: queremos que puedas mantener una conversación, expresar tu opinión y sentirte con seguridad.',
+      },
+      {
+        title: 'Materiales incluidos, hasta DELE',
+        body: 'Trabajamos desde cero hasta niveles avanzados y preparamos el DELE. Todos los materiales necesarios los damos nosotros.',
+      },
+    ],
     paragraphs: [
       'Creemos que un idioma no se estudia solo: hay que usarlo. Por eso en UNMUTED hay mucha conversación desde las primeras clases.',
       'Combinamos gramática, léxico, ejercicios interactivos, vídeo y situaciones de la vida real. No queremos que solo hagas ejercicios del libro: queremos que puedas mantener una conversación, expresar tu opinión y sentirte con seguridad.',
@@ -143,6 +189,7 @@ export const es: Messages = {
     pair: 'Clase en pareja, por persona',
     group: 'Grupo de hasta 4, por persona',
     trial: 'Clase de prueba (30 min)',
+    trialLead: 'Así se ve el nivel y se concreta el formato. 30 minutos, con precio público.',
     perHour: 'por hora',
     packsTitle: 'Descuentos por pago adelantado',
     pack4: '4 clases (2 semanas)',
@@ -157,6 +204,7 @@ export const es: Messages = {
     description: 'Respuestas: empezar de cero, nivel, materiales, nativo, grupos, DELE y cómo apuntarse.',
     h1: 'Preguntas',
     photoAlt: 'Palmeras y césped en un parque de España',
+    photoCaption: 'Un rato de parque: el idioma también se practica fuera del aula.',
     items: [
       {
         q: '¿Se puede empezar desde cero?',
@@ -198,7 +246,17 @@ export const es: Messages = {
     h1: 'Recursos',
     lead: 'Materiales que recomendamos para practicar por tu cuenta.',
     photoAlt: 'El Palau de les Arts de Valencia entre palmeras',
+    photoCaption: 'Valencia, para practicar también por tu cuenta.',
     open: 'Abrir',
+    blurbs: {
+      Wordwall: 'Juegos y práctica corta.',
+      Quizlet: 'Tarjetas de léxico.',
+      SpanishDict: 'Diccionario y conjugación.',
+      Linguee: 'Ejemplos de uso en contexto.',
+      'Instituto Cervantes': 'Referencia del examen y del idioma.',
+      'BBC Learning English': 'Escucha y práctica de inglés.',
+      'British Council': 'Actividades de inglés por nivel.',
+    },
   },
   contact: {
     title: 'Contacto UNMUTED',
@@ -206,6 +264,9 @@ export const es: Messages = {
     h1: 'Contacto',
     lead: 'En las páginas en español el canal principal es WhatsApp. También puedes escribir por Instagram Direct.',
     photoAlt: 'Cristina en una calle de España, con sombrero',
+    photoCaption: 'Cristina, en una calle de España.',
+    writeLead: 'Escribe por WhatsApp para la clase de prueba o para preguntar el formato.',
+    email: 'Correo',
     formTitle: 'Formulario',
     formNote: 'El formulario de envío está solo en las páginas en ucraniano.',
     name: 'Nombre',
