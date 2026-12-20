@@ -86,7 +86,6 @@ export type Messages = {
     description: string;
     h1: string;
     lead: string;
-    paragraphs: string[];
     steps: { title: string; body: string }[];
     photoAlt: string;
     photoCaption: string;
@@ -163,12 +162,6 @@ export type Messages = {
     photoAlt: string;
     photoCaption: string;
     writeLead: string;
-    formTitle: string;
-    formNote: string;
-    name: string;
-    reply: string;
-    message: string;
-    sendDisabled: string;
     channels: string;
     email: string;
   };

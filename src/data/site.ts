@@ -7,8 +7,9 @@ export function isLocale(value: string | undefined): value is Locale {
   return locales.includes(value as Locale);
 }
 
-/** Placeholder: el dominio no está comprado. No inventar uno en textos públicos. */
+/** Placeholder local. En producción el host temporal es https://unmuted-school.vercel.app. URL principal: /uk/. */
 export const siteUrlPlaceholder = 'https://unmuted.invalid';
+export const productionHost = 'https://unmuted-school.vercel.app';
 
 export const brand = {
   name: 'UNMUTED',

@@ -26,7 +26,7 @@ Adaptado de cursor-designer (Spencer Goldade). Skill de auditoría: `.cursor/ski
 
 ## Foco y teclado
 
-- Foco visible: outline `--focus` sólido `--mustard`.
+- Foco visible: outline `--focus` sólido `--mustard` y anillo compañero `--navy`.
 - Sin trampas de teclado.
 - Dock y CTAs usables sin JS.
 

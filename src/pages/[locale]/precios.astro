@@ -6,6 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { prices } from '../../data/site';
 import { t } from '../../i18n';
 import { localeStaticPaths, requireLocale } from '../../lib/paths';
+import { fill } from '../../lib/copy';
 import { formatLessonPrice } from '../../lib/prices';
 
 export function getStaticPaths() {
@@ -29,14 +30,19 @@ const tables = [
   ],
 }));
 
-const packs = [
-  { label: copy.prices.pack4, discount: '−10%' },
-  { label: copy.prices.pack8, discount: '−15%' },
-  { label: copy.prices.pack24, discount: '−20%' },
-];
+const packLabels = [copy.prices.pack4, copy.prices.pack8, copy.prices.pack24];
+const packs = prices.packs.map((pack, index) => ({
+  label: packLabels[index] ?? '',
+  discount: `−${pack.discount}%`,
+}));
 ---
 
-<BaseLayout locale={locale} title={copy.prices.title} description={copy.prices.description} path="precios/">
+<BaseLayout
+  locale={locale}
+  title={copy.prices.title}
+  description={fill(copy.prices.description, { price: formatLessonPrice(locale, prices.spanish.trial) })}
+  path="precios/"
+>
   <section class="wrap page-hero">
     <p class="kicker">UNMUTED</p>
     <h1>{copy.prices.h1}</h1>
@@ -54,7 +60,7 @@ const packs = [
     <div class="price-tables">
       {
         tables.map((table) => (
-          <PriceTable title={table.title} rows={table.rows} icon={table.icon} />
+          <PriceTable title={table.title} caption={table.title} rows={table.rows} icon={table.icon} />
         ))
       }
     </div>

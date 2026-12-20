@@ -361,4 +361,46 @@ Tres idiomas con prefijo. Un `h1` en las vistas revisadas. Skip, `main#contenido
 
 ## 12. Cierre de parches
 
-Pendiente de completar al terminar la ejecución: qué IDs pasan a cumple, qué queda bloqueado y el resultado del QA local.
+Fecha de cierre local: 20 de diciembre de 2026. Preview: `http://localhost:4323/` (4321 y 4322 ocupados). Este cierre no incluye NIF, NIE ni domicilio.
+
+### Entorno
+
+- `npm install` en la raíz: 195 paquetes. `npx astro --version`: 7.5.2. Node: v24.18.0.
+- El error `"astro" no se reconoce` queda como incidencia local de la sección 0. Resuelto en esta máquina.
+- `npm run check`: 0 errores. `check-legal` avisa de huecos LSSI y no falla (sin `STRICT_LEGAL=1`).
+- `npm run build`: 45 HTML de locale (15 por idioma), más `/`, 404, robots y sitemap. El recuento 16 por idioma del plan incluía rutas que el sitio no publica; el inventario real es 15.
+- `npm audit --omit=dev`: 4 moderate en `css-what`. Sin `npm audit fix --force`.
+
+### IDs que pasan a cumple en local
+
+P0-03, P0-04, P0-06 (fichero en `dist` y preview 200), P0-07, P0-08.
+P1-01 a P1-12, P1-14, P1-15.
+P2-01 a P2-05, P2-11.
+
+Notas:
+
+- P0-01: el HTML local sigue el marcador `https://unmuted.invalid` porque el preview no define `SITE_URL`. Canonical de `/` y de `/uk/` termina en `/uk/`. `x-default` apunta a `uk`. En Vercel Production, `astro.config.mjs` usa `https://unmuted-school.vercel.app` si falta `SITE_URL`. El host real de canonical en vivo queda pendiente de deploy.
+- P0-02: el aviso ya tiene la estructura LSSI. Los valores siguen el hueco interno «pendiente de carga en el entorno de publicación». H-01 abierto.
+- P0-05: `vercel.json` está en el repo. El preview de Astro no aplica esas cabeceras. CSP `script-src` incluye el hash `sha256-sJ0YlSdimOfVVevmI0X00bswT1Z6sDnAlP1E6nGh+xE=` del JSON-LD. Comprobación en vivo: tras deploy.
+- P1-13: el lead dice que Agustín forma parte del equipo. H-08 sigue abierto.
+- P2-10: `vercel.json` no añade ACAO. Si Vercel sigue enviando `*`, se documenta tras el crawl de producción.
+
+### QA local (preview 4323)
+
+1. `/` acaba en `/uk/` con refresh 0. Canonical de `/`: `https://unmuted.invalid/uk/`.
+2. `/uk/` URL principal. Home `es` y `en` correctas. CTA Telegram en `uk`, WhatsApp en `es`/`en`.
+3. Ficha `/es/cursos/espanol/`, precios `uk` (captions, 700/450/350/200 y 600/400/350/200 UAH, sin `грн`), FAQ `en` con teléfono interpolado, contacto `es` sin form, recursos `uk` con siete enlaces, legales `es`.
+4. Aviso legal local: huecos internos, sin NIF real. Privacidad: «No hay formulario». Cookies: sin banner. `document.cookie` vacío en `/uk/`.
+5. 404 `/es/no-existe/` y `/en/no-existe/`: `noindex`, sin canonical, h1 y chrome del locale. Dock WhatsApp en `es`/`en`.
+6. Viewport 375: dock visible, menú, Escape restaura foco, trap de Tab en el panel.
+7. Viewport 1280: nav de escritorio `flex`, botón de menú oculto, dock oculto.
+8. Sin `html.js` a 375: panel visible; Telegram en `uk` y WhatsApp en `es`. El HTML estático ya incluye esos enlaces.
+9. Skip visible sobre cream con anillo mostaza + navy. El visor de Cursor no da `document.hasFocus()`; el estado `:focus-visible` se forzó por CDP para medir el anillo.
+10. `prefers-reduced-motion: reduce`: reveal con opacidad 1 y transform none.
+11. Dist: OG, JSON-LD con URL `https://unmuted-school.vercel.app/uk/`, sin generator, hero y logo eager, `favicon.ico` y `png`, `security.txt` presente.
+
+### Sigue bloqueado o pendiente de deploy
+
+- H-01 a H-09.
+- Crawl de producción (canonical de host real, CSP, ACAO, aviso con JSON, 404 en vivo): solo tras deploy con visto bueno. No hay push en esta ejecución.
+- `STRICT_LEGAL=1` no se activa hasta que `LEGAL_JSON` esté en Vercel.

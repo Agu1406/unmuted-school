@@ -18,7 +18,7 @@ Precedencia: ley ES → este archivo / `DESIGN.md` → rules en `.cursor/rules/`
 - **Fuente de verdad:** `CONTEXT.md`, `src/data/site.ts`, `src/data/legal.ts`, `src/i18n/`.
 - **Look:** solo este `DESIGN.md` y `src/styles/tokens.css`.
 - **CTA:** Telegram en `uk`, WhatsApp en `es`/`en`. Cal.com pendiente.
-- **Arranque:** `npm install` y `npm run dev`.
+- **Arranque:** `npm install` en la raíz y `npm run dev`. Si Windows dice que `astro` no se reconoce, falta ese install. No instalar Astro global.
 
 ---
 
@@ -34,10 +34,10 @@ Checklist recortado a lo que aplica hoy. Detalle: `.cursor/rules/legal-no-demand
 6. Sin analítica ni SDK de terceros en esta fase.
 7. Sin patrones oscuros, tarifas ocultas, reseñas falsas ni afirmaciones sin respaldo.
 8. Accesibilidad: texto, contraste, teclado.
-9. Datos de responsables: nombres y Madrid. Sin NIF, NIE ni domicilio completo en este repo público.
+9. Datos de responsables: nombres y Madrid. NIF, NIE y domicilio de notificación solo en `LEGAL_JSON` o `legal.local.json`, nunca en este repo público.
 10. Fotos y fuentes con uso acordado (Fontsource OFL; fotos del proyecto).
 11. Derechos de acceso y supresión: emails de `CONTEXT.md`.
-12. Formulario: oculto / no montado mientras Resend no esté conectado. Si se activa, actualizar privacidad y cookies **antes** del envío, con validación en servidor.
+12. Formulario: no montado mientras Resend no esté conectado. Si se activa, actualizar privacidad y cookies **antes** del envío, con validación en servidor.
 13. Cal.com: no incrustar hasta URL pública confirmada. Entonces actualizar cookies.
 
 Menores: no hay cuentas ni formulario. Si más adelante se recogen datos de menores, pedir consentimiento de edad.
@@ -60,9 +60,9 @@ Este sitio no tiene base de datos. Si más adelante hay bajas o supresión, inac
 ## Seguridad
 
 - Secretos solo en `.env.local` o en el hosting. Nunca en git, `public/` ni chat.
-- `SITE_URL` es la única variable de entorno prevista ahora.
+- Variables previstas: `SITE_URL` y `LEGAL_JSON` (esta última solo en el hosting o en local, nunca en git).
 - No servir auditorías, `.env` ni dumps en `public/`.
-- Cuando haya hosting definitivo: cabeceras (CSP acorde a embeds reales, `frame-ancestors`, nosniff, Referrer-Policy, Permissions-Policy, HSTS) y `/.well-known/security.txt`.
+- Hosting: Vercel. Cabeceras en `vercel.json` (CSP, `frame-ancestors`, nosniff, Referrer-Policy, Permissions-Policy). HSTS lo pone Vercel. `/.well-known/security.txt` publicado.
 - Formulario futuro: validación en servidor, honeypot, rate limit, escape HTML.
 
 ---
@@ -81,7 +81,7 @@ Lenis, GSAP, Three.js o Lottie: no, salvo petición y cambio de `DESIGN.md`.
 
 Intención: escuela de idiomas / español e inglés para hablantes de ucraniano, Madrid · Málaga · online. Una intención primaria por URL. hreflang ya está en `BaseLayout`. Sin stuffing ni landings puerta por ciudad. Prosa: `seo-ia-contenido`. Auditorías: skill `seo-geo-aeo`.
 
-El dominio marcador `unmuted.invalid` no debe tratarse como dominio de producción.
+El dominio marcador `unmuted.invalid` no debe tratarse como dominio de producción. Host temporal: `https://unmuted-school.vercel.app`. URL principal: `/uk/`.
 
 ---
 

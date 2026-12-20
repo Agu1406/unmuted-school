@@ -1,15 +1,17 @@
 ---
+const canonical = new URL('/uk/', Astro.site);
 ---
+
 <!doctype html>
 <html lang="uk">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="refresh" content="0;url=/uk/" />
-    <link rel="canonical" href="https://unmuted.invalid/uk/" />
+    <link rel="canonical" href={canonical.href} />
+    <meta name="robots" content="noindex" />
     <title>UNMUTED</title>
   </head>
   <body>
     <p><a href="/uk/">UNMUTED</a></p>
   </body>
 </html>
-

@@ -16,8 +16,8 @@ Intención: español e inglés para hablantes de ucraniano. Escuela en Madrid, M
 - Copy y titles: `src/i18n/`.
 - Canonical / hreflang: `src/layouts/BaseLayout.astro`.
 - Sitemap: integración `@astrojs/sitemap`.
-- Robots: `public/robots.txt` (hoy apunta al marcador `unmuted.invalid`).
-- Dominio: `SITE_URL` o `https://unmuted.invalid`.
+- Robots: `src/pages/robots.txt.ts` (usa `Astro.site`).
+- Dominio: `SITE_URL`, host temporal `https://unmuted-school.vercel.app`, o el marcador local `https://unmuted.invalid`. URL principal: `/uk/`.
 
 ## URLs
 

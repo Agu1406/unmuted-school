@@ -46,6 +46,20 @@ function syncHead(next: Document): void {
   const canonical = document.querySelector('link[rel="canonical"]');
   if (canonical && nextCanonical) canonical.setAttribute('href', nextCanonical);
 
+  const metaPairs = [
+    'meta[property="og:title"]',
+    'meta[property="og:description"]',
+    'meta[property="og:url"]',
+    'meta[property="og:locale"]',
+    'meta[name="twitter:title"]',
+    'meta[name="twitter:description"]',
+  ];
+  metaPairs.forEach((selector) => {
+    const nextValue = next.querySelector(selector)?.getAttribute('content');
+    const current = document.querySelector(selector);
+    if (current && nextValue) current.setAttribute('content', nextValue);
+  });
+
   document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => node.remove());
   next.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => {
     document.head.appendChild(document.importNode(link, true));
@@ -72,7 +86,6 @@ function setMenu(open: boolean, restoreFocus = false): void {
   const panel = menuPanel();
   if (!button || !panel) return;
   panel.classList.toggle('is-open', open);
-  panel.hidden = !open;
   button.setAttribute('aria-expanded', open ? 'true' : 'false');
   button.textContent = open
     ? button.getAttribute('data-close') || 'Close'
@@ -88,7 +101,7 @@ function setMenu(open: boolean, restoreFocus = false): void {
 function menuFocusables(): HTMLElement[] {
   const button = menuButton();
   const panel = menuPanel();
-  if (!button || !panel || panel.hidden) return [];
+  if (!button || !panel || !panel.classList.contains('is-open')) return [];
   return [button, ...panel.querySelectorAll<HTMLElement>('a')];
 }
 
@@ -200,7 +213,7 @@ function bindChrome(): void {
   document.addEventListener('keydown', (event) => {
     const button = menuButton();
     const panel = menuPanel();
-    if (!button || !panel || panel.hidden) return;
+    if (!button || !panel || !panel.classList.contains('is-open')) return;
 
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -214,6 +227,11 @@ function bindChrome(): void {
     const first = items[0];
     const last = items[items.length - 1];
     const active = document.activeElement;
+    if (!(active instanceof HTMLElement) || !items.includes(active)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+      return;
+    }
     if (event.shiftKey && active === first) {
       event.preventDefault();
       last.focus();

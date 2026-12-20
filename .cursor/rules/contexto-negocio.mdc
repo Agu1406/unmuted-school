@@ -13,7 +13,7 @@ Antes de inventar un dato, un precio, un horario o una afirmación, leer `CONTEX
 - Precios: UAH en `site.ts`. En `es`, euros vía `src/lib/prices.ts`.
 - Visual: `DESIGN.md` + `src/styles/tokens.css` (burgundy, cream, navy, mustard; Literata + Manrope).
 - CTA: Telegram en `uk`, WhatsApp en `es`/`en`. `contacts.calcomUrl` es `null`.
-- Dominio: marcador `https://unmuted.invalid` hasta `SITE_URL` real.
+- Host temporal de producción: `https://unmuted-school.vercel.app`. URL principal: `/uk/`. Marcador local: `https://unmuted.invalid` hasta `SITE_URL`.
 - Design DNA: skill `.cursor/skills/design-dna/` (descartar colores y efectos ajenos).
 - UX lean: `.cursor/rules/design/` subordinadas a `DESIGN.md`.
 - Seguridad: `seguridad-web.mdc`.

@@ -14,7 +14,7 @@ Estado actual: sitio estático, sin formulario activo, sin Cal.com, sin analíti
 3. Reembolsos: no hay cobro en la web. No inventar política de e-commerce.
 4. Política de cookies en `/{locale}/cookies/`.
 5. Banner de cookies: no hace falta mientras no haya cookies no esenciales. Si se añade analítica o Cal.com, banner y política **antes**.
-6. Formulario: no montar envío hasta Resend. El copy legal que aún habla de formulario en páginas `uk` debe alinearse cuando se toque legal o contacto.
+6. Formulario: no montar envío hasta Resend. Privacidad y contacto no deben afirmar un formulario visible.
 7. No recoger datos innecesarios. Contacto = lo que la persona envía por Telegram, WhatsApp, Instagram o email.
 8. Auditar SDK de terceros. Hoy no hay.
 9. Quitar patrones oscuros.
@@ -24,7 +24,7 @@ Estado actual: sitio estático, sin formulario activo, sin Cal.com, sin analíti
 13. Accesibilidad: todo el texto.
 14. Contraste de color.
 15. Navegación por teclado (menú, idioma, dock).
-16. Responsables: Agustin Antonio Marquez Piña y Storonska Khrystyna, Madrid. No publicar NIF, NIE ni domicilio completo en este repo.
+16. Responsables: Agustin Antonio Marquez Piña y Storonska Khrystyna, Madrid. NIF, NIE y domicilio de notificación: `LEGAL_JSON` en Vercel o `legal.local.json` local. Nunca en git.
 17. Menores: sin cuentas ni formulario. Si se recogen datos de menores, consentimiento de edad.
 18. Baja de correos: no hay newsletter. Si hay envíos comerciales, enlace de baja.
 19. Licenciar fuentes (Fontsource OFL) e imágenes del proyecto.

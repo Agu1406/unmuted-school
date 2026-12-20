@@ -10,6 +10,7 @@ interface Props {
   widths?: number[];
   sizes?: string;
   class?: string;
+  priority?: boolean;
 }
 
 const {
@@ -20,12 +21,13 @@ const {
   widths = [480, 768],
   sizes = '(min-width: 53.75rem) 40vw, 100vw',
   class: className,
+  priority = false,
 } = Astro.props;
 ---
 
 <figure class:list={['media-frame', `media-frame-${ratio}`, className]}>
   <div class="media-frame-crop">
-    <Image src={src} alt={alt} widths={widths} sizes={sizes} />
+    <Image src={src} alt={alt} widths={widths} sizes={sizes} priority={priority} />
   </div>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>

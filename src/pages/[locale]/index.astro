@@ -42,6 +42,7 @@ const groupPrice = formatLessonPrice(locale, prices.spanish.group);
       ratio="hero"
       widths={[480, 768, 1100]}
       sizes="(min-width: 53.75rem) 40vw, 100vw"
+      priority
     />
   </section>
 
@@ -73,7 +74,7 @@ const groupPrice = formatLessonPrice(locale, prices.spanish.group);
         <ul class="fact-list">
           {copy.home.methodFacts.map((fact) => (
             <li>
-              <Icon name="spark" />
+              <Icon name="chat" />
               <span>{fact}</span>
             </li>
           ))}
@@ -91,7 +92,7 @@ const groupPrice = formatLessonPrice(locale, prices.spanish.group);
           <span class="stat-label">{copy.prices.trial}</span>
           <span class="stat-value">{trialPrice}</span>
         </p>
-        <p>{copy.home.pricesLead}</p>
+        <p>{fill(copy.home.pricesLead, { price: trialPrice })}</p>
         <p>{fill(copy.home.fromPrice, { price: groupPrice })}</p>
         <p class="text-links">
           <a class="text-link" href={localePath(locale, 'precios/')}>{copy.nav.prices}</a>

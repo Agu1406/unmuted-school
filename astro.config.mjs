@@ -2,11 +2,19 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-/** Dominio aún no comprado. Canonical y hreflang usan este marcador hasta que exista el dominio real. */
-const SITE_URL = process.env.SITE_URL ?? 'https://unmuted.invalid';
+const PRODUCTION_HOST = 'https://unmuted-school.vercel.app';
+const PLACEHOLDER_HOST = 'https://unmuted.invalid';
+
+function resolveSiteUrl() {
+  const fromEnv = process.env.SITE_URL?.trim();
+  if (fromEnv) return fromEnv.replace(/\/$/, '');
+  if (process.env.VERCEL_ENV === 'production') return PRODUCTION_HOST;
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  return PLACEHOLDER_HOST;
+}
 
 export default defineConfig({
-  site: SITE_URL,
+  site: resolveSiteUrl(),
   trailingSlash: 'always',
   integrations: [sitemap()],
   i18n: {
@@ -14,7 +22,8 @@ export default defineConfig({
     locales: ['uk', 'es', 'en'],
     routing: {
       prefixDefaultLocale: true,
-      redirectToDefaultLocale: true,
+      // La raíz la cubre src/pages/index.astro (refresh 0) y el redirect de vercel.json.
+      redirectToDefaultLocale: false,
     },
   },
 });

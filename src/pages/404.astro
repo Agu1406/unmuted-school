@@ -1,17 +1,37 @@
 ---
 import Button from '../components/Button.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { localePath } from '../data/site';
+import { localePath, locales } from '../data/site';
 import { t } from '../i18n';
 
-const locale = 'uk';
-const copy = t(locale);
+const fallback = 'uk';
+const copy = t(fallback);
 ---
 
-<BaseLayout locale={locale} title={copy.notFound.title} description={copy.notFound.lead}>
-  <section class="wrap page-hero">
-    <h1>{copy.notFound.h1}</h1>
-    <p class="lead">{copy.notFound.lead}</p>
-    <p><Button href={localePath(locale)}>{copy.notFound.home}</Button></p>
+<BaseLayout
+  locale={fallback}
+  title={copy.notFound.title}
+  description={copy.notFound.lead}
+  noindex
+  omitCanonical
+>
+  <section class="wrap page-hero" data-not-found>
+    {
+      locales.map((locale) => {
+        const item = t(locale);
+        return (
+          <div class="not-found-locale" data-not-found-locale={locale} lang={item.htmlLang}>
+            {locale === fallback ? <h1>{item.notFound.h1}</h1> : <h2>{item.notFound.h1}</h2>}
+            <p class="lead">{item.notFound.lead}</p>
+            <p>
+              <Button href={localePath(locale)}>{item.notFound.home}</Button>
+            </p>
+          </div>
+        );
+      })
+    }
   </section>
+  <script>
+    import '../scripts/not-found-locale';
+  </script>
 </BaseLayout>

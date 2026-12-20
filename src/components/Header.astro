@@ -21,7 +21,7 @@ const cta = ctaLinks(locale);
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href={localePath(locale)}>
-      <Image src={logo} alt="UNMUTED Language School" width={96} height={96} />
+      <Image src={logo} alt="UNMUTED Language School" width={96} height={96} priority />
       <span class="brand-text">
         <strong>UNMUTED</strong>
         <span>{copy.brandTag}</span>
@@ -53,11 +53,17 @@ const cta = ctaLinks(locale);
       {copy.nav.menu}
     </button>
   </div>
-  <nav id="mobile-nav" class="nav-panel wrap" data-menu-panel hidden>
+  <nav id="mobile-nav" class="nav-panel wrap" data-menu-panel aria-label={copy.nav.menu}>
     {
-      navPaths.map((item) => (
-        <a href={localePath(locale, item.path)}>{copy.nav[item.key]}</a>
-      ))
+      navPaths.map((item) => {
+        const href = localePath(locale, item.path);
+        const isCurrent = current === href || current.startsWith(href);
+        return (
+          <a href={href} aria-current={isCurrent ? 'page' : undefined}>
+            {copy.nav[item.key]}
+          </a>
+        );
+      })
     }
     <a class="nav-panel-cta" href={cta.primaryHref} rel="noopener noreferrer">
       <Icon name={cta.primaryKind} />

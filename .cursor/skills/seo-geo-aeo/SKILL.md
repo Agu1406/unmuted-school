@@ -12,9 +12,9 @@ Adaptado de [Mukiria/seo-geo-aeo](https://github.com/Mukiria/seo-geo-aeo) y de s
 - Stack: Astro 7 estático bajo `src/`.
 - SSoT: `src/data/site.ts`, `CONTEXT.md`, `src/i18n/`.
 - Canonical y hreflang: `src/layouts/BaseLayout.astro`.
-- Sitemap: `@astrojs/sitemap`. Robots: `public/robots.txt`.
-- URLs: `/{locale}/` y secciones de `CONTEXT.md`. Locales `uk`, `es`, `en`.
-- Dominio marcador: `https://unmuted.invalid` hasta `SITE_URL` real.
+- Sitemap: `@astrojs/sitemap`. Robots: `src/pages/robots.txt.ts`.
+- URLs: `/{locale}/` y secciones de `CONTEXT.md`. Locales `uk`, `es`, `en`. URL principal: `/uk/`.
+- Host temporal de producción: `https://unmuted-school.vercel.app`. Marcador local: `https://unmuted.invalid` hasta `SITE_URL`.
 - Look: `DESIGN.md`. Sin landings de barrio.
 - No instalar packs SEO masivos.
 - `llms.txt`: opcional; Google no lo usa para ranking.

@@ -36,7 +36,7 @@ const stepIcons = ['chat', 'layers', 'materials'] as const;
         copy.method.steps.map((step, index) => (
           <li class="step-card" data-reveal>
             <p class="icon-label">
-              <Icon name={stepIcons[index] ?? 'spark'} />
+              <Icon name={stepIcons[index] ?? 'chat'} />
               <span class="step-index">{String(index + 1).padStart(2, '0')}</span>
             </p>
             <h2>{step.title}</h2>

@@ -3,7 +3,9 @@ import palms from '../../assets/photos/palms.jpg';
 import CloseCta from '../../components/CloseCta.astro';
 import MediaFrame from '../../components/MediaFrame.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { contacts } from '../../data/site';
 import { t } from '../../i18n';
+import { fill } from '../../lib/copy';
 import { localeStaticPaths, requireLocale } from '../../lib/paths';
 
 export function getStaticPaths() {
@@ -12,6 +14,10 @@ export function getStaticPaths() {
 
 const locale = requireLocale(Astro.params.locale);
 const copy = t(locale);
+const contactFill = {
+  handle: contacts.telegramHandle,
+  phone: contacts.whatsappDisplay,
+};
 ---
 
 <BaseLayout locale={locale} title={copy.faq.title} description={copy.faq.description} path="faq/">
@@ -28,7 +34,7 @@ const copy = t(locale);
         copy.faq.items.map((item, index) => (
           <details open={index === 0}>
             <summary>{item.q}</summary>
-            <p>{item.a}</p>
+            <p>{fill(item.a, contactFill)}</p>
           </details>
         ))
       }

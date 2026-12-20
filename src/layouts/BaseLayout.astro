@@ -3,7 +3,8 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StickyCta from '../components/StickyCta.astro';
-import { locales, localePath, type Locale } from '../data/site';
+import hero from '../assets/photos/hero.jpg';
+import { brand, contacts, locales, localePath, productionHost, type Locale } from '../data/site';
 import { t } from '../i18n';
 
 interface Props {
@@ -11,13 +12,25 @@ interface Props {
   title: string;
   description: string;
   path?: string;
+  noindex?: boolean;
+  omitCanonical?: boolean;
 }
 
-const { locale, title, description, path = '' } = Astro.props;
+const { locale, title, description, path = '', noindex = false, omitCanonical = false } = Astro.props;
 const copy = t(locale);
 const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonicalPath = localePath(locale, path);
 const canonical = new URL(canonicalPath, Astro.site);
+const ogImage = new URL(hero.src, Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: brand.fullName,
+  url: `${productionHost}/uk/`,
+  email: [contacts.emails.agustin, contacts.emails.cristina],
+  areaServed: ['Málaga', 'Madrid', 'Online'],
+  sameAs: [contacts.instagramUrl, contacts.tiktokUrl, contacts.telegramUrl],
+};
 ---
 
 <!doctype html>
@@ -27,15 +40,28 @@ const canonical = new URL(canonicalPath, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical.href} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!omitCanonical && <link rel="canonical" href={canonical.href} />}
     {
       locales.map((code) => (
         <link rel="alternate" hreflang={code} href={new URL(localePath(code, path), Astro.site).href} />
       ))
     }
     <link rel="alternate" hreflang="x-default" href={new URL(localePath('uk', path), Astro.site).href} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.png" type="image/png" />
-    <meta name="generator" content={Astro.generator} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand.fullName} />
+    <meta property="og:locale" content={locale === 'uk' ? 'uk_UA' : locale === 'es' ? 'es_ES' : 'en_GB'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!omitCanonical && <meta property="og:url" content={canonical.href} />}
+    <meta property="og:image" content={ogImage.href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage.href} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <a class="skip" href="#contenido">{copy.skip}</a>

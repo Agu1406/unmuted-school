@@ -15,14 +15,14 @@ Escuela de idiomas para hablantes de ucraniano. Español e inglés, conversació
 | `--cream` | `#f7efe9` | Fondo de página |
 | `--cream-2` | `#efe4db` | Bandas y superficies secundarias |
 | `--navy` | `#1a2f45` | Skip link, CTA secundario del dock, contraste |
-| `--mustard` | `#e8a820` | Foco visible |
+| `--mustard` | `#e8a820` | Foco visible, con anillo compañero `--navy` |
 | `--gray` | `#6b5e5c` | Texto secundario |
 | `--ink` | `#2a1c1a` | Texto principal |
 | `--white` | `#fffdfb` | Superficie clara puntual |
 | `--line` | `#d9c9be` | Separadores |
 | `--on-navy` | `#e4d8cf` | Texto sobre navy |
 
-Ritmo: página en `--cream`. CTA de contacto en burgundy. Navy para el secundario (reserva pendiente). Mostaza solo en el anillo de foco. Sin modo oscuro de página completa. Sin paleta de cerrajería, barbería ni portfolio.
+Ritmo: página en `--cream`. CTA de contacto en burgundy. Navy para el secundario (reserva pendiente). Mostaza en el anillo de foco, no en texto ni filetes. Sin modo oscuro de página completa. Sin paleta de cerrajería, barbería ni portfolio.
 
 ## Tipografía
 
@@ -45,7 +45,7 @@ Escala: `--s1` a `--s7`. No inventar otra escala.
 | `--bp-nav` | `40rem` |
 | `--bp-wide` | `53.75rem` |
 
-Radios: `--radius-none`, `--radius-sm` (`0.25rem`), `--radius-md` (`0.5rem`). Foco: `--focus` (`0.1875rem`) sólido `--mustard`.
+Radios: `--radius-none`, `--radius-sm` (`0.25rem`), `--radius-md` (`0.5rem`). Foco: `--focus` (`0.1875rem`) sólido `--mustard` y anillo compañero `--navy` para 3:1 sobre cream.
 
 Breakpoints reales en CSS: hasta `39.99rem` (nav móvil + dock), desde `40rem` (nav escritorio), desde `53.75rem` (hero a dos columnas). Las variables CSS no se usan dentro de `@media`.
 
@@ -92,7 +92,8 @@ Todo se anula con `prefers-reduced-motion: reduce`. Sin JavaScript el contenido 
 ## Accesibilidad
 
 - Contraste AA como mínimo.
-- Foco visible mostaza.
+- Foco visible mostaza con anillo compañero navy.
+- Menú móvil visible sin JavaScript. Con JS, el botón abre y cierra el panel.
 - Menú móvil: `aria-expanded`, Escape cierra, Tab cicla botón y enlaces, el foco vuelve al botón.
 - Cambio de idioma: enlaces con `hreflang`. El script puede sustituir el documento; si falla, navegación normal.
 - `lang` del `html` según locale.

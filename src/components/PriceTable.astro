@@ -10,11 +10,12 @@ interface Row {
 
 interface Props {
   title: string;
+  caption: string;
   rows: Row[];
   icon?: IconName;
 }
 
-const { title, rows, icon = 'speech' } = Astro.props;
+const { title, caption, rows, icon = 'speech' } = Astro.props;
 ---
 
 <Card as="section" class="price-card">
@@ -23,6 +24,7 @@ const { title, rows, icon = 'speech' } = Astro.props;
     <h2>{title}</h2>
   </div>
   <table>
+    <caption class="sr-only">{caption}</caption>
     <tbody>
       {
         rows.map((row) => (

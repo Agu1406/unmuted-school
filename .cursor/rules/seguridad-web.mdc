@@ -12,7 +12,7 @@ Sitio Astro estático. Sin Next, sin API y sin formulario en esta fase.
 ## Secretos
 
 - Solo `.env.local` o variables del hosting. Nunca en git, `public/`, issues ni chat.
-- Variable prevista: `SITE_URL`. Plantilla futura `.env.example` sin valores reales.
+- Variables previstas: `SITE_URL` y `LEGAL_JSON`. Plantilla `.env.example` sin valores reales.
 - Resend / Cal.com API: no hay claves. Si se pegan en el chat, avisar de rotar y no repetirlas.
 - Si un secreto se pega en el chat: avisar de rotar.
 

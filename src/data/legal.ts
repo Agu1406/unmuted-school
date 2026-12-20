@@ -41,7 +41,7 @@ export function legalNotice(locale: Locale): string[] {
       `Власники сайту: ${agustin}, NIF ${nif}, і ${cristina}, NIE ${nie}.`,
       `Адреса для повідомлень: ${address}, Іспанія.`,
       `Електронна пошта: ${contacts.emails.agustin} і ${contacts.emails.cristina}.`,
-      'Сайт: UNMUTED Language School. Діяльність: викладання мов онлайн і очно в Малазі та Мадриді.',
+      'Сайт: UNMUTED Language School. Діяльність: викладання мов онлайн і очно в Малага та Мадрид.',
       'Користування сайтом інформує про пропозицію. Оплата на сайті не відбувається. Актуальні ціни: /uk/precios/.',
       'Тексти і фотографії належать проєкту. Шрифти Literata і Manrope використовуються за ліцензією OFL.',
       `Поточний хост: ${PUBLIC_HOST}. Головна адреса: ${PUBLIC_HOME}. Власний домен ще не куплено.`,

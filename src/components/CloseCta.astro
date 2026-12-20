@@ -2,7 +2,6 @@
 import { t } from '../i18n';
 import type { Locale } from '../data/site';
 import CtaGroup from './CtaGroup.astro';
-import Icon from './Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -14,10 +13,7 @@ const copy = t(locale);
 
 <section class="close-cta" data-reveal>
   <div class="close-cta-copy">
-    <p class="kicker kicker-icon">
-      <Icon name="spark" />
-      <span>{copy.close.kicker}</span>
-    </p>
+    <p class="kicker">{copy.close.kicker}</p>
     <h2>{copy.close.title}</h2>
     <p>{copy.close.lead}</p>
   </div>

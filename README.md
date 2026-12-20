@@ -9,7 +9,11 @@ npm install
 npm run dev
 ```
 
-La raíz `/` redirige a `/uk/`. Build: `npm run build`. Preview: `npm run preview`.
+La raíz `/` redirige a `/uk/`. URL principal de producción: `https://unmuted-school.vercel.app/uk/`.
+
+Si `npm run dev` responde que `astro` no se reconoce, ejecuta `npm install` en la raíz del repo. El script usa el binario local, no una instalación global.
+
+Build: `npm run build`. Preview: `npm run preview`. Check: `npm run check`.
 
 ## Guías del repo
 
@@ -20,9 +24,10 @@ La raíz `/` redirige a `/uk/`. Build: `npm run build`. Preview: `npm run previe
 
 ## Marcadores
 
-- **Dominio:** no está comprado. El build usa `SITE_URL` o el marcador `https://unmuted.invalid`.
+- **Dominio propio:** no está comprado. Host temporal: `https://unmuted-school.vercel.app`. URL principal: `/uk/`. El build local usa `SITE_URL` o el marcador `https://unmuted.invalid`.
 - **Cal.com:** la URL pública no está confirmada. El CTA secundario lleva a la nota de contacto, no a una reserva inventada.
-- **Formulario:** oculto mientras el envío no esté conectado. El contacto usa Telegram en ucraniano y WhatsApp en español e inglés. Resend se conectará más adelante. No hay claves API en el repo.
+- **Formulario:** no montado. El contacto usa Telegram en ucraniano y WhatsApp en español e inglés. Resend se conectará más adelante. No hay claves API en el repo.
+- **LSSI:** NIF, NIE y domicilio de notificación van en `LEGAL_JSON` (Vercel) o `src/data/legal.local.json` (local). No se suben a git.
 
 ## Fotos
 
