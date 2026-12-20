@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { privacyPolicy } from '../../data/legal';
+import { t } from '../../i18n';
+import { localeStaticPaths, requireLocale } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const locale = requireLocale(Astro.params.locale);
+const copy = t(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${copy.legal.privacyTitle} · UNMUTED`}
+  description={copy.legal.privacyDescription}
+  path="privacidad/"
+>
+  <article class="wrap page-hero prose">
+    <h1>{copy.legal.privacyTitle}</h1>
+    <p class="note">{copy.legal.updated}</p>
+    {privacyPolicy(locale).map((paragraph) => <p>{paragraph}</p>)}
+  </article>
+</BaseLayout>

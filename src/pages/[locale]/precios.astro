@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { prices } from '../../data/site';
+import { t } from '../../i18n';
+import { localeStaticPaths, requireLocale } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const locale = requireLocale(Astro.params.locale);
+const copy = t(locale);
+
+const tables = [
+  { title: copy.prices.spanish, data: prices.spanish },
+  { title: copy.prices.english, data: prices.english },
+];
+---
+
+<BaseLayout locale={locale} title={copy.prices.title} description={copy.prices.description} path="precios/">
+  <section class="wrap page-hero">
+    <p class="kicker">UNMUTED</p>
+    <h1>{copy.prices.h1}</h1>
+    <p class="lead">{copy.prices.lead}</p>
+    <div class="price-tables">
+      {
+        tables.map((table) => (
+          <div>
+            <h2>{table.title}</h2>
+            <table>
+              <tbody>
+                <tr>
+                  <th>{copy.prices.individual}</th>
+                  <td>
+                    {table.data.individual} UAH {copy.prices.perHour}
+                  </td>
+                </tr>
+                <tr>
+                  <th>{copy.prices.pair}</th>
+                  <td>
+                    {table.data.pair} UAH {copy.prices.perHour}
+                  </td>
+                </tr>
+                <tr>
+                  <th>{copy.prices.group}</th>
+                  <td>
+                    {table.data.group} UAH {copy.prices.perHour}
+                  </td>
+                </tr>
+                <tr>
+                  <th class="trial">{copy.prices.trial}</th>
+                  <td class="trial">{table.data.trial} UAH</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        ))
+      }
+    </div>
+    <h2>{copy.prices.packsTitle}</h2>
+    <div class="packs">
+      <div class="pack"><span>{copy.prices.pack4}</span><span>−10%</span></div>
+      <div class="pack"><span>{copy.prices.pack8}</span><span>−15%</span></div>
+      <div class="pack"><span>{copy.prices.pack24}</span><span>−20%</span></div>
+    </div>
+    <p class="note">{copy.prices.note}</p>
+  </section>
+</BaseLayout>

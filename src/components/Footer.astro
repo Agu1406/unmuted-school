@@ -1,0 +1,36 @@
+---
+import { contacts, localePath, type Locale } from '../data/site';
+import { t } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>UNMUTED</strong> Language School</p>
+      <p>{copy.footer.city}</p>
+      <p>{copy.footer.rights}</p>
+    </div>
+    <div>
+      <p>{copy.footer.follow}</p>
+      <div class="footer-links">
+        <a href={contacts.instagramUrl}>Instagram {contacts.instagramHandle}</a>
+        <a href={contacts.tiktokUrl}>TikTok {contacts.tiktokHandle}</a>
+        <a href={contacts.telegramUrl}>Telegram {contacts.telegramHandle}</a>
+        <a href={contacts.whatsappUrl}>WhatsApp {contacts.whatsappDisplay}</a>
+      </div>
+      <p class="footer-links">
+        <a href={localePath(locale, 'aviso-legal/')}>{copy.footer.legal}</a>
+        <a href={localePath(locale, 'privacidad/')}>{copy.footer.privacy}</a>
+        <a href={localePath(locale, 'cookies/')}>{copy.footer.cookies}</a>
+        <a href={localePath(locale, 'recursos/')}>{copy.resources.h1}</a>
+      </p>
+    </div>
+  </div>
+</footer>

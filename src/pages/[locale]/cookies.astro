@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { cookiesPolicy } from '../../data/legal';
+import { t } from '../../i18n';
+import { localeStaticPaths, requireLocale } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const locale = requireLocale(Astro.params.locale);
+const copy = t(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${copy.legal.cookiesTitle} · UNMUTED`}
+  description={copy.legal.cookiesDescription}
+  path="cookies/"
+>
+  <article class="wrap page-hero prose">
+    <h1>{copy.legal.cookiesTitle}</h1>
+    <p class="note">{copy.legal.updated}</p>
+    {cookiesPolicy(locale).map((paragraph) => <p>{paragraph}</p>)}
+  </article>
+</BaseLayout>

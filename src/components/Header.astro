@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/unmuted-logo-v2-mark.jpg';
+import { localePath, locales, navPaths, switchLocalePath, type Locale } from '../data/site';
+import { t } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  pathname: string;
+}
+
+const { locale, pathname } = Astro.props;
+const copy = t(locale);
+const current = pathname.endsWith('/') ? pathname : `${pathname}/`;
+---
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href={localePath(locale)}>
+      <Image src={logo} alt="UNMUTED Language School" width={96} height={96} />
+      <span class="brand-text">
+        <strong>UNMUTED</strong>
+        <span>{copy.brandTag}</span>
+      </span>
+    </a>
+    <nav class="nav-desktop" aria-label={copy.nav.menu}>
+      {
+        navPaths.map((item) => {
+          const href = localePath(locale, item.path);
+          const isCurrent = current === href || current.startsWith(href);
+          return (
+            <a href={href} aria-current={isCurrent ? 'page' : undefined}>
+              {copy.nav[item.key]}
+            </a>
+          );
+        })
+      }
+    </nav>
+    <div class="lang" role="navigation" aria-label={copy.langSwitch}>
+      {
+        locales.map((code) => (
+          <a
+            href={switchLocalePath(pathname, code)}
+            hreflang={code}
+            lang={code}
+            aria-current={code === locale ? 'true' : undefined}
+          >
+            {code.toUpperCase()}
+          </a>
+        ))
+      }
+    </div>
+    <button
+      class="menu-btn"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      data-menu-btn
+      data-open={copy.nav.menu}
+      data-close={copy.nav.close}
+    >
+      {copy.nav.menu}
+    </button>
+  </div>
+  <nav id="mobile-nav" class="nav-panel wrap" data-menu-panel hidden>
+    {
+      navPaths.map((item) => (
+        <a href={localePath(locale, item.path)}>{copy.nav[item.key]}</a>
+      ))
+    }
+  </nav>
+</header>
+
+<script>
+  const btn = document.querySelector('[data-menu-btn]');
+  const panel = document.querySelector('[data-menu-panel]');
+  btn?.addEventListener('click', () => {
+    const open = panel?.classList.toggle('is-open');
+    if (panel instanceof HTMLElement) panel.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? btn.getAttribute('data-close') || 'Close' : btn.getAttribute('data-open') || 'Menu';
+  });
+</script>
