@@ -1,0 +1,52 @@
+---
+import CtaGroup from '../../../components/CtaGroup.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { t } from '../../../i18n';
+import { courseStaticPaths, requireCourse, requireLocale } from '../../../lib/paths';
+
+export function getStaticPaths() {
+  return courseStaticPaths();
+}
+
+const locale = requireLocale(Astro.params.locale);
+const slug = requireCourse(Astro.params.slug);
+const copy = t(locale);
+const course = copy.courses.items[slug];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${course.name} · UNMUTED`}
+  description={course.summary}
+  path={`cursos/${slug}/`}
+>
+  <article class="wrap page-hero">
+    <p class="kicker">{copy.nav.courses}</p>
+    <h1>{course.name}</h1>
+    <p class="lead">{course.summary}</p>
+    <div class="prose">
+      {course.body.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <table class="level-table">
+      <thead>
+        <tr>
+          <th>{copy.courses.level}</th>
+          <th>{copy.courses.format}</th>
+          <th>{copy.courses.duration}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          course.levels.map((row) => (
+            <tr>
+              <td>{row.name}</td>
+              <td>{row.format}</td>
+              <td>{row.duration}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <CtaGroup locale={locale} />
+  </article>
+</BaseLayout>

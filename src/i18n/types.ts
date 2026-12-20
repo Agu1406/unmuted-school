@@ -1,0 +1,154 @@
+export type CourseCopy = {
+  name: string;
+  summary: string;
+  body: string[];
+  levels: { name: string; format: string; duration: string }[];
+};
+
+export type Messages = {
+  htmlLang: string;
+  localeName: string;
+  skip: string;
+  brandTag: string;
+  nav: {
+    courses: string;
+    method: string;
+    team: string;
+    prices: string;
+    faq: string;
+    contact: string;
+    menu: string;
+    close: string;
+  };
+  langSwitch: string;
+  cta: {
+    telegram: string;
+    whatsapp: string;
+    book: string;
+    bookPending: string;
+    bookPendingNote: string;
+    trial: string;
+  };
+  footer: {
+    rights: string;
+    legal: string;
+    privacy: string;
+    cookies: string;
+    follow: string;
+    city: string;
+  };
+  home: {
+    title: string;
+    description: string;
+    kicker: string;
+    h1: string;
+    lead: string;
+    photoAlt: string;
+    coursesTitle: string;
+    coursesLead: string;
+    methodTitle: string;
+    teamTitle: string;
+    pricesTitle: string;
+    pricesLead: string;
+    more: string;
+  };
+  courses: {
+    title: string;
+    description: string;
+    h1: string;
+    lead: string;
+    open: string;
+    items: Record<'espanol' | 'english' | 'spanish-for-travel' | 'dele', CourseCopy>;
+    level: string;
+    format: string;
+    duration: string;
+  };
+  method: {
+    title: string;
+    description: string;
+    h1: string;
+    paragraphs: string[];
+    photoAlt: string;
+  };
+  team: {
+    title: string;
+    description: string;
+    h1: string;
+    lead: string;
+    cristina: {
+      name: string;
+      legal: string;
+      role: string;
+      place: string;
+      bio: string;
+      photoAlt: string;
+    };
+    agustin: {
+      name: string;
+      legal: string;
+      role: string;
+      place: string;
+      bio: string;
+    };
+  };
+  prices: {
+    title: string;
+    description: string;
+    h1: string;
+    lead: string;
+    spanish: string;
+    english: string;
+    individual: string;
+    pair: string;
+    group: string;
+    trial: string;
+    perHour: string;
+    packsTitle: string;
+    pack4: string;
+    pack8: string;
+    pack24: string;
+    note: string;
+  };
+  faq: {
+    title: string;
+    description: string;
+    h1: string;
+    items: { q: string; a: string }[];
+  };
+  resources: {
+    title: string;
+    description: string;
+    h1: string;
+    lead: string;
+    open: string;
+  };
+  contact: {
+    title: string;
+    description: string;
+    h1: string;
+    lead: string;
+    formTitle: string;
+    formNote: string;
+    name: string;
+    reply: string;
+    message: string;
+    send: string;
+    sendDisabled: string;
+    channels: string;
+  };
+  legal: {
+    noticeTitle: string;
+    privacyTitle: string;
+    cookiesTitle: string;
+    noticeDescription: string;
+    privacyDescription: string;
+    cookiesDescription: string;
+    updated: string;
+  };
+  notFound: {
+    title: string;
+    h1: string;
+    lead: string;
+    home: string;
+  };
+};

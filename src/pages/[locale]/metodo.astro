@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../../assets/fotos/espana-banderas-palmera.jpg';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../i18n';
+import { localeStaticPaths, requireLocale } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const locale = requireLocale(Astro.params.locale);
+const copy = t(locale);
+---
+
+<BaseLayout locale={locale} title={copy.method.title} description={copy.method.description} path="metodo/">
+  <section class="wrap page-hero split">
+    <div>
+      <p class="kicker">UNMUTED</p>
+      <h1>{copy.method.h1}</h1>
+      <div class="prose">
+        {copy.method.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+    <Image src={photo} alt={copy.method.photoAlt} widths={[480, 768]} sizes="(min-width: 860px) 40vw, 100vw" />
+  </section>
+</BaseLayout>

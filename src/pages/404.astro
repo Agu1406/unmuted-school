@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localePath } from '../data/site';
+import { t } from '../i18n';
+
+const locale = 'uk';
+const copy = t(locale);
+---
+
+<BaseLayout locale={locale} title={copy.notFound.title} description={copy.notFound.lead}>
+  <section class="wrap page-hero">
+    <h1>{copy.notFound.h1}</h1>
+    <p class="lead">{copy.notFound.lead}</p>
+    <p><a class="btn btn-primary" href={localePath(locale)}>{copy.notFound.home}</a></p>
+  </section>
+</BaseLayout>

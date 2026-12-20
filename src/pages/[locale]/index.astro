@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import hero from '../../assets/fotos/barcelona-01-sagrada.jpg';
+import cristina from '../../assets/fotos/cristina-02-plaza.jpg';
+import CtaGroup from '../../components/CtaGroup.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { localePath, prices } from '../../data/site';
+import { t } from '../../i18n';
+import { localeStaticPaths, requireLocale } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const locale = requireLocale(Astro.params.locale);
+const copy = t(locale);
+---
+
+<BaseLayout locale={locale} title={copy.home.title} description={copy.home.description}>
+  <section class="wrap hero">
+    <div>
+      <p class="kicker">{copy.home.kicker}</p>
+      <h1>{copy.home.h1}</h1>
+      <p class="lead">{copy.home.lead}</p>
+      <CtaGroup locale={locale} />
+    </div>
+    <figure class="hero-photo">
+      <Image src={hero} alt={copy.home.photoAlt} widths={[480, 768]} sizes="(min-width: 860px) 40vw, 100vw" />
+    </figure>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <hr class="rule" />
+      <h2>{copy.home.coursesTitle}</h2>
+      <p class="lead">{copy.home.coursesLead}</p>
+      <div class="course-list">
+        {
+          (['espanol', 'english', 'spanish-for-travel', 'dele'] as const).map((slug) => (
+            <a class="course-row" href={localePath(locale, `cursos/${slug}/`)}>
+              <div>
+                <h3>{copy.courses.items[slug].name}</h3>
+                <p>{copy.courses.items[slug].summary}</p>
+              </div>
+              <span class="meta">{copy.courses.open}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-navy">
+    <div class="wrap split">
+      <div>
+        <hr class="rule" />
+        <h2>{copy.home.methodTitle}</h2>
+        <p>{copy.method.paragraphs[0]}</p>
+        <p>
+          <a href={localePath(locale, 'metodo/')}>{copy.home.more}</a>
+        </p>
+      </div>
+      <div>
+        <h2>{copy.home.pricesTitle}</h2>
+        <p>{copy.home.pricesLead}</p>
+        <p>
+          {copy.prices.spanish}: {prices.spanish.individual} UAH · {copy.prices.trial}
+          {prices.spanish.trial} UAH
+        </p>
+        <p>
+          <a href={localePath(locale, 'precios/')}>{copy.nav.prices}</a>
+          {' · '}
+          <a href={localePath(locale, 'faq/')}>{copy.nav.faq}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <hr class="rule" />
+        <h2>{copy.home.teamTitle}</h2>
+        <p class="lead">{copy.team.lead}</p>
+        <p>
+          <a href={localePath(locale, 'equipo/')}>{copy.home.more}</a>
+        </p>
+      </div>
+      <Image src={cristina} alt={copy.team.cristina.photoAlt} widths={[480, 768]} sizes="(min-width: 860px) 36vw, 100vw" />
+    </div>
+  </section>
+
+  <div class="wrap">
+    <ContactForm locale={locale} />
+  </div>
+</BaseLayout>

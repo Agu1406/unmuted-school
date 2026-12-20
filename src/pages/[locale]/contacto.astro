@@ -1,0 +1,49 @@
+---
+import ContactForm from '../../components/ContactForm.astro';
+import CtaGroup from '../../components/CtaGroup.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { contacts } from '../../data/site';
+import { t } from '../../i18n';
+import { localeStaticPaths, requireLocale } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const locale = requireLocale(Astro.params.locale);
+const copy = t(locale);
+---
+
+<BaseLayout locale={locale} title={copy.contact.title} description={copy.contact.description} path="contacto/">
+  <section class="wrap page-hero">
+    <p class="kicker">UNMUTED</p>
+    <h1>{copy.contact.h1}</h1>
+    <p class="lead">{copy.contact.lead}</p>
+    <CtaGroup locale={locale} />
+    <h2>{copy.contact.channels}</h2>
+    <ul>
+      <li>
+        Telegram: <a href={contacts.telegramUrl}>{contacts.telegramHandle}</a>
+      </li>
+      <li>
+        WhatsApp: <a href={contacts.whatsappUrl}>{contacts.whatsappDisplay}</a>
+      </li>
+      <li>
+        Instagram: <a href={contacts.instagramUrl}>{contacts.instagramHandle}</a>
+      </li>
+      <li>
+        TikTok: <a href={contacts.tiktokUrl}>{contacts.tiktokHandle}</a>
+      </li>
+      <li>
+        Email: <a href={`mailto:${contacts.emails.agustin}`}>{contacts.emails.agustin}</a>
+        {' · '}
+        <a href={`mailto:${contacts.emails.cristina}`}>{contacts.emails.cristina}</a>
+      </li>
+    </ul>
+    <section id="calcom" class="note">
+      <h2>{copy.cta.bookPending}</h2>
+      <p>{copy.cta.bookPendingNote}</p>
+    </section>
+    <ContactForm locale={locale} />
+  </section>
+</BaseLayout>

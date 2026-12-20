@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { resources } from '../../data/site';
+import { t } from '../../i18n';
+import { localeStaticPaths, requireLocale } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return localeStaticPaths();
+}
+
+const locale = requireLocale(Astro.params.locale);
+const copy = t(locale);
+---
+
+<BaseLayout locale={locale} title={copy.resources.title} description={copy.resources.description} path="recursos/">
+  <section class="wrap page-hero">
+    <p class="kicker">UNMUTED</p>
+    <h1>{copy.resources.h1}</h1>
+    <p class="lead">{copy.resources.lead}</p>
+    <div class="resource-list">
+      {
+        resources.map((item) => (
+          <a class="resource-row" href={item.url} rel="noopener noreferrer">
+            <strong>{item.name}</strong>
+            <span class="meta">{copy.resources.open}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
