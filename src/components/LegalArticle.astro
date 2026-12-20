@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  updated: string;
+  paragraphs: string[];
+}
+
+const { title, updated, paragraphs } = Astro.props;
+---
+
+<article class="wrap page-hero prose">
+  <h1>{title}</h1>
+  <p class="note">{updated}</p>
+  {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+</article>

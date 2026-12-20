@@ -1,18 +1,16 @@
 ---
-import { localePath, primaryCta, type Locale } from '../data/site';
-import { t } from '../i18n';
+import { ctaLinks } from '../lib/cta';
+import type { Locale } from '../data/site';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const copy = t(locale);
-const primary = primaryCta(locale);
-const primaryLabel = primary.kind === 'telegram' ? copy.cta.telegram : copy.cta.whatsapp;
+const cta = ctaLinks(locale);
 ---
 
-<div class="dock" data-cta-locale={locale} data-cta-primary={primary.kind}>
-  <a class="dock-primary" href={primary.href} rel="noopener noreferrer">{primaryLabel}</a>
-  <a class="dock-secondary" href={`${localePath(locale, 'contacto/')}#calcom`}>{copy.cta.bookPending}</a>
+<div class="dock" data-cta-locale={locale} data-cta-primary={cta.primaryKind}>
+  <a class="dock-primary" href={cta.primaryHref} rel="noopener noreferrer">{cta.primaryLabel}</a>
+  <a class="dock-secondary" href={cta.secondaryHref}>{cta.secondaryLabel}</a>
 </div>

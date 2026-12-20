@@ -1,4 +1,5 @@
 ---
+import LegalArticle from '../../components/LegalArticle.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { privacyPolicy } from '../../data/legal';
 import { t } from '../../i18n';
@@ -18,9 +19,5 @@ const copy = t(locale);
   description={copy.legal.privacyDescription}
   path="privacidad/"
 >
-  <article class="wrap page-hero prose">
-    <h1>{copy.legal.privacyTitle}</h1>
-    <p class="note">{copy.legal.updated}</p>
-    {privacyPolicy(locale).map((paragraph) => <p>{paragraph}</p>)}
-  </article>
+  <LegalArticle title={copy.legal.privacyTitle} updated={copy.legal.updated} paragraphs={privacyPolicy(locale)} />
 </BaseLayout>

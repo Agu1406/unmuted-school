@@ -2,7 +2,6 @@ import type { Messages } from './types';
 
 export const es: Messages = {
   htmlLang: 'es',
-  localeName: 'Español',
   skip: 'Saltar al contenido',
   brandTag: 'Language School',
   nav: {
@@ -19,10 +18,8 @@ export const es: Messages = {
   cta: {
     telegram: 'Escribir por Telegram',
     whatsapp: 'Escribir por WhatsApp',
-    book: 'Reservar',
     bookPending: 'Reserva con Cal.com',
     bookPendingNote: 'El enlace público de Cal.com aún no está confirmado. Mientras tanto, escribe por WhatsApp.',
-    trial: 'Clase de prueba',
   },
   footer: {
     rights: 'UNMUTED Language School',
@@ -118,7 +115,6 @@ export const es: Messages = {
     lead: 'Cristina acompaña en ucraniano el paso al español y al inglés. Agustin es hablante nativo de español.',
     cristina: {
       name: 'Cristina',
-      legal: 'Storonska Khrystyna',
       role: 'Fundadora y profesora de español',
       place: 'Puente en ucraniano · Kyiv y online · presencial en Málaga',
       bio: 'Soy Khrystyna, fundadora de UNMUTED y profesora de español. Viví cinco años en España, recorrí sola el camino de cero a C1 y ahora ayudo a otras personas a enamorarse del idioma. Creé UNMUTED porque quería que aprender fuera interesante y vivo.',
@@ -126,7 +122,6 @@ export const es: Messages = {
     },
     agustin: {
       name: 'Agustin',
-      legal: 'Agustin Antonio Marquez Piña',
       role: 'Hablante nativo de español y profesor',
       place: 'Madrid + online',
       bio: 'Agustin es hablante nativo de español y profesor en Madrid. Ayuda a practicar el idioma vivo y a entender mejor a los españoles y su cultura.',
@@ -206,7 +201,6 @@ export const es: Messages = {
     name: 'Nombre',
     reply: 'Contacto para responder',
     message: 'Mensaje',
-    send: 'Enviar',
     sendDisabled: 'El envío aún no está conectado',
     channels: 'Canales',
   },

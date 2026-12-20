@@ -1,0 +1,70 @@
+:root {
+  --burgundy: #5c1324;
+  --burgundy-deep: #3e0d18;
+  --cream: #f7efe9;
+  --cream-2: #efe4db;
+  --navy: #1a2f45;
+  --mustard: #e8a820;
+  --gray: #6b5e5c;
+  --ink: #2a1c1a;
+  --white: #fffdfb;
+  --line: #d9c9be;
+  --on-navy: #e4d8cf;
+
+  --s1: 0.5rem;
+  --s2: 0.75rem;
+  --s3: 1rem;
+  --s4: 1.5rem;
+  --s5: 2.25rem;
+  --s6: 3.5rem;
+  --s7: 5.5rem;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-body: 1.6;
+
+  --radius-none: 0;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+
+  --wrap: 70rem;
+  --header-h: 4.5rem;
+  --control-sm: 2.5rem;
+  --control-md: 2.75rem;
+  --control-lg: 3rem;
+  --dock-bar: 5.5rem;
+  --menu-btn-w: 6.5rem;
+  --dock-h: 0px;
+  --measure: 42rem;
+  --measure-cta: 36rem;
+  --measure-form: 32rem;
+  --person-w: 22rem;
+  --band-h: 28rem;
+  --rule-w: 4.5rem;
+  --rule-h: 0.1875rem;
+  --stroke: 1px;
+  --stroke-mark: 0.125rem;
+  --stroke-strong: 0.1875rem;
+  --focus: 0.1875rem;
+  --hero-title-lines: 3;
+  --page-lead-lines: 4;
+  --course-summary-lines: 2;
+  --course-summary-lines-narrow: 3;
+  --price-row-lines: 2;
+  --price-row-lines-narrow: 3;
+
+  --bp-nav: 40rem;
+  --bp-wide: 53.75rem;
+
+  --serif: 'Literata', 'Palatino Linotype', Palatino, serif;
+  --sans: 'Manrope', 'Segoe UI', sans-serif;
+}

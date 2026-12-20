@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import cristina from '../../assets/fotos/cristina-04-terraza-close.jpg';
+import Card from '../../components/Card.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n';
 import { localeStaticPaths, requireLocale } from '../../lib/paths';
@@ -19,19 +20,19 @@ const copy = t(locale);
     <h1>{copy.team.h1}</h1>
     <p class="lead">{copy.team.lead}</p>
     <div class="team-grid">
-      <article class="person">
-        <Image src={cristina} alt={copy.team.cristina.photoAlt} widths={[480, 768]} sizes="(min-width: 860px) 36vw, 100vw" />
+      <Card class="person">
+        <Image src={cristina} alt={copy.team.cristina.photoAlt} widths={[480, 768]} sizes="(min-width: 53.75rem) 36vw, 100vw" />
         <h2>{copy.team.cristina.name}</h2>
         <p class="place">{copy.team.cristina.role}</p>
         <p class="muted">{copy.team.cristina.place}</p>
         <p>{copy.team.cristina.bio}</p>
-      </article>
-      <article class="person">
+      </Card>
+      <Card class="person">
         <h2>{copy.team.agustin.name}</h2>
         <p class="place">{copy.team.agustin.role}</p>
         <p class="muted">{copy.team.agustin.place}</p>
         <p>{copy.team.agustin.bio}</p>
-      </article>
+      </Card>
     </div>
   </section>
 </BaseLayout>

@@ -1,8 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/unmuted-logo-v2-mark.jpg';
-import { localePath, locales, navPaths, switchLocalePath, type Locale } from '../data/site';
+import { localePath, navPaths, type Locale } from '../data/site';
 import { t } from '../i18n';
+import LanguageSwitch from './LanguageSwitch.astro';
 
 interface Props {
   locale: Locale;
@@ -36,20 +37,7 @@ const current = pathname.endsWith('/') ? pathname : `${pathname}/`;
         })
       }
     </nav>
-    <div class="lang" role="navigation" aria-label={copy.langSwitch}>
-      {
-        locales.map((code) => (
-          <a
-            href={switchLocalePath(pathname, code)}
-            hreflang={code}
-            lang={code}
-            aria-current={code === locale ? 'true' : undefined}
-          >
-            {code.toUpperCase()}
-          </a>
-        ))
-      }
-    </div>
+    <LanguageSwitch locale={locale} pathname={pathname} label={copy.langSwitch} />
     <button
       class="menu-btn"
       type="button"
