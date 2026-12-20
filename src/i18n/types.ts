@@ -102,6 +102,7 @@ export type Messages = {
     pack4: string;
     pack8: string;
     pack24: string;
+    conversionNote?: string;
     note: string;
   };
   faq: {
